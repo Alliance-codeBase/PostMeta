@@ -5,7 +5,7 @@
 	var/blooper
 	/// The pitch pre-variation.
 	var/blooper_pitch = 1
-	/// what's left of the last line on each channel, a frequency or "out loud", the next line talks over it
+	/// lines on each channel, a frequency or "out loud", the first one bloops and the rest wait their turn
 	var/list/unsaid_bloops
 
 /// squeaks like source from now on, for clones, holograms and other borrowed bodies
@@ -30,9 +30,11 @@
  */
 /atom/movable/proc/say_blooper(message, list/message_mods, list/hearers, frequency)
 	// a live voice has the mic, hands talk, or a mystery speaker
-	if((SStts.tts_enabled && !SStts.tts_failing && voice) || isnull(blooper) || HAS_TRAIT(src, TRAIT_SIGN_LANG) || HAS_TRAIT(src, TRAIT_UNKNOWN_VOICE) || LAZYACCESS(message_mods, MODE_CUSTOM_SAY_ERASE_INPUT))
+	if((SStts.is_working() && voice) || isnull(blooper) || HAS_TRAIT(src, TRAIT_SIGN_LANG) || HAS_TRAIT(src, TRAIT_UNKNOWN_VOICE) || LAZYACCESS(message_mods, MODE_CUSTOM_SAY_ERASE_INPUT))
 		return
 	var/radio = !isnull(frequency)
+	// an open intercom on another frequency won't hold up the headset
+	var/channel = radio ? "[frequency]" : "out loud"
 	var/turf/source = get_turf(src)
 	var/list/bloop_hearers = list()
 	for(var/atom/movable/hearing_movable as anything in hearers)
@@ -40,8 +42,8 @@
 		var/mob/hearer = hearing_movable.get_listening_mob()
 		if(isnull(hearer))
 			continue
-		// asleep, talking into your own headset, or a ghost tuned to every channel at once
-		if(radio && (hearer == src || IS_UNCONSCIOUS(hearer) || isobserver(hearer)))
+		// asleep, or talking into your own headset
+		if(radio && (hearer == src || IS_UNCONSCIOUS(hearer)))
 			continue
 		// ghost ears catch the whole station, bloops stay local
 		if(!radio && get_dist(hearing_movable, source) > MESSAGE_RANGE)
@@ -61,20 +63,30 @@
 		sound_file = muffled ? blooper_sounds.radio_muffled_sound : blooper_sounds.radio_sound
 	else
 		sound_file = muffled ? blooper_sounds.muffled_sound : blooper_sounds.sound
-	var/list/bloops = play_blooper(
+	var/datum/callback/line = CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(play_blooper),
 		bloop_hearers,
-		speaker = src,
-		sound_file = sound_file,
-		pitch = voice_and_pitch[2],
-		message = message,
-		radio = radio,
-		whisper = !!LAZYACCESS(message_mods, WHISPER_MODE),
+		src,
+		sound_file,
+		voice_and_pitch[2],
+		message,
+		radio,
+		!!LAZYACCESS(message_mods, WHISPER_MODE),
+		CALLBACK(src, PROC_REF(finish_bloop_line), channel),
 	)
-	// one line at a time per channel, an open intercom on another frequency won't cut the headset
-	var/channel = radio ? "[frequency]" : "out loud"
-	var/list/unsaid = LAZYACCESS(unsaid_bloops, channel)
-	LAZYCLEARLIST(unsaid)
-	LAZYSET(unsaid_bloops, channel, bloops)
+	LAZYADDASSOCLIST(unsaid_bloops, channel, line)
+	// nobody mid-line, no reason to wait
+	if(length(unsaid_bloops[channel]) == 1)
+		line.Invoke()
+
+/// a line on channel is said, the one waiting behind it gets the mouth
+/atom/movable/proc/finish_bloop_line(channel)
+	var/list/channel_lines = unsaid_bloops[channel]
+	popleft(channel_lines)
+	if(!length(channel_lines))
+		LAZYREMOVE(unsaid_bloops, channel)
+		return
+	var/datum/callback/next_line = channel_lines[1]
+	next_line.Invoke()
 
 /// the voice and pitch a line bloops with, as list(voice, pitch)
 /atom/movable/proc/get_speaking_blooper()
@@ -106,3 +118,16 @@
 	var/datum/http_response/primary_response = get_primary_response()
 	// speech only checks the transport, a server answering 500 is just as dead
 	SStts.tts_failing = . || primary_response.status_code != 200
+
+/// the voice server is up and reads every line, bloops keep quiet
+/datum/controller/subsystem/tts/proc/is_working()
+	return tts_enabled && !tts_failing
+
+//ORIGINAL FILE: code/game/machinery/announcement_system.dm
+/obj/machinery/announcement_system
+	blooper = /datum/blooper/bloop::name
+
+/obj/machinery/announcement_system/post_machine_initialize()
+	. = ..()
+	// the voice server reads arrivals in the computer voice, so bloops wait for it to fall
+	voice = SStts.computer_voice

@@ -75,10 +75,9 @@ GLOBAL_LIST_INIT(blooper_voices, init_blooper_voices())
  * * message - its vowels set the bloop count, its punctuation the tune
  * * radio - over the radio, straight into the ear and quieter
  * * whisper - hushed, the whole line quieter and lower
- *
- * returns the bloops still to come, cut the list to shut the line up
+ * * on_said - called once the line and the breath after it are over
  */
-/proc/play_blooper(list/hearers, atom/movable/speaker, sound_file, pitch, message, radio, whisper)
+/proc/play_blooper(list/hearers, atom/movable/speaker, sound_file, pitch, message, radio, whisper, datum/callback/on_said)
 	// marks count only before a space or the end, 3.14 and кто-то don't break a phrase
 	var/static/regex/phrase_ends = regex(@"[.,!?;:…—–-]+(?:\s+|$)")
 	var/static/regex/vowels = regex(@"[аеёиоуыэюяaeiouy]", "gi")
@@ -147,8 +146,7 @@ GLOBAL_LIST_INIT(blooper_voices, init_blooper_voices())
 	// аааааа gets the start and the ending, nobody misses the middle
 	if(length(bloops) > BLOOPER_MAX_BLOOPS)
 		bloops.Cut(BLOOPER_MAX_BLOOPS - BLOOPER_KEPT_TAIL + 1, length(bloops) - BLOOPER_KEPT_TAIL + 1)
-	bloop(hearers, speaker, sound_file, radio, bloops)
-	return bloops
+	bloop(hearers, speaker, sound_file, radio, bloops, on_said)
 
 #undef BLOOPER_INTERVAL
 #undef BLOOPER_COMMA_PAUSE
@@ -173,16 +171,15 @@ GLOBAL_LIST_INIT(blooper_voices, init_blooper_voices())
  * the next bloop of a line for everyone in hearers, then queues the one after
  *
  * arguments:
- * * hearers, speaker, sound_file, radio - as in [/proc/play_blooper]
+ * * hearers, speaker, sound_file, radio, on_said - as in [/proc/play_blooper]
  * * bloops - the rest of the line, each with its pitch, loudness and the gap after it
  */
-/proc/bloop(list/hearers, atom/movable/speaker, sound_file, radio, list/bloops)
-	// said it all, or a newer line talked over it
-	if(!length(bloops))
-		return
+/proc/bloop(list/hearers, atom/movable/speaker, sound_file, radio, list/bloops, datum/callback/on_said)
 	var/turf/source = get_turf(speaker)
-	// gibbed mid-sentence, the rest goes unsaid
-	if(!isnull(speaker) && isnull(source))
+	// said it all, or gibbed mid-sentence and the rest goes unsaid
+	if(!length(bloops) || (!isnull(speaker) && isnull(source)))
+		if(!isnull(on_said))
+			on_said.Invoke()
 		return
 	var/list/next_bloop = popleft(bloops)
 	for(var/mob/listener as anything in hearers)
@@ -201,8 +198,8 @@ GLOBAL_LIST_INIT(blooper_voices, init_blooper_voices())
 			max_distance = SOUND_RANGE,
 			volume_preference = /datum/preference/numeric/volume/sound_blooper_volume,
 		)
-	if(length(bloops))
-		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(bloop), hearers, speaker, sound_file, radio, bloops), next_bloop[BLOOP_GAP])
+	// the next bloop, or the breath before the next line
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(bloop), hearers, speaker, sound_file, radio, bloops, on_said), next_bloop[BLOOP_GAP])
 
 #undef BLOOPER_VOLUME
 #undef BLOOPER_RADIO_VOLUME
@@ -211,3 +208,46 @@ GLOBAL_LIST_INIT(blooper_voices, init_blooper_voices())
 #undef BLOOP_PITCH
 #undef BLOOP_LOUDNESS
 #undef BLOOP_GAP
+
+/// a breath between the chime and the words
+#define BLOOPER_ANNOUNCEMENT_PAUSE (0.5 SECONDS)
+
+/**
+ * bloops an announcement over the station speakers once its chime is over, unless a voice or the announcer's own recording reads it
+ *
+ * arguments:
+ * * message - the announcement as the voice server would read it
+ * * players - who gets the announcement, null for everyone
+ * * source - who made it, null when the station speaks for itself
+ * * announcement_sound - its chime, a recorded announcer line reads the message out on its own
+ * * should_play_sound - as in [/proc/minor_announce]
+ */
+/proc/announce_blooper(message, list/players, atom/movable/source, announcement_sound, should_play_sound)
+	if(SStts.is_working())
+		return
+	// an admin's uploaded sound has no length to wait out, and it may well be their own voice
+	if(!length("[announcement_sound]"))
+		return
+	if((announcement_sound in SSstation.announcer.command_report_sounds) || (announcement_sound in assoc_to_values(SSstation.announcer.event_sounds)))
+		return
+	var/list/listeners = SStts.announcement_listeners(players, should_play_sound)
+	if(!length(listeners))
+		return
+	// the announcement computer speaks for the station
+	var/list/voice_and_pitch = list(/obj/machinery/announcement_system::blooper, /obj/machinery/announcement_system::blooper_pitch)
+	// a captain at the console speaks for themselves, an admin ghost has no squeak to lend
+	if(!isnull(source) && !isnull(source.blooper))
+		voice_and_pitch = source.get_speaking_blooper()
+	var/datum/blooper/blooper_sounds = pick(GLOB.blooper_voices[voice_and_pitch[1]])
+	var/datum/callback/announcement_line = CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(play_blooper),
+		listeners,
+		null,
+		blooper_sounds.radio_sound,
+		voice_and_pitch[2],
+		message,
+		TRUE,
+		FALSE,
+	)
+	addtimer(announcement_line, SSsounds.get_sound_length(announcement_sound) + BLOOPER_ANNOUNCEMENT_PAUSE)
+
+#undef BLOOPER_ANNOUNCEMENT_PAUSE

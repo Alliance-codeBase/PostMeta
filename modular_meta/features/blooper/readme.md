@@ -17,7 +17,7 @@
 ### TG Proc/File Changes:
 
 - code/game/machinery/telecomms/broadcasting.dm: `/datum/signal/subspace/vocal/broadcast()` bloops over the radio
-
+- code/__HELPERS/priority_announce.dm: `priority_announce()`, `minor_announce()`, `level_announce()` bloop announcements
 ### TGUI Files:
 
 - tgui/packages/tgui/interfaces/PreferencesMenu/preferences/features/character_preferences/blooper.tsx
