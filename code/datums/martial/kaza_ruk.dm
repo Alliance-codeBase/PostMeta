@@ -247,8 +247,8 @@
 	var/strike_language = "a knee strike"
 	// MASSMETA EDIT CHANGE END (krav_maga)
 
-	if(ishuman(source))
 	// MASSMETA EDIT REMOVAL START (krav_maga)
+	//if(ishuman(source))
 	//	var/mob/living/carbon/possible_human = source
 	//	var/obj/item/organ/tail/lizard/possible_lizard_tail = possible_human.get_organ_slot(ORGAN_SLOT_EXTERNAL_TAIL)
 	// MASSMETA EDIT REMOVAL END (krav_maga)
