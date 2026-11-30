@@ -121,8 +121,10 @@ GLOBAL_VAR_INIT(liquid_debug_colors, FALSE)
 	reagents.maximum_volume += 1000 /// each turf will hold 1000 units plus the base amount spread across the group
 	if(group_color)
 		T.liquids.color = group_color
+	if(group_alpha)
+		T.liquids.alpha = group_alpha
+	T.liquids.update_liquid_smooth()
 	process_group()
-
 /datum/liquid_group/proc/remove_from_group(turf/T, should_reprocess = TRUE)
 
 	if(T in burning_members)
@@ -537,6 +539,7 @@ GLOBAL_VAR_INIT(liquid_debug_colors, FALSE)
 			continue
 		member.liquids.alpha = group_alpha
 		member.liquids.color = group_color
+		member.liquids.update_liquid_smooth()
 
 ///Fire Related Procs / Handling
 

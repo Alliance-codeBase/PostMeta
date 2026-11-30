@@ -45,21 +45,29 @@
 	var/temporary_split_key
 
 /obj/effect/abstract/liquid_turf/smoothing_allowed(atom/smoothing_with, direction, junction)
-	if(istype(smoothing_with, /obj/effect/abstract/liquid_turf))
-		var/obj/effect/abstract/liquid_turf/other_liquid = smoothing_with
-		if(QDELETED(liquid_group) || QDELETED(other_liquid.liquid_group))
-			return NONE
-		if(other_liquid.liquid_group != liquid_group)
-			return NONE
-		if(my_turf?.turf_height != other_liquid.my_turf?.turf_height)
+	if(!istype(smoothing_with, /obj/effect/abstract/liquid_turf))
+		return junction
+
+	var/obj/effect/abstract/liquid_turf/other_liquid = smoothing_with
+	if(my_turf?.turf_height != other_liquid.my_turf?.turf_height)
+		return NONE
+	if(liquid_group && liquid_group == other_liquid.liquid_group)
+		return junction
+	if(color != other_liquid.color)
+		return NONE
+
+	var/dir_to_other = get_dir(my_turf, other_liquid.my_turf)
+	if(!ISDIAGONALDIR(dir_to_other))
+		if(!(other_liquid.my_turf in my_turf?.atmos_adjacent_turfs))
 			return NONE
 
 	return junction
 
 /obj/effect/abstract/liquid_turf/proc/update_liquid_smooth()
-	if(liquid_state != LIQUID_STATE_PUDDLE)
+	if(QDELETED(src))
 		return
-	QUEUE_SMOOTH(src)
+	if(liquid_state == LIQUID_STATE_PUDDLE)
+		QUEUE_SMOOTH(src)
 	QUEUE_SMOOTH_NEIGHBORS(src)
 
 /obj/effect/abstract/liquid_turf/Destroy()
@@ -112,7 +120,7 @@
 		icon_state = initial(icon_state)
 		base_icon_state = initial(base_icon_state)
 		QUEUE_SMOOTH(src)
-		QUEUE_SMOOTH_NEIGHBORS(src)
+	QUEUE_SMOOTH_NEIGHBORS(src)
 
 /obj/effect/abstract/liquid_turf/update_overlays()
 	. = ..()
