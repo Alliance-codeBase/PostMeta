@@ -20,7 +20,7 @@ GLOBAL_LIST_INIT(metacoin_brig_areas, zebra_typecacheof(list(
 	/// base metacoin reward for capturing this antagonist alive
 	var/capture_reward = 100
 	/// Security payout for killing or jailing this antagonist.
-	var/defeat_reward = 10
+	var/defeat_reward = 50
 
 /datum/antagonist/hypnotized
 	capture_reward = 0

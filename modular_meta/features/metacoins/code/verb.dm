@@ -3,7 +3,7 @@ ADMIN_VERB(mc_give, R_ADMIN, "Grant Metacoins", "Grant metacoins to a target cke
 	if(!target_ckey)
 		return
 
-	var/amount = tgui_input_number(user, "Metacoin amount to grant", "Grant Metacoins", 1, 1000, 1)
+	var/amount = tgui_input_number(user, "Metacoin amount to grant", "Grant Metacoins", 1, 10000, 1)
 	if(isnull(amount))
 		return
 
