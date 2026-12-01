@@ -381,7 +381,7 @@
 	name = "Spook Meter"
 	item_type = /obj/item/disk/computer/maintenance/spectre_meter
 /datum/metacoinshop/listing_variant/maint_disk/arcade
-	id = "game"
+	id = "arcade"
 	name = "Portable Arcade"
 	item_type = /obj/item/disk/computer/maintenance/arcade
 /datum/metacoinshop/listing_variant/maint_disk/theme
