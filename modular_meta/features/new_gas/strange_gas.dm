@@ -1,3 +1,3 @@
 /datum/gas/strange_gas
-	name = "Opasno-Nitratium"
+	name = "OPASNIUM"
 	desc = "Парень что это"
