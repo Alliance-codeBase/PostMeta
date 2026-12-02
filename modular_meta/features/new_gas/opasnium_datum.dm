@@ -8,4 +8,4 @@
 	gas_overlay = "antinoblium"
 	base_value = 5 // типо ПОЯВИЛСЯ НА 5 МАССМЕТЕ
 	desc = "Парень что это"
-	primary_color = "#ff0000"
+	primary_color = COLOR_MAROON
