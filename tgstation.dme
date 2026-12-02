@@ -7247,4 +7247,7 @@
 #include "interface\fonts\vcr_osd_mono.dm"
 #include "massmeta\modular_meta_features.dm"
 #include "modular_meta\main_modular_include.dm"
+#include "modular_meta\features\bezumium_gas\bezumium_breath.dm"
+#include "modular_meta\features\bezumium_gas\bezumium_canister.dm"
+#include "modular_meta\features\bezumium_gas\bezumium_datum.dm"
 // END_INCLUDE
