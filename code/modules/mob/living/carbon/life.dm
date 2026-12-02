@@ -395,6 +395,7 @@
 
 	// Massmeta Add
 	if(opasnium_pp)
+		src.say("ЧЁРТ ПАРЕНЬ...... ЧТО-ТО В ВОЗДУХЕ.... ОООО ЧЁЁЁЁРТ.... О БОЖЕ...")
 		to_chat(src, span_notice("О ЧЁРТ ПАРЕНЬ ЧТО ЗА... В ВОЗДУХЕ.... ЧЁРТ О БОЖЕ ОЙ...."))
 		gib()
 	// Massmeta Add End
