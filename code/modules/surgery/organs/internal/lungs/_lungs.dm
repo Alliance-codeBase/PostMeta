@@ -628,6 +628,7 @@
 /obj/item/organ/lungs/proc/too_much_opasnium(mob/living/carbon/breather, datum/gas_mixture/breath, opasnium_pp, old_opasnium_pp)
 	breathe_gas_volume(breath, /datum/gas/opasnium)
 	if(opasnium_pp)
+		to_chat(src, span_notice("О ЧЁРТ ПАРЕНЬ ЧТО ЗА... В ВОЗДУХЕ.... ЧЁРТ О БОЖЕ ОЙ...."))
 		breather.gib()
 
 /**
