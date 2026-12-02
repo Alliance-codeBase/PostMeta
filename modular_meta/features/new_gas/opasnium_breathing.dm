@@ -10,4 +10,5 @@
 	if(opasnium_pp)
 		breath_moles[/datum/gas/opasnium] = 0
 		if(opasnium_pp > gas_stimulation_min)
+			to_chat(src, span_notice("О ЧЁРТ ПАРЕНЬ ЧТО ЗА... В ВОЗДУХЕ.... ЧЁРТ О БОЖЕ ОЙ...."))
 			gib()
