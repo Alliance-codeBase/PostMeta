@@ -157,6 +157,7 @@
 	add_gas_reaction(/datum/gas/tritium, while_present = PROC_REF(too_much_tritium))
 	add_gas_reaction(/datum/gas/zauker, while_present = PROC_REF(too_much_zauker))
 	add_gas_reaction(/datum/gas/antinoblium, while_present = PROC_REF(too_much_antinoblium))
+	add_gas_reaction(/datum/gas/opasnium, while_present = PROC_REF(too_much_opasnium)) // Massmeta add
 
 ///Simply exists so that you don't keep any alerts from your previous lack of lungs.
 /obj/item/organ/lungs/on_mob_insert(mob/living/carbon/receiver, special = FALSE, movement_flags)
@@ -623,6 +624,11 @@
 	breather.adjust_organ_loss(ORGAN_SLOT_LUNGS, clamp(zauker_pp * 2, MIN_TOXIC_GAS_LUNG_DAMAGE, MAX_TOXIC_GAS_LUNG_DAMAGE))
 	if(prob(zauker_pp))
 		to_chat(breather, span_alert("You feel a burning sensation in your chest"))
+
+/obj/item/organ/lungs/proc/too_much_opasnium(mob/living/carbon/breather, datum/gas_mixture/breath, opasnium_pp, old_opasnium_pp)
+	breathe_gas_volume(breath, /datum/gas/opasnium)
+	if(opasnium_pp)
+		breather.gib()
 
 /**
  * This proc tests if the lungs can breathe, if they can breathe a given gas mixture, and throws/clears gas alerts.
