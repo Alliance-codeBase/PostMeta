@@ -25,14 +25,11 @@ FADE_OUT_SECONDS = 0.1
 
 # same lowpass the tts puts on a gas mask
 MUFFLED_FILTER = "lowpass=f=750,volume=2"
-# tail silence off so the static dies with the sound, then crackle and static,
-# cranked into a hard clip, four bits of sand and a walkie-talkie band
+# a walkie-talkie band, its little speaker pushed a bit too hard and a pinch of digital sand
 RADIO_FILTER = (
-    f"areverse,{LEADING_SILENCE_TRIM},areverse,"
-    "aeval=val(0)*(0.6+0.8*random(0))+0.06*(2*random(0)-1):c=same,"
-    "volume=15dB,asoftclip=type=hard:threshold=0.25,"
-    "acrusher=bits=4:mode=log:mix=0.9:samples=4:aa=0,"
-    "highpass=f=600,highpass=f=600,lowpass=f=2200,lowpass=f=2200"
+    "highpass=f=400,highpass=f=400,lowpass=f=3000,lowpass=f=3000,"
+    "volume=6dB,asoftclip=type=tanh,volume=-6dB,"
+    "acrusher=bits=8:mode=log:mix=0.3:aa=1"
 )
 
 FILTERS_BY_SUFFIX = {
