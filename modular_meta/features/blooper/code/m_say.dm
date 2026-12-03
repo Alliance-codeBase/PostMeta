@@ -125,7 +125,7 @@
 
 //ORIGINAL FILE: code/game/machinery/announcement_system.dm
 /obj/machinery/announcement_system
-	blooper = /datum/blooper/bloop::name
+	blooper = /datum/blooper/pop::name
 
 /obj/machinery/announcement_system/post_machine_initialize()
 	. = ..()
