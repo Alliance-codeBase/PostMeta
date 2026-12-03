@@ -61,6 +61,13 @@
 	radio_sound = 'modular_meta/features/blooper/sound/green_mohawk_radio.ogg'
 	radio_muffled_sound = 'modular_meta/features/blooper/sound/green_mohawk_radio_muffled.ogg'
 
+/datum/blooper/hiss
+	name = "Hiss"
+	sound = 'modular_meta/features/blooper/sound/hiss.ogg'
+	muffled_sound = 'modular_meta/features/blooper/sound/hiss_muffled.ogg'
+	radio_sound = 'modular_meta/features/blooper/sound/hiss_radio.ogg'
+	radio_muffled_sound = 'modular_meta/features/blooper/sound/hiss_radio_muffled.ogg'
+
 /datum/blooper/hoot
 	name = "Hoot"
 	sound = 'modular_meta/features/blooper/sound/hoot.ogg'
