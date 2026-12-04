@@ -127,7 +127,8 @@
 /obj/machinery/announcement_system
 	blooper = /datum/blooper/pop::name
 
-/obj/machinery/announcement_system/post_machine_initialize()
-	. = ..()
-	// the voice server reads arrivals in the computer voice, so bloops wait for it to fall
-	voice = SStts.computer_voice
+/obj/machinery/announcement_system/say_blooper(message, list/message_mods, list/hearers, frequency)
+	// the voice server reads every line of ours in the computer voice, even when it came up after us
+	if(SStts.is_working())
+		return
+	return ..()
