@@ -69,11 +69,11 @@ GLOBAL_ALIST_INIT(supporters, alist())
 CREATE EVENT expire_supporters
 ON SCHEDULE EVERY 1 MINUTE
 DO
-    UPDATE supporter
-    SET tier = 0,
-        permanent = TRUE
-    WHERE tier > 0
-      AND expires_at <= UTC_TIMESTAMP();
+	UPDATE supporter
+	SET tier = 0,
+	permanent = TRUE
+	WHERE tier > 0
+		AND expires_at <= UTC_TIMESTAMP();
 
 */
 
