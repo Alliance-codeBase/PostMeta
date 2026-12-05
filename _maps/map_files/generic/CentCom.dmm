@@ -8660,10 +8660,10 @@
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/supply)
 "Ch" = (
-/obj/machinery/portable_atmospherics/canister/bz,
 /obj/effect/turf_decal/stripes/line{
 	dir = 5
 	},
+/obj/machinery/portable_atmospherics/canister/opasnium,
 /turf/open/floor/iron/bluespace,
 /area/centcom/tdome/administration)
 "Cl" = (

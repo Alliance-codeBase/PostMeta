@@ -26,4 +26,5 @@ GLOBAL_LIST_INIT(gas_id_to_canister, init_gas_id_to_canister())
 		GAS_HELIUM = /obj/machinery/portable_atmospherics/canister/helium,
 		GAS_ANTINOBLIUM = /obj/machinery/portable_atmospherics/canister/antinoblium,
 		GAS_HALON = /obj/machinery/portable_atmospherics/canister/halon,
+		GAS_OPASNIUM = /obj/machinery/portable_atmospherics/canister/opasnium, // MASSMETA ADD: Opasnium
 	))

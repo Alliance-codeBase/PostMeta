@@ -201,6 +201,7 @@
 	var/n2o_pp = 0
 	var/nitrium_pp = 0
 	var/miasma_pp = 0
+	var/opasnium_pp = 0 // Massmeta Add
 
 	var/can_breathe_vacuum = HAS_TRAIT(src, TRAIT_NO_BREATHLESS_DAMAGE)
 
@@ -218,6 +219,7 @@
 		miasma_pp = breath.get_breath_partial_pressure(breath_moles[/datum/gas/miasma])
 		n2o_pp = breath.get_breath_partial_pressure(breath_moles[/datum/gas/nitrous_oxide])
 		nitrium_pp = breath.get_breath_partial_pressure(breath_moles[/datum/gas/nitrium])
+		opasnium_pp = breath.get_breath_partial_pressure(breath_moles[/datum/gas/opasnium]) // Massmeta Add
 
 	// Breath has 0 moles of gas.
 	else if(can_breathe_vacuum)
@@ -390,6 +392,13 @@
 	else if (n2o_euphoria == EUPHORIA_INACTIVE)
 		clear_mood_event("chemical_euphoria")
 	// Activate mood on first flag, remove on second, do nothing on third.
+
+	// Massmeta Add
+	if(opasnium_pp)
+		src.say("ЧЁРТ ПАРЕНЬ...... ЧТО-ТО В ВОЗДУХЕ.... ОООО ЧЁЁЁЁРТ.... О БОЖЕ...")
+		to_chat(src, span_notice("О ЧЁРТ ПАРЕНЬ ЧТО ЗА... В ВОЗДУХЕ.... ЧЁРТ О БОЖЕ ОЙ...."))
+		gib()
+	// Massmeta Add End
 
 	if(has_moles)
 		handle_breath_temperature(breath)
