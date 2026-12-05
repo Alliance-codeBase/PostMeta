@@ -72,7 +72,7 @@
 		/obj/item/assembly/flash,
 		/obj/item/melee/baton,
 	)
-	inbuilt_modules = list(/obj/item/mod/module/rescue_hook)
+	inbuilt_modules = list(/obj/item/mod/module/tether/rescue)
 	variants = list(
 		"salvation" = list(
 			MOD_ICON_OVERRIDE = 'modular_meta/features/not_enough_jobs/icons/modsuit.dmi',
@@ -109,15 +109,6 @@
 		),
 	)
 
-/obj/item/mod/module/rescue_hook
-	removable = FALSE
-	complexity = 0
-
-/obj/item/mod/module/rescue_hook/on_activation(mob/activator)
-	return
-
-/obj/item/mod/module/rescue_hook/used(mob/activator)
-
 // TETHER
 //
 
@@ -125,6 +116,9 @@
 	var/obj/projectile/tether
 
 /obj/projectile/tether/rescue
+	embed_type = /datum/embedding/tether_rescue
+	shrapnel_type = /obj/item/tether_anchor
+	damage = 0
 
 /datum/embedding/tether_rescue
 	embed_chance = 100
@@ -144,16 +138,26 @@
 		return FALSE
 	return ..()
 
+/obj/item/mod/module/tether/rescue/proc/pre_checks(atom/target)
+	if(!(allow_flags & MODULE_ALLOW_INCAPACITATED) && INCAPACITATED_IGNORING(mod.wearer, INCAPABLE_GRAB))
+		return FALSE
+	mod.wearer.face_atom(target)
+	if(!used() || (SEND_SIGNAL(target, COMSIG_ATOM_MOD_MODULE_USED, src) & COMPONENT_INTERRUPT_MODULE_USE))
+		return FALSE
+	return TRUE
+
 /obj/item/mod/module/tether/rescue/on_select_use(atom/target)
-	. = ..()
+	. = pre_checks(target)
 	if(!.)
 		return
 	tether = new /obj/projectile/tether/rescue(mod.wearer.loc, src)
 	tether.aim_projectile(target, mod.wearer)
 	tether.firer = mod.wearer
+	to_chat(mod.wearer, "yo mama")
 	playsound(src, 'sound/items/weapons/batonextend.ogg', 25, TRUE)
 	INVOKE_ASYNC(tether, TYPE_PROC_REF(/obj/projectile, fire))
 	drain_power(use_energy_cost)
+	to_chat(mod.wearer, "reeling up yo mama")
 	reel(mod.wearer, target)
 
 /obj/item/mod/module/tether/rescue/get_configuration()
@@ -167,30 +171,36 @@
 /obj/item/mod/module/tether/rescue/on_deactivation(mob/activator, display_message = TRUE, deleting = FALSE)
 	SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
 
-
 /obj/item/mod/module/tether/rescue/proc/reel(mob/user, mob/living/carbon/human/currently_hooked)
-	var/time = 0.1 SECONDS
-	if(DOING_INTERACTION_WITH_TARGET(user, currently_hooked))
-		return
+	var/time = 0.3 SECONDS
+	var/user_turf = get_turf(user)
+	var/dying_man_turf = get_turf(currently_hooked)
+	// if(DOING_INTERACTION_WITH_TARGET(user, currently_hooked))
+		//return
 
-	while(get_dist(currently_hooked, get_turf(src)) >= 1)
+	to_chat(user, "hooking up yo mama")
+
+	while(get_dist(user_turf, dying_man_turf) >= 1)
 		if(currently_hooked.buckled || currently_hooked.move_resist >= MOVE_FORCE_STRONG)
 			SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
 			balloon_alert(user, "[currently_hooked.p_they()] won't budge!")
 			break
 
 		if(!do_after(user, time, currently_hooked, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_TARGET_LOC_CHANGE, extra_checks = CALLBACK(src, PROC_REF(tether_check))))
+			to_chat(user, "mama broke me")
 			SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
-			return
+			break
 
 		playsound(src, /datum/sound_effect/reel, 50, vary = FALSE)
-		step_towards(currently_hooked, get_turf(src))
+		step_towards(currently_hooked, user_turf)
+		to_chat(user, "moving her to me/myself")
 		var/mob/living/carbon/human/human_user = user
 
-		if(get_step_to(currently_hooked, human_user))
+		if(get_dist(user_turf, dying_man_turf) <= 1)
+			to_chat(user, "carried ur mama")
 			human_user.fireman_carry(currently_hooked)
 			SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
 			break
 
 /obj/item/mod/module/tether/rescue/proc/tether_check()
-	return !QDELETED(tether)
+	return !HAS_TRAIT_FROM(mod.wearer, TRAIT_TETHER_ATTACHED, REF(src))
