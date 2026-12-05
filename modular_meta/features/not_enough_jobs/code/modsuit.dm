@@ -6,6 +6,7 @@
 		/obj/item/mod/module/health_analyzer,
 		/obj/item/mod/module/quick_carry,
 		/obj/item/mod/module/tether/rescue,
+		/obj/item/mod/module/quick_carry/advanced,
 	)
 
 /obj/item/clothing/head/mod/secmed
@@ -40,12 +41,8 @@
 		providing basic protection from pathogens, toxic-gasses, acid, and no ballistic protection whatsoever. \
 		This version was heavily-modified, once-again, by DeForest Medical. During a design competition several engineering teams submitted prototypes, leaving this prototype in surplus. \
 		The winning design entered production as the Rescue MOD-suit, nowadays used by Nanotrasen Emergency Response Teams. \
-		This one features much more resillient front-plate than the civillian counterpart. It provides great protection any types of damage user might encounter, especially bio-weaponry, laser and ballistic weaponry \
-		Nanotrasen rarely issues a full combat medic suite to its Spinward outposts, however it found it's usage when APSD <i> also known as DAP </i> agents were tasked to transfer or watch high value prisoners on Nanotrasen space stations, \
-		due to station policies DAP's beloved MK II SWAT-suits and <b> especially ballistic weaponry </b> were disallowed even for security personnel. \
-		That's when the surplus MODsuits came in handy. As for the internal competition, although having excellent features and meeting most of the specification for an unknown reason it was rejected, even though \
-		many users of this prototype especially <b> liked the rescue hook module that allowed seamless rescue operations of injured personell during combat encounters, \
-		allowing user to \"fish-out\" a person from a distant or a dangerous location </b>"
+		This one features much more resillient front-plate than the civillian counterpart. It provides great protection any types of damage user might encounter, especially bio-weaponry, laser and ballistic weaponry"
+
 	default_skin = "salvation"
 	armor_type = /datum/armor/mod_theme_security
 	charge_drain = DEFAULT_CHARGE_DRAIN * 1.5
@@ -109,11 +106,9 @@
 		),
 	)
 
-// TETHER
-//
-
 /obj/item/mod/module/tether/rescue
 	var/obj/projectile/tether
+	removable = FALSE
 
 /obj/projectile/tether/rescue
 	embed_type = /datum/embedding/tether_rescue
@@ -138,69 +133,75 @@
 		return FALSE
 	return ..()
 
-/obj/item/mod/module/tether/rescue/proc/pre_checks(atom/target)
-	if(!(allow_flags & MODULE_ALLOW_INCAPACITATED) && INCAPACITATED_IGNORING(mod.wearer, INCAPABLE_GRAB))
-		return FALSE
-	mod.wearer.face_atom(target)
-	if(!used() || (SEND_SIGNAL(target, COMSIG_ATOM_MOD_MODULE_USED, src) & COMPONENT_INTERRUPT_MODULE_USE))
-		return FALSE
-	return TRUE
-
 /obj/item/mod/module/tether/rescue/on_select_use(atom/target)
-	. = pre_checks(target)
+	. = call(src, /obj/item/mod/module/proc/on_select_use)(target) // lol
 	if(!.)
 		return
+
+	if(!ishuman(target))
+		return
+
+	var/mob/living/carbon/human/human_target = target
+
+	if(!human_target.body_position == LYING_DOWN)
+		balloon_alert(mod.wearer, "[human_target] must be lying down")
+		return
+
 	tether = new /obj/projectile/tether/rescue(mod.wearer.loc, src)
-	tether.aim_projectile(target, mod.wearer)
+	tether.aim_projectile(human_target, mod.wearer)
 	tether.firer = mod.wearer
-	to_chat(mod.wearer, "yo mama")
 	playsound(src, 'sound/items/weapons/batonextend.ogg', 25, TRUE)
 	INVOKE_ASYNC(tether, TYPE_PROC_REF(/obj/projectile, fire))
 	drain_power(use_energy_cost)
-	to_chat(mod.wearer, "reeling up yo mama")
-	reel(mod.wearer, target)
-
-/obj/item/mod/module/tether/rescue/get_configuration()
-	. = ..()
-	.["cut_tethers"] = add_ui_configuration("Cut Tethers", "button", "scissors")
-
-/obj/item/mod/module/tether/rescue/configure_edit(key, value)
-	if (key == "cut_tethers")
-		SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
+	addtimer(CALLBACK(src, PROC_REF(reel), mod.wearer, target), 1.7 SECONDS)
 
 /obj/item/mod/module/tether/rescue/on_deactivation(mob/activator, display_message = TRUE, deleting = FALSE)
 	SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
 
 /obj/item/mod/module/tether/rescue/proc/reel(mob/user, mob/living/carbon/human/currently_hooked)
 	var/time = 0.3 SECONDS
-	var/user_turf = get_turf(user)
-	var/dying_man_turf = get_turf(currently_hooked)
-	// if(DOING_INTERACTION_WITH_TARGET(user, currently_hooked))
-		//return
+	while(get_dist(get_turf(user), get_turf(currently_hooked)) >= 1)
 
-	to_chat(user, "hooking up yo mama")
+		if(!currently_hooked.body_position == LYING_DOWN)
+			balloon_alert(user, "[currently_hooked] must be lying down")
+			SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
+			return
 
-	while(get_dist(user_turf, dying_man_turf) >= 1)
+		if(!HAS_TRAIT(mod.wearer, TRAIT_TETHER_ATTACHED))
+			SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
+			return
+
 		if(currently_hooked.buckled || currently_hooked.move_resist >= MOVE_FORCE_STRONG)
 			SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
 			balloon_alert(user, "[currently_hooked.p_they()] won't budge!")
-			break
+			return
 
-		if(!do_after(user, time, currently_hooked, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_TARGET_LOC_CHANGE, extra_checks = CALLBACK(src, PROC_REF(tether_check))))
-			to_chat(user, "mama broke me")
+		if(!do_after(user, time, currently_hooked, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_TARGET_LOC_CHANGE))
 			SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
-			break
+			return
 
 		playsound(src, /datum/sound_effect/reel, 50, vary = FALSE)
-		step_towards(currently_hooked, user_turf)
-		to_chat(user, "moving her to me/myself")
-		var/mob/living/carbon/human/human_user = user
+		step_towards(currently_hooked, get_turf(user))
 
-		if(get_dist(user_turf, dying_man_turf) <= 1)
-			to_chat(user, "carried ur mama")
-			human_user.fireman_carry(currently_hooked)
-			SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
+		if(get_dist(get_turf(user), get_turf(currently_hooked)) <= 1)
 			break
 
-/obj/item/mod/module/tether/rescue/proc/tether_check()
-	return !HAS_TRAIT_FROM(mod.wearer, TRAIT_TETHER_ATTACHED, REF(src))
+	var/mob/living/carbon/human/human_user = user
+	human_user.fireman_carry(currently_hooked)
+	SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
+	currently_hooked.reagents.add_reagent(/datum/reagent/medicine/omnizine, 5)
+	drain_power(use_energy_cost)
+	return
+
+/obj/item/choice_beacon/space_suit/brigphys
+
+/obj/item/choice_beacon/space_suit/brigphys/generate_display_names()
+	var/static/list/suits
+	if(!suits)
+		suits = list()
+		var/list/possible_suits = list(
+			/obj/item/mod/control/pre_equipped/medical/secmed,
+		)
+		for(var/obj/item/suit as anything in possible_suits)
+			suits[initial(suit.name)] = suit
+	return suits
