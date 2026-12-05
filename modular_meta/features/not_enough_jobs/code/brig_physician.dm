@@ -28,6 +28,7 @@
 	backpack = /obj/item/storage/backpack/brig_physician
 	satchel = /obj/item/storage/backpack/satchel/brig_physician
 	duffelbag = /obj/item/storage/backpack/duffelbag/brig_physician
+	shoes = /obj/item/clothing/shoes/jackboots
 	backpack_contents = list(/obj/item/choice_beacon/space_suit/brigphys)
 
 /datum/id_trim/job/brig_physician
