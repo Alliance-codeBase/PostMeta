@@ -57,7 +57,7 @@
 #include "features\ntts-nd-tg-tts\includes.dm"
 #include "features\meta_redesign\includes.dm"
 #include "features\holidays\includes.dm"
-#include "features\jukeboxes_music\code\music.dm"
+#include "features\jukeboxes_music\include.dm"
 #include "features\mentors\includes.dm"
 #include "features\arcades\includes.dm"
 #include "features\progressive_traitor\includes.dm"
@@ -80,6 +80,8 @@
 #include "reverts\nanomed\includes.dm"
 #include "reverts\satchels_back\includes.dm"
 #include "reverts\d_sword\includes.dm"
+#include "reverts\krav_maga\includes.dm"
+#include "reverts\kitsune\includes.dm"
 
 /* --- Tweaks --- */
 
