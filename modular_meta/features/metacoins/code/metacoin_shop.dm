@@ -296,6 +296,7 @@ GLOBAL_DATUM(metacoin_shop_controller, /datum/metacoin_shop_controller)
 	var/balance = shop.wallet.fetch_balance(client_ckey)
 
 	data["isOpen"] = shop.is_open_for(owner)
+	data["isPregame"] = shop.is_open()
 	data["balance"] = isnull(balance) ? 0 : balance
 	data["preroundItems"] = shop.catalog_ui(client_ckey, balance, shop.preround_catalog, shop.get_pending_items(client_ckey))
 	data["persistentItems"] = shop.catalog_ui(client_ckey, balance, shop.persistent_catalog, shop.persistent.get_owned(client_ckey))

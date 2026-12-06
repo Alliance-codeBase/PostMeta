@@ -46,6 +46,7 @@ type ShopCategory = {
 
 type Data = {
   isOpen: BooleanLike;
+  isPregame: BooleanLike;
   balance: number;
   preroundCategories: ShopCategory[];
   preroundItems: ShopItem[];
@@ -89,6 +90,7 @@ const sortByPrice = (items: ShopItem[]) =>
 type PreroundListingProps = {
   item: ShopItem;
   isOpen: boolean;
+  isPregame: boolean;
   autoBuyEnabled: boolean;
   selectedVariant: string | null | undefined;
   onSelectVariant: (variant: string) => void;
@@ -96,8 +98,14 @@ type PreroundListingProps = {
 
 const PreroundListing = (props: PreroundListingProps) => {
   const { act } = useBackend<Data>();
-  const { item, isOpen, autoBuyEnabled, selectedVariant, onSelectVariant } =
-    props;
+  const {
+    item,
+    isOpen,
+    isPregame,
+    autoBuyEnabled,
+    selectedVariant,
+    onSelectVariant,
+  } = props;
   const isAntagToken = item.kind === 'antag_token';
   const owned = Boolean(item.owned);
   const canAfford = Boolean(item.canAfford);
@@ -105,8 +113,9 @@ const PreroundListing = (props: PreroundListingProps) => {
   const tokenSoldOut = isAntagToken && tokensLeft <= 0;
   const currentVariant = parseVariant(selectedVariant);
 
+  const forSale = isAntagToken ? isPregame : isOpen;
   const buttonDisabled =
-    !isOpen || owned || !canAfford || tokenSoldOut || autoBuyEnabled;
+    !forSale || owned || !canAfford || tokenSoldOut || autoBuyEnabled;
 
   const buttonText = isAntagToken
     ? `Choose Role (${item.price})`
@@ -230,6 +239,12 @@ const PreroundListing = (props: PreroundListingProps) => {
             </Box>
           )}
 
+          {isAntagToken && !isPregame && !owned && (
+            <Box mt={1} color="bad">
+              Antag tokens are sold only before round start.
+            </Box>
+          )}
+
           {tokenSoldOut && !owned && (
             <Box mt={1} color="bad">
               No antag tokens left this round.
@@ -245,6 +260,7 @@ export const MetaCoinShop = () => {
   const { act, data } = useBackend<Data>();
   const {
     isOpen,
+    isPregame,
     balance,
     preroundCategories,
     preroundItems,
@@ -356,6 +372,7 @@ export const MetaCoinShop = () => {
                           <PreroundListing
                             item={item}
                             isOpen={Boolean(isOpen)}
+                            isPregame={Boolean(isPregame)}
                             autoBuyEnabled={autoBuyEnabled}
                             selectedVariant={
                               autoBuyEnabled
