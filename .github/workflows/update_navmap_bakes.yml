@@ -1,21 +1,21 @@
 name: Update generated navmaps
 
 on:
-  push:
-    branches: [master]
-    paths:
-      - '**.dm'
-      - '**.dme'
-      - '_maps/**'
-      - 'build/navmaps/**'
-      - 'dependencies.sh'
-      - 'tools/build_navmaps.py'
-      - 'tools/build/**'
-      - 'tools/bootstrap/**'
-      - 'tools/ci/**'
-      - '.github/actions/**'
-      - '.github/workflows/check_navmap_bakes.yml'
-      - '.github/workflows/update_navmap_bakes.yml'
+  #push: # MASSMETA EDIT - our maps have no bakes, the server bakes them at roundstart
+  #  branches: [master]
+  #  paths:
+  #    - '**.dm'
+  #    - '**.dme'
+  #    - '_maps/**'
+  #    - 'build/navmaps/**'
+  #    - 'dependencies.sh'
+  #    - 'tools/build_navmaps.py'
+  #    - 'tools/build/**'
+  #    - 'tools/bootstrap/**'
+  #    - 'tools/ci/**'
+  #    - '.github/actions/**'
+  #    - '.github/workflows/check_navmap_bakes.yml'
+  #    - '.github/workflows/update_navmap_bakes.yml'
   workflow_dispatch:
 
 concurrency:
