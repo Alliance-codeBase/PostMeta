@@ -1,3 +1,6 @@
+#include "code\echo\plaque.dm"
+#include "code\echo\shuttles.dm"
+
 #include "code\protos\shuttles.dm"
 
 #include "code\stroika\areas.dm"
