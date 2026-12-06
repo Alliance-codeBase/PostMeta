@@ -178,6 +178,6 @@
 		listing.on_bought(src, ckey(player_client.ckey), player_mob, player_client, balance_after)
 		bought_names += listing.name
 	if(length(bought_names))
-		notify_bought(player_mob, "Auto-bought [english_list(bought_names)] for [order["cost"]] metacoins. They will be delivered on first roundstart spawn.")
+		notify_bought(player_mob, "Auto-bought [english_list(bought_names)] for [order["cost"]] metacoins. They will be delivered on spawn.")
 	if(length(order["skipped"]))
 		to_chat(player_mob, span_warning("Auto-buy skipped: [english_list(order["skipped"])]"))
