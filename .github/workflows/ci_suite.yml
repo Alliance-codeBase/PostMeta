@@ -33,19 +33,10 @@ jobs:
     needs: start_gate
     uses: ./.github/workflows/run_linters.yml
 
-<<<<<<< HEAD
   #check_navmap_bakes: # MASSMETA EDIT - our maps have no bakes, the server bakes them at roundstart
   #  name: Check generated navmaps
   #  needs: start_gate
   #  uses: ./.github/workflows/check_navmap_bakes.yml
-=======
-  check_navmap_bakes:
-    name: Check generated navmaps
-    needs: start_gate
-    permissions:
-      contents: read
-    uses: ./.github/workflows/check_navmap_bakes.yml
->>>>>>> upstream/master
 
   collect_data:
     name: Collect Data
