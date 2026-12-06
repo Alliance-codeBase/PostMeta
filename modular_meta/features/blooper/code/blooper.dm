@@ -73,11 +73,12 @@ GLOBAL_LIST_INIT(blooper_voices, init_blooper_voices())
  * * sound_file - one bloop
  * * pitch - frequency multiplier
  * * message - its vowels set the bloop count, its punctuation the tune
- * * radio - over the radio, straight into the ear and quieter
+ * * radio - over the radio, straight into the ear
  * * whisper - hushed, the whole line quieter and lower
+ * * volume_preference - the hearer's slider for this kind of bloop
  * * on_said - called once the line and the breath after it are over
  */
-/proc/play_blooper(list/hearers, atom/movable/speaker, sound_file, pitch, message, radio, whisper, datum/callback/on_said)
+/proc/play_blooper(list/hearers, atom/movable/speaker, sound_file, pitch, message, radio, whisper, datum/preference/numeric/volume/volume_preference, datum/callback/on_said)
 	// marks count only before a space or the end, 3.14 and кто-то don't break a phrase
 	var/static/regex/phrase_ends = regex(@"[.,!?;:…—–-]+(?:\s+|$)")
 	var/static/regex/vowels = regex(@"[аеёиоуыэюяaeiouy]", "gi")
@@ -146,7 +147,7 @@ GLOBAL_LIST_INIT(blooper_voices, init_blooper_voices())
 	// аааааа gets the start and the ending, nobody misses the middle
 	if(length(bloops) > BLOOPER_MAX_BLOOPS)
 		bloops.Cut(BLOOPER_MAX_BLOOPS - BLOOPER_KEPT_TAIL + 1, length(bloops) - BLOOPER_KEPT_TAIL + 1)
-	bloop(hearers, speaker, sound_file, radio, bloops, on_said)
+	bloop(hearers, speaker, sound_file, radio, volume_preference, bloops, on_said)
 
 #undef BLOOPER_INTERVAL
 #undef BLOOPER_COMMA_PAUSE
@@ -162,8 +163,6 @@ GLOBAL_LIST_INIT(blooper_voices, init_blooper_voices())
 
 /// bloop loudness before the listener's slider
 #define BLOOPER_VOLUME 60
-/// 3/4 of the local bloops, like radio TTS out of the box
-#define BLOOPER_RADIO_VOLUME (BLOOPER_VOLUME * 0.75)
 /// your own bloops, 60 of 85 like your own TTS voice
 #define BLOOPER_SELF_VOLUME (BLOOPER_VOLUME * 60 / 85)
 
@@ -171,10 +170,10 @@ GLOBAL_LIST_INIT(blooper_voices, init_blooper_voices())
  * the next bloop of a line for everyone in hearers, then queues the one after
  *
  * arguments:
- * * hearers, speaker, sound_file, radio, on_said - as in [/proc/play_blooper]
+ * * hearers, speaker, sound_file, radio, volume_preference, on_said - as in [/proc/play_blooper]
  * * bloops - the rest of the line, each with its pitch, loudness and the gap after it
  */
-/proc/bloop(list/hearers, atom/movable/speaker, sound_file, radio, list/bloops, datum/callback/on_said)
+/proc/bloop(list/hearers, atom/movable/speaker, sound_file, radio, datum/preference/numeric/volume/volume_preference, list/bloops, datum/callback/on_said)
 	var/turf/source = get_turf(speaker)
 	// said it all, or gibbed mid-sentence and the rest goes unsaid
 	if(!length(bloops) || (!isnull(speaker) && isnull(source)))
@@ -184,10 +183,8 @@ GLOBAL_LIST_INIT(blooper_voices, init_blooper_voices())
 	var/list/next_bloop = popleft(bloops)
 	for(var/mob/listener as anything in hearers)
 		var/volume = BLOOPER_VOLUME
-		if(radio)
-			volume = BLOOPER_RADIO_VOLUME
 		// your own voice is quieter from the inside
-		else if(listener == speaker)
+		if(listener == speaker)
 			volume = BLOOPER_SELF_VOLUME
 		listener.playsound_local(
 			(radio ? null : source), // radio goes straight into the ear
@@ -196,13 +193,12 @@ GLOBAL_LIST_INIT(blooper_voices, init_blooper_voices())
 			vary = TRUE,
 			frequency = next_bloop[BLOOP_PITCH],
 			max_distance = SOUND_RANGE,
-			volume_preference = /datum/preference/numeric/volume/sound_blooper_volume,
+			volume_preference = volume_preference,
 		)
 	// the next bloop, or the breath before the next line
-	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(bloop), hearers, speaker, sound_file, radio, bloops, on_said), next_bloop[BLOOP_GAP])
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(bloop), hearers, speaker, sound_file, radio, volume_preference, bloops, on_said), next_bloop[BLOOP_GAP])
 
 #undef BLOOPER_VOLUME
-#undef BLOOPER_RADIO_VOLUME
 #undef BLOOPER_SELF_VOLUME
 
 #undef BLOOP_PITCH
@@ -247,6 +243,7 @@ GLOBAL_LIST_INIT(blooper_voices, init_blooper_voices())
 		message,
 		TRUE,
 		FALSE,
+		/datum/preference/numeric/volume/sound_blooper_announcement_volume,
 	)
 	addtimer(announcement_line, SSsounds.get_sound_length(announcement_sound) + BLOOPER_ANNOUNCEMENT_PAUSE)
 

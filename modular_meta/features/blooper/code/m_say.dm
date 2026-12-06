@@ -59,10 +59,13 @@
 	var/list/voice_and_pitch = get_speaking_blooper()
 	var/datum/blooper/blooper_sounds = pick(GLOB.blooper_voices[voice_and_pitch[1]])
 	var/sound_file
+	var/volume_preference
 	if(radio)
 		sound_file = muffled ? blooper_sounds.radio_muffled_sound : blooper_sounds.radio_sound
+		volume_preference = /datum/preference/numeric/volume/sound_blooper_radio_volume
 	else
 		sound_file = muffled ? blooper_sounds.muffled_sound : blooper_sounds.sound
+		volume_preference = /datum/preference/numeric/volume/sound_blooper_volume
 	var/datum/callback/line = CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(play_blooper),
 		bloop_hearers,
 		src,
@@ -71,6 +74,7 @@
 		message,
 		radio,
 		!!LAZYACCESS(message_mods, WHISPER_MODE),
+		volume_preference,
 		CALLBACK(src, PROC_REF(finish_bloop_line), channel),
 	)
 	LAZYADDASSOCLIST(unsaid_bloops, channel, line)

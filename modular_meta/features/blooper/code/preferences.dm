@@ -34,6 +34,22 @@
 	savefile_key = "sound_blooper_volume"
 	savefile_identifier = PREFERENCE_PLAYER
 
+/// bloop volume over the radio
+/datum/preference/numeric/volume/sound_blooper_radio_volume
+	category = PREFERENCE_CATEGORY_GAME_PREFERENCES
+	savefile_key = "sound_blooper_radio_volume"
+	savefile_identifier = PREFERENCE_PLAYER
+
+/datum/preference/numeric/volume/sound_blooper_radio_volume/create_default_value()
+	// 3/4 of the local bloops, like radio TTS out of the box
+	return 75
+
+/// bloop volume of station announcements
+/datum/preference/numeric/volume/sound_blooper_announcement_volume
+	category = PREFERENCE_CATEGORY_GAME_PREFERENCES
+	savefile_key = "sound_blooper_announcement_volume"
+	savefile_identifier = PREFERENCE_PLAYER
+
 /// bloop preview button
 /datum/preference_middleware/blooper
 	action_delegations = list(
@@ -51,5 +67,6 @@
 		message = "Так звучит мой голос. Нравится?", // bloops can't read, but they count vowels and hear a question
 		radio = FALSE,
 		whisper = FALSE,
+		volume_preference = /datum/preference/numeric/volume/sound_blooper_volume,
 	)
 	return TRUE
