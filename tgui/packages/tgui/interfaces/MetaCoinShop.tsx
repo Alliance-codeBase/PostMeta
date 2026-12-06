@@ -45,7 +45,7 @@ type ShopCategory = {
 };
 
 type Data = {
-  isPregame: BooleanLike;
+  isOpen: BooleanLike;
   balance: number;
   preroundCategories: ShopCategory[];
   preroundItems: ShopItem[];
@@ -88,7 +88,7 @@ const sortByPrice = (items: ShopItem[]) =>
 
 type PreroundListingProps = {
   item: ShopItem;
-  isPregame: boolean;
+  isOpen: boolean;
   autoBuyEnabled: boolean;
   selectedVariant: string | null | undefined;
   onSelectVariant: (variant: string) => void;
@@ -96,7 +96,7 @@ type PreroundListingProps = {
 
 const PreroundListing = (props: PreroundListingProps) => {
   const { act } = useBackend<Data>();
-  const { item, isPregame, autoBuyEnabled, selectedVariant, onSelectVariant } =
+  const { item, isOpen, autoBuyEnabled, selectedVariant, onSelectVariant } =
     props;
   const isAntagToken = item.kind === 'antag_token';
   const owned = Boolean(item.owned);
@@ -106,7 +106,7 @@ const PreroundListing = (props: PreroundListingProps) => {
   const currentVariant = parseVariant(selectedVariant);
 
   const buttonDisabled =
-    !isPregame || owned || !canAfford || tokenSoldOut || autoBuyEnabled;
+    !isOpen || owned || !canAfford || tokenSoldOut || autoBuyEnabled;
 
   const buttonText = isAntagToken
     ? `Choose Role (${item.price})`
@@ -132,7 +132,7 @@ const PreroundListing = (props: PreroundListingProps) => {
           {Boolean(item.autoBuySupported) && (
             <Button.Checkbox
               checked={autoBuyEnabled}
-              tooltip="Buy automatically at every roundstart while you can afford it."
+              tooltip="Buy automatically every round you join, while you can afford it."
               onClick={() =>
                 autoBuyEnabled
                   ? act('disable_autobuy', { itemId: item.id })
@@ -208,7 +208,7 @@ const PreroundListing = (props: PreroundListingProps) => {
 
           {autoBuyEnabled && !owned && (
             <Box mt={1} color="average">
-              Bought automatically at roundstart.
+              Bought automatically when you join the round.
             </Box>
           )}
 
@@ -244,7 +244,7 @@ const PreroundListing = (props: PreroundListingProps) => {
 export const MetaCoinShop = () => {
   const { act, data } = useBackend<Data>();
   const {
-    isPregame,
+    isOpen,
     balance,
     preroundCategories,
     preroundItems,
@@ -323,10 +323,8 @@ export const MetaCoinShop = () => {
           <Section
             title="Preround shop"
             buttons={
-              <Box color={isPregame ? 'good' : 'bad'}>
-                {isPregame
-                  ? 'Purchases are open (pregame)'
-                  : 'Purchases are closed'}
+              <Box color={isOpen ? 'good' : 'bad'}>
+                {isOpen ? 'Purchases are open' : 'Purchases are closed'}
               </Box>
             }
           >
@@ -357,7 +355,7 @@ export const MetaCoinShop = () => {
                         <Stack.Item key={item.id}>
                           <PreroundListing
                             item={item}
-                            isPregame={Boolean(isPregame)}
+                            isOpen={Boolean(isOpen)}
                             autoBuyEnabled={autoBuyEnabled}
                             selectedVariant={
                               autoBuyEnabled

@@ -10,7 +10,7 @@
 	var/icon
 	var/icon_state
 	var/list/variant_options = list()
-	/// Whether players can have this listing bought for them at every roundstart.
+	/// whether players can have this listing bought for them every round they join
 	var/autobuy_supported = FALSE
 
 /datum/metacoinshop/listing/New()
@@ -149,8 +149,8 @@
 	autobuy_supported = TRUE
 
 /datum/metacoinshop/listing/preround/buy(datum/metacoin_shop_controller/shop, target_ckey, client/player_client, variant, role_id)
-	if(!shop.is_open())
-		return list("ok" = FALSE, "error" = "shop_closed")
+	if(!shop.is_open_for(player_client))
+		return list("ok" = FALSE, "error" = "lobby_only")
 
 	var/list/pending_items = shop.preround_pending_by_ckey[target_ckey]
 	if(!islist(pending_items))
@@ -171,7 +171,7 @@
 	pending_items[id] = variant
 	var/mob/player_mob = player_client?.mob || get_mob_by_ckey(target_ckey)
 	on_bought(shop, target_ckey, player_mob, player_client, take["balance"])
-	notify_bought(player_mob, "Purchased [name] for [price] metacoins. It will be delivered on first roundstart spawn.")
+	notify_bought(player_mob, "Purchased [name] for [price] metacoins. It will be delivered on spawn.")
 	return list("ok" = TRUE)
 
 /// Returns the error code that keeps the player from buying this listing for the round, or null when nothing does.
