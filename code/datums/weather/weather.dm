@@ -596,3 +596,51 @@
 	return gen_overlay_cache
 
 #undef MAX_TURFS_PER_TICK
+
+/datum/weather/snow_storm/space
+	area_type = /area/space
+	target_trait = ZTRAIT_STATION
+
+	weather_duration_lower = 10 MINUTES
+	weather_duration_upper = 10 MINUTES
+
+	telegraph_sound = null
+	weather_sound = null
+	end_sound = null
+
+/datum/space_snow_controller
+	var/active = FALSE
+	var/datum/weather/snow_storm/space/current_weather = null
+	var/timer_id
+
+/datum/space_snow_controller/New()
+	..()
+	start_cycle()
+
+/datum/space_snow_controller/proc/start_cycle()
+	timer_id = addtimer(CALLBACK(src, PROC_REF(tick)), 10 MINUTES, TIMER_STOPPABLE)
+
+/datum/space_snow_controller/proc/tick()
+	if(!active)
+		if(prob(33))
+			start_snow()
+	else
+		if(prob(33))
+			stop_snow()
+
+	start_cycle()
+
+/datum/space_snow_controller/proc/start_snow()
+	current_weather = new /datum/weather/snow_storm/space()
+	current_weather.start(TRUE)
+	active = TRUE
+
+/datum/space_snow_controller/proc/stop_snow()
+	if(current_weather)
+		current_weather.end()
+		QDEL_NULL(current_weather)
+	active = FALSE
+
+/datum/controller/subsystem/weather/Initialize()
+	. = ..()
+	new /datum/space_snow_controller()
