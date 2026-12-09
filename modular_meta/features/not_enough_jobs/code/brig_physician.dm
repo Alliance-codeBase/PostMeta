@@ -29,7 +29,7 @@
 	satchel = /obj/item/storage/backpack/satchel/brig_physician
 	duffelbag = /obj/item/storage/backpack/duffelbag/brig_physician
 	shoes = /obj/item/clothing/shoes/jackboots
-	backpack_contents = list(/obj/item/choice_beacon/space_suit/brigphys)
+	backpack_contents = list(/obj/item/choice_beacon/space_suit/brigphys = 1)
 
 /datum/id_trim/job/brig_physician
 	parent_type = /datum/id_trim/job/medical_doctor
@@ -198,7 +198,7 @@
 	name = "security medical locker"
 	icon = 'modular_meta/features/not_enough_jobs/icons/closet.dmi'
 	icon_state = "secmed"
-	req_access = list(ACCESS_SECURITY)
+	req_access = list(ACCESS_BRIG_PHYSICIAN)
 	paint_jobs = FALSE
 
 /obj/structure/closet/secure_closet/secmed/blue

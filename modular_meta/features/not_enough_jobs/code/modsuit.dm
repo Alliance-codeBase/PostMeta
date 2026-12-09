@@ -4,7 +4,6 @@
 		/obj/item/mod/module/storage,
 		/obj/item/mod/module/flashlight,
 		/obj/item/mod/module/health_analyzer,
-		/obj/item/mod/module/quick_carry,
 		/obj/item/mod/module/tether/rescue,
 		/obj/item/mod/module/quick_carry/advanced,
 	)
@@ -163,7 +162,7 @@
 	while(get_dist(get_turf(user), get_turf(currently_hooked)) >= 1)
 
 		if(!currently_hooked.body_position == LYING_DOWN)
-			balloon_alert(user, "[currently_hooked] must be lying down")
+			balloon_alert(user, "[lowertext(currently_hooked)] must be lying down")
 			SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
 			return
 
@@ -190,7 +189,7 @@
 	human_user.fireman_carry(currently_hooked)
 	SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
 	currently_hooked.reagents.add_reagent(/datum/reagent/medicine/omnizine, 5)
-	drain_power(use_energy_cost)
+	drain_power(use_energy_cost * 4)
 	return
 
 /obj/item/choice_beacon/space_suit/brigphys

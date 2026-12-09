@@ -7,8 +7,6 @@ GLOBAL_ALIST_INIT(supporters, alist())
 	like boosty, patreon) (if there any), 1 as a magic num here defines a tier of your sub
 */
 
-
-
 /// checks whether this person is a supporter
 /client/proc/issupporter(tier = 0)
 	if(!SSdbcore.Connect())
@@ -46,10 +44,7 @@ GLOBAL_ALIST_INIT(supporters, alist())
 			"tier" = text2num(query.item[2]),
 			)
 	qdel(query)
-	message_admins("debug: [supporters]") // remove me
-	message_admins("debug: [GLOB.supporters]") // remove me
 	return supporters
-
 
 /proc/supportify()
 	var/list/supporters = get_supporter_ckeys()
@@ -60,7 +55,6 @@ GLOBAL_ALIST_INIT(supporters, alist())
 		GLOB.supporters[ckey] = list(
 			"tier" = tier,
 		)
-	message_admins("debug: [GLOB.supporters]") // remove me
 
 // particularly no one uses sql events (may be wrong) out here, so i'm going to put it here
 /// This makes a schedule runned check (every minute), checking if any boosty (or any other service) subscriptions came to an end
