@@ -65,6 +65,7 @@
 #include "features\title_screenz\includes.dm"
 #include "features\_code_helpers\includes.dm"
 #include "features\hemag\includes.dm"
+#include "features\lobby_min_ready\includes.dm"
 
 /* --- Reverts --- */
 

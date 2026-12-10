@@ -188,6 +188,10 @@ SUBSYSTEM_DEF(ticker)
 			//countdown
 			if(timeLeft < 0)
 				return
+			//MASSMETA EDIT ADDITION BEGIN (lobby_min_ready)
+			if(!start_immediately)
+				wait_for_ready_players()
+			//MASSMETA EDIT ADDITION END
 			timeLeft -= wait
 
 			if(timeLeft <= 300 && !tipped)
