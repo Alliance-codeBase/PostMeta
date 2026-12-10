@@ -4,7 +4,6 @@
 		/obj/item/mod/module/storage,
 		/obj/item/mod/module/flashlight,
 		/obj/item/mod/module/health_analyzer,
-		/obj/item/mod/module/tether/rescue,
 		/obj/item/mod/module/quick_carry/advanced,
 	)
 
@@ -128,13 +127,6 @@
 	jostle_pain_mult = 0
 	pain_stam_pct = 0
 
-/obj/item/mod/module/tether/rescue/used(mob/activator)
-	if(HAS_TRAIT_FROM(mod.wearer, TRAIT_TETHER_ATTACHED, REF(src)))
-		balloon_alert(mod.wearer, "already tethered!")
-		playsound(src, 'sound/items/weapons/gun/general/dry_fire.ogg', 25, TRUE)
-		return FALSE
-	return ..()
-
 /obj/item/mod/module/tether/rescue/on_select_use(atom/target)
 	. = call(src, /obj/item/mod/module/proc/on_select_use)(target) // lol
 	if(!.)
@@ -155,6 +147,7 @@
 	playsound(src, 'sound/items/weapons/batonextend.ogg', 25, TRUE)
 	INVOKE_ASYNC(tether, TYPE_PROC_REF(/obj/projectile, fire))
 	drain_power(use_energy_cost)
+	// this is required, because we need to projectile to hit to embed in the target, only then pull it
 	addtimer(CALLBACK(src, PROC_REF(reel), mod.wearer, target), 1.7 SECONDS)
 
 /obj/item/mod/module/tether/rescue/on_deactivation(mob/activator, display_message = TRUE, deleting = FALSE)
@@ -162,14 +155,24 @@
 
 /obj/item/mod/module/tether/rescue/proc/reel(mob/user, mob/living/carbon/human/currently_hooked)
 	var/time = 0.3 SECONDS
+	log_combat(user, currently_hooked, "used mod-suit rescue-tether", src)
 	while(get_dist(get_turf(user), get_turf(currently_hooked)) >= 1)
+
+		if(QDELETED(user) || QDELETED(currently_hooked))
+    		return
+
+		// this prevents runtime if rescue-hook for some reason isn't on the target yet (e.g wizard time stop)
+		if(!HAS_TRAIT_FROM(mod.wearer, TRAIT_TETHER_ATTACHED) || !HAS_TRAIT_FROM(currently_hooked, TRAIT_TETHER_ATTACHED, REF(src)))
+			SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
+			return
 
 		if(!currently_hooked.body_position == LYING_DOWN)
 			balloon_alert(user, "[LOWER_TEXT(currently_hooked.name)] must be lying down")
 			SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
 			return
-
-		if(!HAS_TRAIT(mod.wearer, TRAIT_TETHER_ATTACHED))
+		// i'm definetly not writing code to pull people up/down through z-levels
+		if(get_turf(user).z != get_turf(currently_hooked).z)
+			balloon_alert(user, "tether snaps suddenly!")
 			SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
 			return
 
@@ -179,11 +182,13 @@
 			return
 
 		if(!do_after(user, time, currently_hooked, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_TARGET_LOC_CHANGE))
+			balloon_alert(user, "tether snaps suddenly!")
 			SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
 			return
 
 		playsound(src, /datum/sound_effect/reel, 50, vary = FALSE)
 		step_towards(currently_hooked, get_turf(user))
+		drain_power(use_energy_cost)
 
 		if(get_dist(get_turf(user), get_turf(currently_hooked)) <= 1)
 			break

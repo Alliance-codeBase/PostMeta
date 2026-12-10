@@ -29,7 +29,7 @@
 	satchel = /obj/item/storage/backpack/satchel/brig_physician
 	duffelbag = /obj/item/storage/backpack/duffelbag/brig_physician
 	shoes = /obj/item/clothing/shoes/jackboots
-	backpack_contents = list(/obj/item/choice_beacon/space_suit/brigphys = 1)
+	backpack_contents = list(/obj/item/choice_beacon/space_suit/brigphys = 1,)
 
 /datum/id_trim/job/brig_physician
 	parent_type = /datum/id_trim/job/medical_doctor
