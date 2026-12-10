@@ -106,6 +106,10 @@
 	)
 
 /obj/item/mod/module/tether/rescue
+	name = "\improper MOD emergency rescue module"
+	desc = "A custom-built grappling-hook powered by a winch capable of hauling the user. \
+		While some older models of cargo-oriented grapples have capacities of a few tons, \
+		these are only capable of working in zero-gravity environments, a blessing to some Engineers."
 	var/obj/projectile/tether
 	removable = FALSE
 
@@ -162,7 +166,7 @@
 	while(get_dist(get_turf(user), get_turf(currently_hooked)) >= 1)
 
 		if(!currently_hooked.body_position == LYING_DOWN)
-			balloon_alert(user, "[lowertext(currently_hooked)] must be lying down")
+			balloon_alert(user, "[LOWER_TEXT([currently_hooked.name])] must be lying down")
 			SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
 			return
 
