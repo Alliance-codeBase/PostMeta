@@ -204,6 +204,7 @@
 	return
 
 /obj/item/choice_beacon/space_suit/brigphys
+	w_class = WEIGHT_CLASS_NORMAL
 
 /obj/item/choice_beacon/space_suit/brigphys/generate_display_names()
 	var/static/list/suits
