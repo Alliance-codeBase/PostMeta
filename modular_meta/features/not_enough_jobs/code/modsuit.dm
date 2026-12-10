@@ -159,10 +159,10 @@
 	while(get_dist(get_turf(user), get_turf(currently_hooked)) >= 1)
 
 		if(QDELETED(user) || QDELETED(currently_hooked))
-    		return
+			return
 
 		// this prevents runtime if rescue-hook for some reason isn't on the target yet (e.g wizard time stop)
-		if(!HAS_TRAIT_FROM(mod.wearer, TRAIT_TETHER_ATTACHED) || !HAS_TRAIT_FROM(currently_hooked, TRAIT_TETHER_ATTACHED, REF(src)))
+		if(!HAS_TRAIT_FROM(mod.wearer, TRAIT_TETHER_ATTACHED, REF(src)) || !HAS_TRAIT_FROM(currently_hooked, TRAIT_TETHER_ATTACHED, REF(src)))
 			SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
 			return
 
@@ -170,8 +170,11 @@
 			balloon_alert(user, "[LOWER_TEXT(currently_hooked.name)] must be lying down")
 			SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
 			return
+
+		var/turf/user_turf = get_turf(user)
+		var/turf/target_turf = get_turf(currently_hooked)
 		// i'm definetly not writing code to pull people up/down through z-levels
-		if(get_turf(user).z != get_turf(currently_hooked).z)
+		if(user_turf.z != target_turf.z)
 			balloon_alert(user, "tether snaps suddenly!")
 			SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
 			return
