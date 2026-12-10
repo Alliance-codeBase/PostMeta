@@ -116,6 +116,25 @@
 	shrapnel_type = /obj/item/tether_anchor
 	damage = 0
 
+/obj/projectile/tether/rescue/on_embedded(datum/source, obj/item/payload, atom/hit)
+	SIGNAL_HANDLER
+	if(QDELETED(firer) || QDELETED(parent_module) || HAS_TRAIT_FROM(hit, TRAIT_TETHER_ATTACHED, REF(parent_module)))
+		qdel(payload)
+		return
+
+	firer.AddComponent(/datum/component/tether/rescue, hit, 7, "MODtether", payload, parent_module = parent_module, tether_trait_source = REF(parent_module))
+
+/datum/component/tether/rescue/UnregisterFromParent()
+	var/obj/item/tether_anchor/anchor = embed_target
+	. = ..()
+
+	if(!QDELETED(anchor))
+		QDEL_IN(anchor, 0)
+
+/datum/component/tether/rescue/on_embedded_removed(atom/source, mob/living/victim)
+	SIGNAL_HANDLER
+	qdel(src)
+
 /datum/embedding/tether_rescue
 	embed_chance = 100
 	fall_chance = 0
@@ -147,22 +166,32 @@
 	playsound(src, 'sound/items/weapons/batonextend.ogg', 25, TRUE)
 	INVOKE_ASYNC(tether, TYPE_PROC_REF(/obj/projectile, fire))
 	drain_power(use_energy_cost)
-	// this is required, because we need to projectile to hit to embed in the target, only then pull it
+	// this is required, because we need to projectile to hit and embed in the target, only then pull it
 	addtimer(CALLBACK(src, PROC_REF(reel), mod.wearer, target), 1.7 SECONDS)
 
 /obj/item/mod/module/tether/rescue/on_deactivation(mob/activator, display_message = TRUE, deleting = FALSE)
 	SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
 
 /obj/item/mod/module/tether/rescue/proc/reel(mob/user, mob/living/carbon/human/currently_hooked)
+	if(QDELETED(user) || QDELETED(currently_hooked))
+		return
+	if(!HAS_TRAIT_FROM(user, TRAIT_TETHER_ATTACHED, REF(src)) || !HAS_TRAIT_FROM(currently_hooked, TRAIT_TETHER_ATTACHED, REF(src)))
+		SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
+		return
+
 	var/time = 0.3 SECONDS
 	log_combat(user, currently_hooked, "used mod-suit rescue-tether", src)
+	user.visible_message(
+		span_notice("[user] starts reeling in [currently_hooked] with their rescue hook."),
+		span_notice("You start reeling in [currently_hooked] with your rescue hook."),
+	)
 	while(get_dist(get_turf(user), get_turf(currently_hooked)) >= 1)
 
 		if(QDELETED(user) || QDELETED(currently_hooked))
 			return
 
 		// this prevents runtime if rescue-hook for some reason isn't on the target yet (e.g wizard time stop)
-		if(!HAS_TRAIT_FROM(mod.wearer, TRAIT_TETHER_ATTACHED, REF(src)) || !HAS_TRAIT_FROM(currently_hooked, TRAIT_TETHER_ATTACHED, REF(src)))
+		if(!HAS_TRAIT_FROM(user, TRAIT_TETHER_ATTACHED, REF(src)) || !HAS_TRAIT_FROM(currently_hooked, TRAIT_TETHER_ATTACHED, REF(src)))
 			SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
 			return
 
@@ -174,7 +203,7 @@
 		var/turf/user_turf = get_turf(user)
 		var/turf/target_turf = get_turf(currently_hooked)
 		// i'm definetly not writing code to pull people up/down through z-levels
-		if(user_turf.z != target_turf.z)
+		if(!user_turf || !target_turf || user_turf.z != target_turf.z)
 			balloon_alert(user, "tether snaps suddenly!")
 			SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
 			return
@@ -188,6 +217,8 @@
 			balloon_alert(user, "tether snaps suddenly!")
 			SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
 			return
+		if(QDELETED(src) || QDELETED(user) || QDELETED(currently_hooked) || !HAS_TRAIT_FROM(currently_hooked, TRAIT_TETHER_ATTACHED, REF(src)))
+			return
 
 		playsound(src, /datum/sound_effect/reel, 50, vary = FALSE)
 		step_towards(currently_hooked, get_turf(user))
@@ -199,7 +230,10 @@
 	var/mob/living/carbon/human/human_user = user
 	human_user.fireman_carry(currently_hooked)
 	SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
-	currently_hooked.reagents.add_reagent(/datum/reagent/medicine/omnizine, 5)
+	var/datum/reagent/medicine/omnizine/omnizine = /datum/reagent/medicine/omnizine
+	var/datum/reagents/blood = currently_hooked?.reagents
+	if(blood && blood.get_reagent_amount(omnizine) + 5 < omnizine.overdose_threshold)
+		blood.add_reagent(omnizine, 5)
 	drain_power(use_energy_cost * 4)
 	return
 
