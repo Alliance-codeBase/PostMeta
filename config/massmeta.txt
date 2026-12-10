@@ -1,0 +1,7 @@
+# MassMeta config entries. Options from modular_meta live here instead of the TG config files.
+
+## Ready players needed for the round to start when the lobby countdown ends. Fewer ready players start an extra wait. 0 disables the check.
+LOBBY_MIN_READY 9
+
+## Extra wait in seconds when not enough players are ready. The round starts early as soon as LOBBY_MIN_READY players are ready, and anyway when it runs out.
+LOBBY_READY_WAIT 900

@@ -7,7 +7,7 @@
 ### TG Proc/File Changes:
 
 - code/controllers/subsystem/ticker.dm: `/datum/controller/subsystem/ticker/fire()` extends the lobby countdown while too few players are ready
-- config/config.txt: LOBBY_MIN_READY, LOBBY_READY_WAIT
+- config/massmeta.txt: LOBBY_MIN_READY, LOBBY_READY_WAIT
 
 ### TGUI Files:
 

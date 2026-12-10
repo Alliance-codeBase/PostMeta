@@ -9,6 +9,7 @@ $include interviews.txt
 $include lua.txt
 $include auxtools.txt
 $include map_vote.txt
+$include massmeta.txt
 
 # You can use the @ character at the beginning of a config option to lock it from being edited in-game
 # Example usage:
@@ -38,12 +39,6 @@ STATIONNAME Space Station 13
 
 ## Lobby time: This is the amount of time between rounds that players have to setup their characters and be ready.
 LOBBY_COUNTDOWN 120
-
-## Ready players needed for the round to start when the lobby countdown ends. Fewer ready players start an extra wait. 0 disables the check.
-LOBBY_MIN_READY 9
-
-## Extra wait in seconds when not enough players are ready. The round starts early as soon as LOBBY_MIN_READY players are ready, and anyway when it runs out.
-LOBBY_READY_WAIT 900
 
 ## Round End Time: This is the amount of time after the round ends that players have to murder death kill each other.
 ROUND_END_COUNTDOWN 90
