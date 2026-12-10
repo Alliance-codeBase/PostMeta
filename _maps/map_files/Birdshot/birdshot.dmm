@@ -13212,8 +13212,8 @@
 /obj/machinery/door/airlock{
 	name = "Abandoned Lab"
 	},
-/obj/structure/barricade/wooden,
 /obj/effect/mapping_helpers/airlock/access/all/science/xenobio,
+/obj/structure/barricade/wooden/crude,
 /turf/open/floor/plating,
 /area/station/science/xenobiology)
 "evw" = (
@@ -22788,8 +22788,8 @@
 /obj/machinery/door/airlock{
 	name = "Maintenance"
 	},
-/obj/structure/barricade/wooden,
 /obj/effect/mapping_helpers/airlock/access/any/medical/maintenance,
+/obj/structure/barricade/wooden/crude,
 /turf/open/floor/plating,
 /area/station/maintenance/department/medical/central)
 "hAB" = (
@@ -26251,9 +26251,9 @@
 /obj/machinery/door/airlock{
 	name = "Old Bridge Security Checkpoint"
 	},
-/obj/structure/barricade/wooden,
 /obj/effect/mapping_helpers/airlock/cutaiwire,
 /obj/effect/mapping_helpers/airlock/access/any/command/maintenance,
+/obj/structure/barricade/wooden/crude,
 /turf/open/floor/plating,
 /area/station/maintenance/fore/lesser)
 "iEQ" = (
@@ -53523,6 +53523,14 @@
 /obj/effect/mapping_helpers/airlock/access/all/security/general,
 /turf/open/floor/iron/textured_half,
 /area/station/security/brig/entrance)
+"rBa" = (
+/obj/machinery/door/airlock{
+	name = "Maintenance"
+	},
+/obj/effect/mapping_helpers/airlock/abandoned,
+/obj/structure/barricade/wooden/crude,
+/turf/open/floor/plating,
+/area/station/maintenance/starboard/greater)
 "rBc" = (
 /obj/structure/disposalpipe/segment,
 /obj/effect/decal/cleanable/dirt,
@@ -130496,7 +130504,7 @@ aJq
 ylD
 ylD
 ylD
-dYR
+rBa
 ylD
 ylD
 wts

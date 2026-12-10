@@ -165,7 +165,7 @@
 	while(get_dist(get_turf(user), get_turf(currently_hooked)) >= 1)
 
 		if(!currently_hooked.body_position == LYING_DOWN)
-			balloon_alert(user, "[LOWER_TEXT([currently_hooked.name])] must be lying down")
+			balloon_alert(user, "[LOWER_TEXT(currently_hooked.name)] must be lying down")
 			SEND_SIGNAL(src, COMSIG_MOD_TETHER_SNAP)
 			return
 
