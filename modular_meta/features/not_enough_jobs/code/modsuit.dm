@@ -105,7 +105,7 @@
 	)
 
 /obj/item/mod/module/tether/rescue
-	name = "\improper MOD emergency rescue module"
+	name = "\improper MOD emergency rescue-hook module"
 	desc = "A Deforest custom-built rescue-hook powered by a winch capable of hauling the target towards the user. \
 	special built-in safety mechanism disallows usage of rescue-hook on standing targets as it may cause severe or beyond-repair damage to the spine"
 	var/obj/projectile/tether

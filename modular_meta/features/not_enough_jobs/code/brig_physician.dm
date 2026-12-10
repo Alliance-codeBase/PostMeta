@@ -167,12 +167,23 @@
 
 /obj/item/reagent_containers/hypospray/brig_physician
 	name = "brig physician's hypospray"
-	desc = "A medical autoinjector designed by DeForest with cooperation of Aussec Armory; Allegedly first prototype was stolen from a deceased Cybersun operative during an <b> REDACTED </b>  operation abroad NTSS-<b>REDACTED</b>\
+	desc = "A medical autoinjector designed by DeForest with cooperation of Aussec Armory; Allegedly first prototype was stolen from a deceased Cybersun operative during an <b>REDACTED</b> operation abroad NTSS-<b>REDACTED</b>\
 	this version features an advanced piercing tip to administer medicine through protective clothing."
 	icon_state = "sec_hypo"
 	inhand_icon_state = "combat_hypo"
 	ignore_flags = TRUE
 	list_reagents = list(/datum/reagent/medicine/omnizine = 30)
+
+/obj/item/reagent_containers/hypospray/brig_physician/interact_with_atom(atom/interacting_with, mob/living/user, list/modifiers)
+	if(!isliving(interacting_with))
+		return NONE
+	user.visible_message(
+		span_warning("[user] is trying to inject [interacting_with] with [src]!"),
+		span_notice("You try to inject [interacting_with] with [src]!"),
+	)
+	if(!do_after(user, 3 SECONDS, interacting_with))
+		return NONE
+	return inject(interacting_with, user) ? ITEM_INTERACT_SUCCESS : ITEM_INTERACT_BLOCKING
 
 /obj/item/storage/bag/garment/brig_physician
 	name = "brig physician's garment bag"
