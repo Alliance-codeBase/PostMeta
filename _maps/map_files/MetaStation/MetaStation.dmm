@@ -2673,6 +2673,11 @@
 /obj/machinery/light/small/directional/south,
 /turf/open/floor/engine/vacuum,
 /area/station/engineering/atmos)
+"aWe" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/carpet,
+/area/station/security/brig)
 "aWg" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -5306,7 +5311,7 @@
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/turf/open/floor/wood,
+/turf/open/floor/carpet,
 /area/station/security/brig)
 "bPB" = (
 /obj/structure/sign/warning/biohazard,
@@ -6153,9 +6158,6 @@
 "cgF" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
-	},
-/obj/effect/turf_decal/tile/neutral/half/contrasted{
-	dir = 1
 	},
 /obj/structure/statue/snow/snowman,
 /turf/open/floor/fake_snow,
@@ -9567,10 +9569,6 @@
 /turf/open/floor/plating,
 /area/station/maintenance/disposal)
 "dqu" = (
-/obj/item/book/manual/wiki/security_space_law{
-	name = "space law";
-	pixel_y = 2
-	},
 /obj/structure/table/wood,
 /obj/machinery/firealarm/directional/east,
 /obj/structure/cable,
@@ -13012,13 +13010,6 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners,
 /turf/open/floor/iron/dark,
 /area/station/science/server)
-"ewj" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/structure/cable,
-/turf/open/floor/wood,
-/area/station/security/brig)
 "ewk" = (
 /obj/structure/cable,
 /obj/effect/turf_decal/tile/neutral{
@@ -14738,6 +14729,10 @@
 /obj/item/food/salad/validsalad{
 	pixel_x = -6;
 	pixel_y = 4
+	},
+/obj/item/reagent_containers/cup/glass/bottle/rum{
+	pixel_x = 7;
+	pixel_y = 0
 	},
 /turf/open/floor/carpet,
 /area/station/command/corporate_showroom)
@@ -17291,7 +17286,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/turf/open/floor/wood,
+/turf/open/floor/carpet,
 /area/station/security/brig)
 "fYX" = (
 /obj/structure/cable,
@@ -26053,9 +26048,6 @@
 /obj/structure/disposalpipe/segment{
 	dir = 10
 	},
-/obj/effect/turf_decal/tile/neutral/half/contrasted{
-	dir = 1
-	},
 /turf/open/floor/fake_snow,
 /area/station/hallway/primary/central)
 "iXi" = (
@@ -30128,7 +30120,7 @@
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/turf/open/floor/wood,
+/turf/open/floor/carpet,
 /area/station/security/brig)
 "klq" = (
 /obj/structure/cable,
@@ -35200,7 +35192,7 @@
 /obj/structure/disposalpipe/junction{
 	dir = 4
 	},
-/turf/open/floor/carpet/lone,
+/turf/open/floor/carpet,
 /area/station/security/brig)
 "mbt" = (
 /obj/effect/decal/cleanable/dirt,
@@ -36155,7 +36147,6 @@
 "mtb" = (
 /obj/structure/table/wood,
 /obj/structure/extinguisher_cabinet/directional/west,
-/obj/item/folder/blue,
 /obj/structure/cable,
 /obj/item/clothing/head/costume/snowman,
 /turf/open/floor/carpet,
@@ -36705,7 +36696,7 @@
 	c_tag = "Brig - Hallway - Port"
 	},
 /obj/machinery/light/directional/north,
-/turf/open/floor/wood,
+/turf/open/floor/carpet,
 /area/station/security/brig)
 "mCL" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -40243,7 +40234,7 @@
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
 	dir = 8
 	},
-/turf/open/floor/wood,
+/turf/open/floor/carpet,
 /area/station/security/brig)
 "nKh" = (
 /obj/effect/turf_decal/stripes/corner{
@@ -48207,9 +48198,6 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/effect/turf_decal/tile/neutral/half/contrasted{
-	dir = 1
-	},
 /obj/item/toy/snowball{
 	pixel_x = 2;
 	pixel_y = 4
@@ -54000,7 +53988,7 @@
 	},
 /obj/structure/cable,
 /obj/effect/spawner/random/structure/massmeta_flags/directional/south,
-/turf/open/floor/wood,
+/turf/open/floor/carpet,
 /area/station/security/brig)
 "swe" = (
 /obj/machinery/door/firedoor,
@@ -58623,10 +58611,6 @@
 	pixel_x = 5;
 	pixel_y = 11
 	},
-/obj/item/plate{
-	pixel_x = -8;
-	pixel_y = 1
-	},
 /obj/item/food/spaghetti/carbonara{
 	pixel_x = -7;
 	pixel_y = 2
@@ -58823,6 +58807,11 @@
 /obj/effect/turf_decal/siding/wood/corner{
 	dir = 4
 	},
+/turf/open/floor/wood/large,
+/area/station/security/office)
+"uaq" = (
+/obj/effect/landmark/secequipment,
+/obj/structure/fluff/tinsel/red/directional/north,
 /turf/open/floor/wood/large,
 /area/station/security/office)
 "uay" = (
@@ -65362,9 +65351,6 @@
 "wfP" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
-	},
-/obj/effect/turf_decal/tile/neutral/half/contrasted{
-	dir = 1
 	},
 /obj/structure/flora/tree/pine/style_random,
 /turf/open/floor/fake_snow,
@@ -97563,8 +97549,8 @@ iCr
 apJ
 lDe
 vkb
-vkb
-vkb
+aWe
+aWe
 klp
 pHb
 wsX
@@ -98591,7 +98577,7 @@ tJE
 fzi
 wTp
 vkb
-ewj
+pXC
 bkl
 jye
 vEp
@@ -99105,7 +99091,7 @@ gHA
 kaC
 anl
 vkb
-ewj
+pXC
 bkl
 wZU
 yiH
@@ -99362,7 +99348,7 @@ aeq
 aeq
 aeq
 jpj
-ewj
+pXC
 ycM
 mop
 ycM
@@ -99619,7 +99605,7 @@ cvs
 mMc
 ahj
 vkb
-ewj
+pXC
 gFR
 khm
 pHb
@@ -101409,7 +101395,7 @@ saa
 uEW
 eQr
 ope
-jGl
+uaq
 vGt
 rLs
 rLs
@@ -102180,7 +102166,7 @@ alF
 xcv
 uuO
 ope
-jGl
+uaq
 vGt
 qmu
 tth
