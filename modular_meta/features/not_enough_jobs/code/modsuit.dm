@@ -117,7 +117,6 @@
 	damage = 0
 
 /obj/projectile/tether/rescue/on_embedded(datum/source, obj/item/payload, atom/hit)
-	SIGNAL_HANDLER
 	if(QDELETED(firer) || QDELETED(parent_module) || HAS_TRAIT_FROM(hit, TRAIT_TETHER_ATTACHED, REF(parent_module)))
 		qdel(payload)
 		return
@@ -132,7 +131,6 @@
 		QDEL_IN(anchor, 0)
 
 /datum/component/tether/rescue/on_embedded_removed(atom/source, mob/living/victim)
-	SIGNAL_HANDLER
 	qdel(src)
 
 /datum/embedding/tether_rescue
