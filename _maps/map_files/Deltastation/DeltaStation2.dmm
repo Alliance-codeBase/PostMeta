@@ -11907,11 +11907,6 @@
 /obj/effect/mapping_helpers/airlock/access/any/service/maintenance,
 /turf/open/floor/iron,
 /area/station/service/abandoned_gambling_den)
-"cRO" = (
-/obj/effect/spawner/structure/window/reinforced,
-/obj/structure/fluff/tinsel/red,
-/turf/open/floor/plating,
-/area/station/service/chapel)
 "cRP" = (
 /obj/structure/reagent_dispensers/watertank,
 /obj/machinery/light/small/directional/west,
@@ -44292,6 +44287,10 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners,
 /obj/structure/fluff/tinsel/red/directional/west,
 /obj/structure/fluff/tinsel/red/directional/south,
+/obj/structure/fluff/tinsel/green/directional/south{
+	pixel_x = -32;
+	pixel_y = -32
+	},
 /turf/open/floor/iron/dark,
 /area/station/service/chapel)
 "kSt" = (
@@ -54189,6 +54188,15 @@
 	},
 /turf/open/floor/plating,
 /area/station/engineering/atmos/storage/gas)
+"nsE" = (
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/obj/structure/fluff/tinsel/red/directional/south,
+/obj/structure/fluff/tinsel/green/directional/south{
+	pixel_x = 32;
+	pixel_y = -32
+	},
+/turf/open/floor/iron/dark,
+/area/station/service/chapel)
 "nsH" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
 	dir = 1
@@ -57086,11 +57094,6 @@
 /obj/effect/spawner/structure/window/reinforced/tinted,
 /turf/open/floor/plating/airless,
 /area/station/science/ordnance/bomb)
-"oee" = (
-/obj/effect/spawner/structure/window/reinforced,
-/obj/structure/fluff/tinsel/green,
-/turf/open/floor/plating,
-/area/station/service/chapel)
 "oel" = (
 /obj/structure/bed,
 /obj/item/bedsheet/orange,
@@ -62597,6 +62600,16 @@
 /obj/effect/spawner/random/structure/crate,
 /turf/open/floor/plating,
 /area/station/maintenance/fore)
+"pyb" = (
+/obj/item/kirbyplants/random,
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/obj/structure/fluff/tinsel/green/directional/south,
+/obj/structure/fluff/tinsel/red/directional/south{
+	pixel_x = 32;
+	pixel_y = -32
+	},
+/turf/open/floor/iron/dark,
+/area/station/service/chapel)
 "pyh" = (
 /obj/structure/chair/office,
 /obj/structure/sign/poster/random/directional/north,
@@ -68082,6 +68095,10 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners,
 /obj/structure/fluff/tinsel/red/directional/south,
 /obj/structure/fluff/tinsel/red/directional/east,
+/obj/structure/fluff/tinsel/green/directional/south{
+	pixel_x = 32;
+	pixel_y = -32
+	},
 /turf/open/floor/iron/dark,
 /area/station/service/chapel)
 "qKX" = (
@@ -70465,6 +70482,10 @@
 /obj/item/kirbyplants/random,
 /obj/effect/turf_decal/tile/neutral/fourcorners,
 /obj/structure/fluff/tinsel/green/directional/south,
+/obj/structure/fluff/tinsel/red/directional/south{
+	pixel_x = -32;
+	pixel_y = -32
+	},
 /turf/open/floor/iron/dark,
 /area/station/service/chapel)
 "rsR" = (
@@ -77074,6 +77095,10 @@
 "sVy" = (
 /obj/effect/turf_decal/tile/neutral/fourcorners,
 /obj/structure/fluff/tinsel/red/directional/south,
+/obj/structure/fluff/tinsel/green/directional/south{
+	pixel_x = -32;
+	pixel_y = -32
+	},
 /turf/open/floor/iron/dark,
 /area/station/service/chapel)
 "sVC" = (
@@ -143504,7 +143529,7 @@ nOk
 oGK
 oGK
 vNn
-oee
+vNn
 aaa
 aaa
 qYo
@@ -143762,7 +143787,7 @@ dgh
 qTR
 kSr
 vNn
-oee
+vNn
 qYo
 qYo
 qYo
@@ -144277,7 +144302,7 @@ bOK
 pzF
 fwc
 vNn
-cRO
+vNn
 qYo
 qYo
 efQ
@@ -145047,7 +145072,7 @@ buK
 lEn
 oQM
 mmM
-rsG
+pyb
 vNn
 aaa
 aaa
@@ -145305,7 +145330,7 @@ ndO
 fll
 fwc
 vNn
-cRO
+vNn
 qYo
 qYo
 efQ
@@ -145560,7 +145585,7 @@ lCZ
 vaL
 qIS
 scs
-sVy
+nsE
 vNn
 aaa
 qYo
@@ -145818,7 +145843,7 @@ wKc
 mSc
 qKV
 vNn
-oee
+vNn
 qYo
 qYo
 qYo
@@ -146074,7 +146099,7 @@ nkV
 oGK
 oGK
 vNn
-oee
+vNn
 aaa
 aaa
 qYo
