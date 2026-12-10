@@ -107,9 +107,8 @@
 
 /obj/item/mod/module/tether/rescue
 	name = "\improper MOD emergency rescue module"
-	desc = "A custom-built grappling-hook powered by a winch capable of hauling the user. \
-		While some older models of cargo-oriented grapples have capacities of a few tons, \
-		these are only capable of working in zero-gravity environments, a blessing to some Engineers."
+	desc = "A Deforest custom-built rescue-hook powered by a winch capable of hauling the target towards the user. \
+	special built-in safety mechanism disallows usage of rescue-hook on standing targets as it may cause severe or beyond-repair damage to the spine"
 	var/obj/projectile/tether
 	removable = FALSE
 
