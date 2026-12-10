@@ -1855,9 +1855,6 @@
 	},
 /turf/open/floor/iron,
 /area/station/engineering/atmos)
-"ave" = (
-/turf/open/space,
-/area/space)
 "avp" = (
 /obj/structure/cable,
 /obj/effect/decal/cleanable/dirt,
@@ -11927,8 +11924,8 @@
 /obj/machinery/door/airlock{
 	name = "Maintenance"
 	},
-/obj/effect/spawner/random/structure/barricade,
 /obj/effect/mapping_helpers/airlock/abandoned,
+/obj/effect/spawner/random/structure/barricade/crude,
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/greater)
 "dYW" = (
@@ -126807,7 +126804,7 @@ dDB
 dDB
 dDB
 dDB
-ave
+dDB
 dDB
 atE
 atE
@@ -127064,7 +127061,7 @@ dDB
 dDB
 dDB
 dDB
-ave
+dDB
 arK
 atE
 awL
@@ -128350,7 +128347,7 @@ dDB
 dDB
 dDB
 dDB
-ave
+dDB
 atE
 atE
 aFE
