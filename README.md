@@ -8,13 +8,6 @@
 [![technical debt](.github/images/badges/contains-technical-debt.svg)](.github/images/comics/106-tech-debt-modified.png)
 [![forinfinityandbyond](.github/images/badges/made-in-byond.gif)](https://www.reddit.com/r/SS13/comments/5oplxp/what_is_the_main_problem_with_byond_as_an_engine/dclbu1a)
 [![massmetagit](.github/images/badges/massmeta-github.png)](https://youtu.be/rAaBNT-7oS4?si=YiR8JtsMs7e1VApV)
-![B.A.D.G.E.](https://forthebadge.com/images/badges/you-didnt-ask-for-this.svg)
-![badGe](https://forthebadge.com/images/badges/powered-by-coffee.svg)
-![BADge](https://forthebadge.com/badges/powered-by-black-magic.svg)
-![badGE](https://forthebadge.com/badges/works-on-my-machine.svg)
-![Blyatbadge](https://forthebadge.com/images/badges/0-percent-optimized.svg)
-![Goodge](https://forthebadge.com/images/badges/ctrl-c-ctrl-v.svg)
-![endingbadge](https://forthebadge.com/badges/built-with-swag.svg)
 
 | Website                 | Link                                                                                             |
 | ----------------------- | ------------------------------------------------------------------------------------------------ |
