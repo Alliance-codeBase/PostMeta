@@ -60,11 +60,17 @@
 	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
 
 /obj/item/clothing/suit/toggle/labcoat/brig_physician
-	name = "brig physician's labcoat"
+	name = "brig physician's jacket"
 	desc = "A labcoat with security markings."
 	icon = 'modular_meta/features/not_enough_jobs/icons/items/suits.dmi'
 	worn_icon = 'modular_meta/features/not_enough_jobs/icons/on_mob/suits.dmi'
 	icon_state = "labcoat_secmed_alt"
+	armor_type = /datum/armor/armor_secjacket/brig_physician
+
+/datum/armor/armor_secjacket/brig_physician
+	bio = 50
+	fire = 50
+	acid = 50
 
 /obj/item/clothing/under/rank/security/brig_physician/skirt
 	name = "brig physician's grey jumpskirt"
@@ -78,7 +84,7 @@
 	name = "brig physician's white uniform"
 	icon_state = "secmed"
 	inhand_icon_state = "w_suit"
-	armor_type = /datum/armor/clothing_under/rank_medical
+	armor_type = /datum/armor/clothing_under/rank_security/brig_physician
 
 /obj/item/clothing/under/rank/security/brig_physician/white/skirt
 	name = "brig physician's white jumpskirt"
@@ -92,14 +98,17 @@
 	name = "brig physician's scrubs"
 	icon_state = "scrubssec"
 	inhand_icon_state = "w_suit"
-	armor_type = /datum/armor/clothing_under/rank_medical
+	armor_type = /datum/armor/clothing_under/rank_security/brig_physician
+
+/datum/armor/clothing_under/rank_security/brig_physician
+	bio = 50
 
 /obj/item/clothing/suit/toggle/labcoat/brig_physician/white
 	name = "brig physician's white labcoat"
 	icon_state = "labcoat_secmed"
 
 /obj/item/clothing/suit/toggle/labcoat/brig_physician/old
-	name = "brig physician's old labcoat"
+	name = "brig physician's gray labcoat"
 	icon_state = "labcoat_secmed_old"
 
 /obj/item/clothing/head/utility/surgerycap/brig_physician
@@ -108,6 +117,7 @@
 	icon = 'modular_meta/features/not_enough_jobs/icons/items/surgerycap.dmi'
 	worn_icon = 'modular_meta/features/not_enough_jobs/icons/on_mob/surgerycap.dmi'
 	icon_state = "surgicalcapsec"
+	armor_type = /datum/armor/cosmetic_sec
 
 /obj/item/clothing/head/soft/brig_physician
 	name = "brig physician's cap"
@@ -116,6 +126,7 @@
 	worn_icon = 'modular_meta/features/not_enough_jobs/icons/on_mob/head.dmi'
 	icon_state = "secmedsoft"
 	soft_type = "secmed"
+	armor_type = /datum/armor/cosmetic_sec
 	dog_fashion = null
 
 /obj/item/storage/backpack/brig_physician
