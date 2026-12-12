@@ -1,4 +1,4 @@
-﻿name: Upstream Sync
+name: Upstream Sync
 
 on:
   schedule:
@@ -21,7 +21,7 @@ jobs:
         run: echo "time=$(TZ=Europe/Moscow date '+%F')" >> $GITHUB_OUTPUT
 
       - name: Checkout Fork
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
