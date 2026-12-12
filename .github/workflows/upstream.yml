@@ -1,4 +1,4 @@
-﻿name: Upstream Sync
+name: Upstream Sync
 
 on:
   schedule:
@@ -10,7 +10,7 @@ jobs:
   sync-upstream:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/create-github-app-token@v2
+      - uses: actions/create-github-app-token@v3
         id: generate-token
         with:
           app-id: ${{ secrets.APP_ID }}
