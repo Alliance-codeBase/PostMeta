@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="../../"><link rel="stylesheet" href="dmdoc.css"><title>modular_meta/features/blooper/readme.md - /tg/ Station 13</title></head><body><header><a href="index.html">/tg/ Station 13</a> - <a href="index.html#modules">Modules</a> - <a href="index.html#types">Types</a></header><main><h1>modular_meta/features/blooper/readme.md <a href="https://github.com/Alliance-codeBase/PostMeta/blob/41c92ed143604a622fa461fe29d25123439a23a1/modular_meta/features/blooper/readme.md"><img src="git.png" width="16" height="16" title="modular_meta/features/blooper/readme.md"></a></h1><table class="summary" cellspacing="0"><tr><td colspan="2"><h2 id="module-id-blooper">Module ID: blooper</h2><h3 id="description">Description:</h3>
+<p>Добавляет бипер.</p>
+<h3 id="как-добавить-голос">Как добавить голос:</h3>
+<ol>
+<li>Прогони звук через <a href="../../tools/blooper_sound.py">blooper_sound.py</a>, нужен ffmpeg. Скрипт кладёт в <a href="sound/">sound/</a> чистый <code>squeak.ogg</code> и его копии <code>squeak_muffled.ogg</code> (противогаз), <code>squeak_radio.ogg</code> (рация) и <code>squeak_radio_muffled.ogg</code> (рация в противогазе), все на одной громкости. Тишину в начале срезает сам. Имя бери из названия голоса в меню: <code>Male Scream 1</code> становится <code>male_scream_1</code>, так же называй и датум.
+<ul>
+<li>Обычный звук: <code>python modular_meta/tools/blooper_sound.py sound/items/toy_squeak/toysqueak1.ogg squeak</code></li>
+<li>Длинный, вроде крика, режь флагом <code>--length</code>, останутся первые 0.3 секунды с затуханием: <code>python modular_meta/tools/blooper_sound.py --length 0.3 sound/mobs/humanoids/human/scream/malescream_1.ogg male_scream_1</code></li>
+</ul>
+</li>
+<li>Добавь датум в <a href="code/blooper_list.dm">code/blooper_list.dm</a>:
+<ul>
+<li>Один звук: скопируй <code>/datum/blooper/squeak</code>.</li>
+<li>Коллекция, где каждая фраза берёт один случайный голос из списка: скопируй <code>/datum/blooper_collection/cat_meow_random</code> и перечисли в <code>bloopers</code> датумы голосов, как <code>/datum/blooper/cat_meow_1</code>.</li>
+</ul>
+</li>
+<li>Допиши в <a href="attributions.txt">attributions.txt</a>, откуда звук и под какой лицензией.</li>
+</ol>
+<h3 id="tg-proc-file-changes">TG Proc/File Changes:</h3>
+<ul>
+<li>code/game/machinery/telecomms/broadcasting.dm: <code>/datum/signal/subspace/vocal/broadcast()</code> bloops over the radio</li>
+<li>code/__HELPERS/priority_announce.dm: <code>priority_announce()</code>, <code>minor_announce()</code>, <code>level_announce()</code> bloop announcements</li>
+</ul>
+<h3 id="tgui-files">TGUI Files:</h3>
+<ul>
+<li>tgui/packages/tgui/interfaces/PreferencesMenu/preferences/features/character_preferences/blooper.tsx</li>
+<li>tgui/packages/tgui/interfaces/PreferencesMenu/preferences/features/game_preferences/blooper_volume.tsx</li>
+</ul></td></tr></table></main><footer>tgstation.dme <a href="https://github.com/Alliance-codeBase/PostMeta/tree/41c92ed143604a622fa461fe29d25123439a23a1">41c92ed</a> (master) — <a href="https://github.com/SpaceManiac/SpacemanDMM/blob/master/crates/dmdoc/README.md">dmdoc 1.11.0</a></footer></body></html>
