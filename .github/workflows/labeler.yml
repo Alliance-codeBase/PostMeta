@@ -20,4 +20,4 @@ jobs:
 
       - name: PR labeling tool
         id: pr_labeler
-        uses: actions/labeler@v5
+        uses: actions/labeler@v7
