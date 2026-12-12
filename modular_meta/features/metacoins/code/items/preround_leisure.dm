@@ -314,6 +314,11 @@
 		/obj/item/clothing/shoes/mm_metalcomb = 1,
 	)
 
+/obj/item/storage/box/metacoin_kit/costume/sponge_dude
+	kit_contents = list(
+		/obj/item/clothing/suit/costume/sponge_dude = 1,
+	)
+
 /datum/metacoinshop/listing/preround/rollerskates
 	id = "rollerskates"
 	category = /datum/metacoin_category/garage

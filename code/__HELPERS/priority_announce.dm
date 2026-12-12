@@ -103,6 +103,9 @@
 	// MASSMETA EDIT START (ntts && /tg/tts)
 	SStts.queue_global_announcement(SStts.announcement_text(tts_message, tts_title), players, tts_source, tts_voice, tts_filter, tts_special_filters, effect = announcement_effect)
 	// MASSMETA EDIT END (ntts && /tg/tts)
+	//MASSMETA EDIT ADDITION BEGIN (blooper)
+	announce_blooper(SStts.announcement_text(tts_message, tts_title), players, tts_source, sound, should_play_sound = TRUE)
+	//MASSMETA EDIT ADDITION END
 
 	if(isnull(sender_override) && players == GLOB.player_list)
 		if(length(title) > 0)
@@ -182,6 +185,9 @@
 	// MASSMETA EDIT START (ntts && /tg/tts)
 	SStts.queue_global_announcement(tts_text, players, tts_source, tts_voice, tts_filter, tts_special_filters, should_play_sound, tts_effect || "centcom")
 	// MASSMETA EDIT END (ntts && /tg/tts)
+	//MASSMETA EDIT ADDITION BEGIN (blooper)
+	announce_blooper(tts_text, players, tts_source, custom_sound, should_play_sound)
+	//MASSMETA EDIT ADDITION END
 
 /// Sends an announcement about the level changing to players. Uses the passed in datum and the subsystem's previous security level to generate the message.
 /proc/level_announce(datum/security_level/selected_level, previous_level_number)
@@ -210,6 +216,9 @@
 	// MASSMETA EDIT START (ntts && /tg/tts)
 	SStts.queue_global_announcement(SStts.announcement_text(message, title), GLOB.player_list, null, null, null, null, effect = "alert")
 	// MASSMETA EDIT END (ntts && /tg/tts)
+	//MASSMETA EDIT ADDITION BEGIN (blooper)
+	announce_blooper(SStts.announcement_text(message, title), GLOB.player_list, null, current_level_sound, should_play_sound = TRUE)
+	//MASSMETA EDIT ADDITION END
 
 /// Proc that just generates a custom header based on variables fed into `priority_announce()`
 /// Will return a string.

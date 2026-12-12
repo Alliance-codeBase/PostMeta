@@ -14,7 +14,6 @@ GLOBAL_DATUM(metacoin_shop_controller, /datum/metacoin_shop_controller)
 	var/list/preround_catalog = list()
 	var/list/persistent_catalog = list()
 	var/list/preround_pending_by_ckey = list()
-	var/list/preround_delivered_by_ckey = list()
 	var/default_listing_fallback_icon = "question-circle"
 
 /datum/metacoin_shop_controller/New()
@@ -33,7 +32,6 @@ GLOBAL_DATUM(metacoin_shop_controller, /datum/metacoin_shop_controller)
 	RegisterSignal(SSdcs, COMSIG_GLOB_JOB_AFTER_SPAWN, PROC_REF(on_spawn))
 	RegisterSignal(SSdcs, COMSIG_GLOB_JOB_AFTER_LATEJOIN_SPAWN, PROC_REF(on_latejoin))
 	RegisterSignal(SSticker, COMSIG_TICKER_ENTER_SETTING_UP, PROC_REF(on_entering_setup))
-	SSticker.OnRoundstart(CALLBACK(src, PROC_REF(on_round_start)))
 	SSticker.OnRoundend(CALLBACK(src, PROC_REF(on_round_end)))
 
 /datum/metacoin_shop_controller/proc/setup_catalog()
@@ -55,9 +53,6 @@ GLOBAL_DATUM(metacoin_shop_controller, /datum/metacoin_shop_controller)
 		catalog[listing.id] = listing
 	return catalog
 
-/datum/metacoin_shop_controller/proc/on_round_start()
-	preround_delivered_by_ckey = list()
-
 /datum/metacoin_shop_controller/proc/on_round_end()
 	for(var/listing_id in preround_catalog)
 		var/datum/metacoinshop/listing/listing = preround_catalog[listing_id]
@@ -67,10 +62,16 @@ GLOBAL_DATUM(metacoin_shop_controller, /datum/metacoin_shop_controller)
 		refund_items(target_ckey, "Your preround purchases were not delivered this round.", get_mob_by_ckey(target_ckey))
 
 	preround_pending_by_ckey = list()
-	preround_delivered_by_ckey = list()
 
 /datum/metacoin_shop_controller/proc/is_open()
 	return SSticker?.current_state == GAME_STATE_PREGAME
+
+/// whether this player can buy preround listings now: anyone before roundstart, lobby players while the round goes on
+/datum/metacoin_shop_controller/proc/is_open_for(client/player_client)
+	if(is_open())
+		return TRUE
+	// late to the party, still allowed to bring snacks
+	return SSticker.current_state == GAME_STATE_PLAYING && isnewplayer(player_client.mob)
 
 /datum/metacoin_shop_controller/proc/get_listing(listing_id)
 	return persistent_catalog[listing_id] || preround_catalog[listing_id]
@@ -184,9 +185,6 @@ GLOBAL_DATUM(metacoin_shop_controller, /datum/metacoin_shop_controller)
 		refund_items(target_ckey, "We were unable to deliver your preround items", spawned)
 		return
 
-	if(preround_delivered_by_ckey[target_ckey])
-		return
-
 	var/list/pending_items = preround_pending_by_ckey[target_ckey]
 	if(!islist(pending_items) || !length(pending_items))
 		return
@@ -202,8 +200,6 @@ GLOBAL_DATUM(metacoin_shop_controller, /datum/metacoin_shop_controller)
 
 	preround_pending_by_ckey -= target_ckey
 
-	preround_delivered_by_ckey[target_ckey] = TRUE
-
 	to_chat(human_spawned, span_boldnicegreen("Your preround purchases were delivered."))
 
 	human_spawned.playsound_local(human_spawned, 'sound/misc/server-ready.ogg', 25, TRUE, use_reverb = FALSE)
@@ -216,6 +212,8 @@ GLOBAL_DATUM(metacoin_shop_controller, /datum/metacoin_shop_controller)
 /datum/metacoin_shop_controller/proc/hand_out_latejoin_purchases(mob/living/spawned)
 	var/target_ckey = spawned.ckey
 
+	if(ishuman(spawned) && length(get_autobuy_variants(spawned.client)))
+		run_autobuy(list("[target_ckey]" = spawned.client))
 	persistent.grant(target_ckey, spawned, spawned.client)
 	deliver_items(target_ckey, spawned, spawned.client)
 	for(var/listing_id in preround_catalog)
@@ -243,6 +241,7 @@ GLOBAL_DATUM(metacoin_shop_controller, /datum/metacoin_shop_controller)
 /datum/metacoin_shop_controller/proc/error_text(error_code)
 	var/static/list/error_messages = list(
 		"shop_closed" = "Shop is only available before round start.",
+		"lobby_only" = "Preround listings are sold before round start, or in the lobby while the round is running.",
 		"open_antag_panel" = "Choose an antagonist role first.",
 		"already_owned" = "You already own this listing.",
 		"butt_already_bought" = "You already bought a butt for this round.",
@@ -296,6 +295,7 @@ GLOBAL_DATUM(metacoin_shop_controller, /datum/metacoin_shop_controller)
 	var/datum/metacoin_shop_controller/shop = get_metacoin_controller()
 	var/balance = shop.wallet.fetch_balance(client_ckey)
 
+	data["isOpen"] = shop.is_open_for(owner)
 	data["isPregame"] = shop.is_open()
 	data["balance"] = isnull(balance) ? 0 : balance
 	data["preroundItems"] = shop.catalog_ui(client_ckey, balance, shop.preround_catalog, shop.get_pending_items(client_ckey))
