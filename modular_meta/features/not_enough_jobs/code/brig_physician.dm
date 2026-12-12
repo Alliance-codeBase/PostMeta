@@ -65,7 +65,6 @@
 	icon = 'modular_meta/features/not_enough_jobs/icons/items/suits.dmi'
 	worn_icon = 'modular_meta/features/not_enough_jobs/icons/on_mob/suits.dmi'
 	icon_state = "labcoat_secmed_alt"
-	inhand_icon_state = null
 
 /obj/item/clothing/under/rank/security/brig_physician/skirt
 	name = "brig physician's grey jumpskirt"
@@ -159,10 +158,10 @@
 
 /obj/item/storage/belt/medical/brig_physician/PopulateContents()
 	new /obj/item/reagent_containers/hypospray/brig_physician(src)
-	new /obj/item/stack/medical/suture/medicated(src)
-	new /obj/item/stack/medical/mesh/advanced(src)
+	new /obj/item/stack/medical/suture(src)
+	new /obj/item/stack/medical/mesh(src)
 	new /obj/item/stack/medical/wrap/gauze/twelve(src)
-	new /obj/item/healthanalyzer/advanced(src)
+	new /obj/item/healthanalyzer(src)
 	new /obj/item/reagent_containers/hypospray/medipen/atropine(src)
 
 /obj/item/reagent_containers/hypospray/brig_physician
@@ -218,7 +217,6 @@
 /obj/structure/closet/secure_closet/secmed/PopulateContents()
 	..()
 	new /obj/item/storage/bag/garment/brig_physician(src)
-	new /obj/item/storage/belt/medical/brig_physician(src)
 	new /obj/item/flashlight/seclite(src)
 	new /obj/item/clothing/suit/jacket/straight_jacket(src)
 	new /obj/item/clothing/mask/muzzle(src)
