@@ -4,9 +4,14 @@ on:
   pull_request_target:
     types: [synchronize, opened, reopened, ready_for_review]
 
+permissions: {}
+
 jobs:
   main:
     runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       - name: check if prs are conflicts
         uses: eps1lon/actions-label-merge-conflict@v3
