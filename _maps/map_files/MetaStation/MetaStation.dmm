@@ -3,15 +3,13 @@
 /turf/open/space/basic,
 /area/space)
 "aab" = (
-/obj/structure/chair{
-	dir = 1
-	},
+/obj/effect/landmark/start/brig_physician,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/effect/turf_decal/tile/neutral{
 	dir = 8
 	},
-/obj/machinery/light/directional/south,
-/turf/open/floor/iron,
-/area/station/hallway/secondary/command)
+/turf/open/floor/iron/white,
+/area/station/security/medical)
 "aac" = (
 /obj/structure/chair{
 	dir = 1
@@ -27,6 +25,20 @@
 /obj/effect/landmark/start/hangover,
 /turf/open/floor/iron,
 /area/station/hallway/secondary/command)
+"aae" = (
+/obj/effect/turf_decal/tile/neutral{
+	dir = 8
+	},
+/obj/machinery/light/directional/south,
+/turf/open/floor/iron,
+/area/station/hallway/secondary/command)
+"aaf" = (
+/obj/structure/cable,
+/obj/effect/landmark/start/hangover,
+/obj/structure/plaque/static_plaque/golden/commission/meta,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/turf/open/floor/iron,
+/area/station/hallway/secondary/command)
 "aag" = (
 /turf/closed/wall,
 /area/station/commons/fitness)
@@ -39,6 +51,12 @@
 /obj/structure/sign/warning/secure_area/directional/east,
 /turf/open/floor/iron/white,
 /area/station/science/research)
+"aai" = (
+/obj/structure/cable,
+/obj/effect/landmark/start/hangover,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/turf/open/floor/iron,
+/area/station/hallway/secondary/command)
 "aal" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -152,6 +170,9 @@
 	dir = 5
 	},
 /obj/structure/window/spawner/directional/east,
+/obj/item/healthanalyzer{
+	pixel_y = -2
+	},
 /turf/open/floor/iron/white,
 /area/station/security/medical)
 "acs" = (
@@ -20124,7 +20145,10 @@
 /obj/effect/turf_decal/trimline/blue/filled/line{
 	dir = 8
 	},
-/obj/structure/bed/medical/emergency,
+/obj/structure/closet/secure_closet/secmed,
+/obj/item/storage/medkit,
+/obj/item/storage/medkit/brute,
+/obj/item/storage/medkit/fire,
 /turf/open/floor/iron/white,
 /area/station/security/medical)
 "gXe" = (
@@ -21534,13 +21558,6 @@
 /obj/structure/cable,
 /turf/open/floor/iron,
 /area/station/cargo/sorting)
-"hvI" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/effect/landmark/start/hangover,
-/obj/structure/plaque/static_plaque/golden/commission/meta,
-/turf/open/floor/iron,
-/area/station/hallway/secondary/command)
 "hvJ" = (
 /obj/structure/disposalpipe/segment,
 /obj/effect/landmark/event_spawn,
@@ -24986,13 +25003,8 @@
 /turf/open/floor/iron/dark,
 /area/station/security/range)
 "iDF" = (
-/obj/structure/rack,
 /obj/machinery/camera/directional/south{
 	c_tag = "Brig - Infirmary"
-	},
-/obj/item/clothing/under/rank/medical/scrubs/purple,
-/obj/item/healthanalyzer{
-	pixel_y = -2
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -25006,6 +25018,7 @@
 	},
 /obj/structure/window/spawner/directional/east,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/hidden,
+/obj/effect/spawner/surgery_tray/full/deployed,
 /turf/open/floor/iron/white,
 /area/station/security/medical)
 "iDN" = (
@@ -67899,12 +67912,6 @@
 "wXF" = (
 /turf/closed/wall/r_wall,
 /area/station/maintenance/starboard/lesser)
-"wXP" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/effect/landmark/start/hangover,
-/turf/open/floor/iron,
-/area/station/hallway/secondary/command)
 "wXT" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/machinery/light/directional/west,
@@ -95870,7 +95877,7 @@ fDT
 sch
 qln
 oPn
-oPn
+aab
 eLw
 sch
 bRF
@@ -98488,7 +98495,7 @@ lyN
 cem
 fix
 aad
-aab
+aae
 jzN
 sUy
 dkL
@@ -99000,7 +99007,7 @@ mrG
 lPZ
 mJE
 tWV
-hvI
+aaf
 nsq
 qnt
 nmm
@@ -99256,7 +99263,7 @@ bIH
 iMi
 lPZ
 lyN
-wXP
+aai
 eGV
 fix
 rwi

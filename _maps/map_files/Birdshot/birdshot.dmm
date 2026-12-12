@@ -958,6 +958,14 @@
 /obj/machinery/light/small/directional/south,
 /turf/open/floor/iron/dark,
 /area/station/engineering/storage/tech)
+"acw" = (
+/obj/effect/landmark/start/brig_physician,
+/obj/effect/turf_decal/siding/red{
+	dir = 1
+	},
+/obj/effect/turf_decal/tile/blue/half/contrasted,
+/turf/open/floor/iron/white,
+/area/station/security/medical)
 "acJ" = (
 /obj/structure/reagent_dispensers/watertank,
 /turf/open/floor/plating,
@@ -1847,9 +1855,6 @@
 	},
 /turf/open/floor/iron,
 /area/station/engineering/atmos)
-"ave" = (
-/turf/open/space,
-/area/space)
 "avp" = (
 /obj/structure/cable,
 /obj/effect/decal/cleanable/dirt,
@@ -11919,8 +11924,8 @@
 /obj/machinery/door/airlock{
 	name = "Maintenance"
 	},
-/obj/effect/spawner/random/structure/barricade,
 /obj/effect/mapping_helpers/airlock/abandoned,
+/obj/effect/spawner/random/structure/barricade/crude,
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/greater)
 "dYW" = (
@@ -13204,8 +13209,8 @@
 /obj/machinery/door/airlock{
 	name = "Abandoned Lab"
 	},
-/obj/structure/barricade/wooden,
 /obj/effect/mapping_helpers/airlock/access/all/science/xenobio,
+/obj/structure/barricade/wooden/crude,
 /turf/open/floor/plating,
 /area/station/science/xenobiology)
 "evw" = (
@@ -20901,13 +20906,6 @@
 	},
 /turf/open/floor/plating,
 /area/station/maintenance/department/medical/central)
-"gUG" = (
-/obj/effect/turf_decal/siding/red{
-	dir = 1
-	},
-/obj/effect/turf_decal/tile/blue/half/contrasted,
-/turf/open/floor/iron/white,
-/area/station/security/medical)
 "gUM" = (
 /obj/machinery/atmospherics/pipe/smart/simple/green/visible,
 /turf/open/floor/engine/o2,
@@ -22787,8 +22785,8 @@
 /obj/machinery/door/airlock{
 	name = "Maintenance"
 	},
-/obj/structure/barricade/wooden,
 /obj/effect/mapping_helpers/airlock/access/any/medical/maintenance,
+/obj/structure/barricade/wooden/crude,
 /turf/open/floor/plating,
 /area/station/maintenance/department/medical/central)
 "hAB" = (
@@ -26250,9 +26248,9 @@
 /obj/machinery/door/airlock{
 	name = "Old Bridge Security Checkpoint"
 	},
-/obj/structure/barricade/wooden,
 /obj/effect/mapping_helpers/airlock/cutaiwire,
 /obj/effect/mapping_helpers/airlock/access/any/command/maintenance,
+/obj/structure/barricade/wooden/crude,
 /turf/open/floor/plating,
 /area/station/maintenance/fore/lesser)
 "iEQ" = (
@@ -53522,6 +53520,14 @@
 /obj/effect/mapping_helpers/airlock/access/all/security/general,
 /turf/open/floor/iron/textured_half,
 /area/station/security/brig/entrance)
+"rBa" = (
+/obj/machinery/door/airlock{
+	name = "Maintenance"
+	},
+/obj/effect/mapping_helpers/airlock/abandoned,
+/obj/structure/barricade/wooden/crude,
+/turf/open/floor/plating,
+/area/station/maintenance/starboard/greater)
 "rBc" = (
 /obj/structure/disposalpipe/segment,
 /obj/effect/decal/cleanable/dirt,
@@ -65146,11 +65152,18 @@
 /turf/open/floor/iron/dark,
 /area/station/security/execution/transfer)
 "vnq" = (
-/obj/structure/cable,
-/obj/structure/bed/medical/anchored{
-	dir = 8
+/obj/effect/turf_decal/tile/neutral/half/contrasted{
+	dir = 4
 	},
-/obj/item/bedsheet{
+/obj/structure/closet/secure_closet/secmed/blue,
+/obj/item/storage/medkit,
+/obj/item/storage/medkit/brute,
+/obj/item/storage/medkit/fire,
+/obj/item/reagent_containers/cup/bottle/multiver,
+/obj/item/storage/box/syringes,
+/obj/item/storage/pill_bottle/iron,
+/obj/structure/cable,
+/obj/effect/turf_decal/siding/red{
 	dir = 1
 	},
 /obj/effect/turf_decal/siding/red{
@@ -92765,7 +92778,7 @@ dDB
 dDB
 dDB
 oCq
-gUG
+acw
 fwJ
 iDv
 qPN
@@ -126791,7 +126804,7 @@ dDB
 dDB
 dDB
 dDB
-ave
+dDB
 dDB
 atE
 atE
@@ -127048,7 +127061,7 @@ dDB
 dDB
 dDB
 dDB
-ave
+dDB
 arK
 atE
 awL
@@ -128334,7 +128347,7 @@ dDB
 dDB
 dDB
 dDB
-ave
+dDB
 atE
 atE
 aFE
@@ -130488,7 +130501,7 @@ aJq
 ylD
 ylD
 ylD
-dYR
+rBa
 ylD
 ylD
 wts
