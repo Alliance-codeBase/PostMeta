@@ -16,6 +16,7 @@
 	#include "map_files\KiloStation\KiloStation.dmm"
 	// MASSMETA EDIT BEGIN - Compiling our modular maps too!
 	#include "map_files\Birdshot\birdshot.dmm"
+	#include "map_files\EchoStation\EchoStation.dmm"
 	// MASSMETA EDIT END
 #endif
 #ifdef ALL_TEMPLATES
