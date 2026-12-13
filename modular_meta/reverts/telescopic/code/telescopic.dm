@@ -38,7 +38,7 @@
 		var/armour_block = target.run_armor_check(BODY_ZONE_CHEST, armour_type_against_stun, null, null, stun_armour_penetration)
 		target.apply_damage(stamina_damage, STAMINA, blocked = armour_block)
 		if(!trait_check)
-		target.Knockdown((isnull(stun_override) ? knockdown_time : stun_override))
+			target.Knockdown((isnull(stun_override) ? knockdown_time : stun_override))
 		additional_effects_non_cyborg(target, user)
 	SEND_SIGNAL(target, COMSIG_MOB_BATONED, user, src)
 	return TRUE
