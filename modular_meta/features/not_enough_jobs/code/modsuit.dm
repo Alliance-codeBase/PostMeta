@@ -1,3 +1,5 @@
+#define COMSIG_ANCHOR_QDEL "mod_anchor_qdel"
+
 /obj/item/mod/control/pre_equipped/medical/secmed
 	theme = /datum/mod_theme/secmed
 	applied_modules = list(
@@ -5,6 +7,7 @@
 		/obj/item/mod/module/flashlight,
 		/obj/item/mod/module/health_analyzer,
 		/obj/item/mod/module/quick_carry/advanced,
+		/obj/item/mod/module/criminalcapture,
 	)
 
 /obj/item/clothing/head/mod/secmed
@@ -122,6 +125,18 @@
 		return
 
 	firer.AddComponent(/datum/component/tether/rescue, hit, 7, "MODtether", payload, parent_module = parent_module, tether_trait_source = REF(parent_module))
+
+// this overwrite of original tether's snap proc, which should help us properly delete that nasty anchor
+/datum/component/tether/rescue/snap()
+	var/atom/atom_target = parent
+	atom_target.visible_message(span_warning("[atom_target]'s [tether_name] snaps!"), span_userdanger("Your [tether_name] snaps!"), span_hear("You hear a cable snapping."))
+	playsound(atom_target, 'sound/effects/snap.ogg', 50, TRUE)
+
+	var/obj/item/tether_anchor/anchor = embed_target
+	if(!QDELETED(anchor))
+		UnregisterSignal(anchor, list(COMSIG_ITEM_UNEMBEDDED, COMSIG_QDELETING))
+		qdel(anchor)
+	qdel(src)
 
 /datum/component/tether/rescue/UnregisterFromParent()
 	var/obj/item/tether_anchor/anchor = embed_target
