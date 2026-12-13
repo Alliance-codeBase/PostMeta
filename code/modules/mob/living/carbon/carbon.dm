@@ -62,10 +62,10 @@
 		if(!hurt)
 			return
 // MASSMETA EDIT REMOVAL START (shields)
-/*
-		if(. == SUCCESSFUL_BLOCK || victim.check_block(src, 0, "[name]", LEAP_ATTACK))
-			blocked = TRUE
-*/
+
+	//	if(. == SUCCESSFUL_BLOCK || victim.check_block(src, 0, "[name]", LEAP_ATTACK))
+		//	blocked = TRUE
+
 // MASSMETA EDIT REMOVAL START (shields)
 		take_bodypart_damage(10 + 5 * extra_speed, check_armor = TRUE, wound_bonus = extra_speed * 5)
 		Paralyze(2 SECONDS)
