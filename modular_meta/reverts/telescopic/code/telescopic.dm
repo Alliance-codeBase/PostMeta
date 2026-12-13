@@ -22,7 +22,7 @@
 	return TRUE
 
 // keeping the original code for contractor baton as it is a subtype of telescopic baton; we don't need that buffed in any way
-/obj/item/melee/baton/telescopic/contractor_baton
+/obj/item/melee/baton/telescopic/contractor_baton/baton_effect(mob/living/target, mob/living/user, stun_override, clumsy)
 	var/trait_check = HAS_TRAIT(target, TRAIT_BATON_RESISTANCE)
 	if(iscyborg(target))
 		if(!affect_cyborg)
