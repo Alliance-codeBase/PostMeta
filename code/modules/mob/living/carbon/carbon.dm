@@ -56,15 +56,17 @@
 
 	if(iscarbon(hit_atom) && hit_atom != src)
 		var/mob/living/carbon/victim = hit_atom
-		var/blocked = FALSE
+	// var/blocked = FALSE MASSMETA EDIT REMOVAL (shields)
 		if(victim.movement_type & FLYING)
 			return
 		if(!hurt)
 			return
-
+// MASSMETA EDIT REMOVAL START (shields)
+/*
 		if(. == SUCCESSFUL_BLOCK || victim.check_block(src, 0, "[name]", LEAP_ATTACK))
 			blocked = TRUE
-
+*/
+// MASSMETA EDIT REMOVAL START (shields)
 		take_bodypart_damage(10 + 5 * extra_speed, check_armor = TRUE, wound_bonus = extra_speed * 5)
 		Paralyze(2 SECONDS)
 		oof_noise = TRUE
