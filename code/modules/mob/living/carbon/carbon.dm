@@ -69,11 +69,16 @@
 		Paralyze(2 SECONDS)
 		oof_noise = TRUE
 
+		// MASSMETA EDIT REMOVAL START (shields)
+		// This should remove shield ability to block incoming body-throws
+		/*
 		if(blocked)
 			visible_message(span_danger("[src] crashes into [victim][extra_speed ? " really hard" : ""], but [victim] blocked the worst of it!"),\
 				span_userdanger("You violently crash into [victim][extra_speed ? " extra hard" : ""], but [victim] managed to block the worst of it!"))
 			log_combat(src, victim, "crashed into and was blocked by")
 			return
+		*/
+		// MASSMETA EDIT REMOVAL END (shields)
 		else if(HAS_TRAIT(victim, TRAIT_BRAWLING_KNOCKDOWN_BLOCKED))
 			victim.take_bodypart_damage(10 + 5 * extra_speed, check_armor = TRUE, wound_bonus = extra_speed * 5)
 			victim.apply_damage(10 + 10 * extra_speed, STAMINA)
