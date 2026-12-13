@@ -15,7 +15,6 @@
 	paycheck_department = ACCOUNT_SEC
 	desensitized_base = DESENSITIZED_THRESHOLD
 	liver_traits = list(TRAIT_LAW_ENFORCEMENT_METABOLISM)
-	display_order = JOB_DISPLAY_ORDER_SECURITY_OFFICER
 	bounty_types = CIV_JOB_SEC
 
 /datum/outfit/job/brig_physician
