@@ -1,5 +1,3 @@
-#define COMSIG_ANCHOR_QDEL "mod_anchor_qdel"
-
 /obj/item/mod/control/pre_equipped/medical/secmed
 	theme = /datum/mod_theme/secmed
 	applied_modules = list(
