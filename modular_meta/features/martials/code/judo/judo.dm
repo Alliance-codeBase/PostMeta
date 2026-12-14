@@ -374,10 +374,7 @@
 	attacker.do_attack_animation(defender)
 	playsound(attacker, 'sound/items/weapons/slam.ogg', 50, TRUE, -1)
 	playsound(attacker, 'sound/items/style/combo_dull1.ogg', 50, TRUE, -1)
-
-	// Прижимаем цель к атакующему
 	defender.forceMove(attacker.loc)
-
 	attacker.visible_message(
 		span_danger("[attacker] grabs [defender] and starts spinning!"),
 		span_userdanger("[attacker] spins you!"),
@@ -386,7 +383,6 @@
 		attacker,
 	)
 	to_chat(attacker, span_danger("You whirl [defender]!"))
-
 	attacker.start_pulling(defender)
 	defender.Stun(3 SECONDS)
 
@@ -395,15 +391,12 @@
 	var/turf/behind_attacker = get_step(attacker, back_dir)
 
 	if(behind_attacker && !behind_attacker.density)
-		// Бросок через себя: цель оказывается за спиной
 		defender.forceMove(behind_attacker)
 		defender.dir = turn(defender.dir, 180)
 	else
 		defender.forceMove(attacker.loc)
 
 	attacker.stop_pulling()
-
-	// Старые эффекты
 	defender.apply_damage(15, OXY)
 	defender.apply_damage(30, STAMINA)
 	defender.Paralyze(7 SECONDS)
@@ -418,7 +411,6 @@
 	)
 	to_chat(attacker, span_danger("You slam [defender] into the ground!"))
 	log_combat(attacker, defender, "slammed T1 (Judo)")
-
 	var/datum/component/judo_state/state = attacker.GetComponent(/datum/component/judo_state)
 	if(state)
 		state.set_tier(1)
@@ -432,16 +424,11 @@
 	attacker.do_attack_animation(defender)
 	playsound(attacker, 'sound/items/weapons/slam.ogg', 50, TRUE, -1)
 	playsound(attacker, 'sound/items/style/combo_cool3.ogg', 50, TRUE, -1)
-
-	// Закручиваем лежачую цель
 	defender.SpinAnimation(10, 1)
 	defender.dir = turn(defender.dir, 180)
-
-	// Старые эффекты
 	defender.apply_damage(30, STAMINA)
 	defender.Paralyze(7 SECONDS)
 	defender.Knockdown(7 SECONDS)
-
 	defender.visible_message(
 		span_danger("[attacker] strikes [defender] on the ground!"),
 		span_userdanger("You're struck by [attacker] on the ground!"),
@@ -451,7 +438,6 @@
 	)
 	to_chat(attacker, span_danger("You strike [defender] on the ground!"))
 	log_combat(attacker, defender, "T2 ground strike (Judo)")
-
 	var/datum/component/judo_state/state = attacker.GetComponent(/datum/component/judo_state)
 	if(!state)
 		return FALSE
@@ -473,10 +459,8 @@
 	)
 	to_chat(attacker, span_danger("You whirl [defender]!"))
 	attacker.emote("scream")
-
 	attacker.start_pulling(defender)
 	defender.Stun(3 SECONDS)
-
 	for (var/i in 1 to 8)
 		if (QDELETED(attacker) || QDELETED(defender) || get_dist(attacker, defender) > 1)
 			to_chat(attacker, span_warning("You lose [defender]!"))
@@ -506,7 +490,6 @@
 		)
 		to_chat(attacker, span_danger("You throw [defender]!"))
 		playsound(attacker.loc, 'sound/items/weapons/slam.ogg', 50, TRUE)
-
 		var/turf/T = get_edge_target_turf(attacker, attacker.dir)
 		if (T && isturf(T))
 			if (!IS_UNCONSCIOUS_OR_CRIT(defender))
