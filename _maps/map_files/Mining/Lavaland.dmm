@@ -1,8 +1,4 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
-"ai" = (
-/obj/item/gift/anything,
-/turf/open/misc/asteroid/snow/icemoon,
-/area/icemoon/surface/outdoors/nospawn)
 "aj" = (
 /turf/open/lava/plasma/ice_moon,
 /area/icemoon/surface/outdoors/nospawn)
@@ -24,7 +20,6 @@
 	target_pressure = 4500
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/cable,
 /turf/open/floor/iron/dark,
 /area/mine/eva)
 "aA" = (
@@ -38,20 +33,19 @@
 /turf/open/floor/iron,
 /area/mine/production)
 "aE" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/machinery/light_switch/directional/west,
+/obj/effect/turf_decal/tile/neutral{
+	dir = 8
+	},
 /turf/open/floor/iron,
 /area/mine/production)
 "aL" = (
 /obj/effect/turf_decal/box,
 /obj/structure/closet/crate{
 	icon_state = "crateopen"
-	},
-/obj/item/radio/intercom{
-	name = "Station Intercom (General)";
-	pixel_y = -26
 	},
 /obj/machinery/firealarm/directional/west,
 /obj/machinery/camera/directional/west{
@@ -60,6 +54,7 @@
 	},
 /obj/structure/cable/multilayer/connected,
 /obj/effect/turf_decal/tile/brown,
+/obj/item/radio/intercom/directional/south,
 /turf/open/floor/iron,
 /area/mine/production)
 "aN" = (
@@ -114,18 +109,6 @@
 	},
 /turf/open/floor/iron,
 /area/mine/production)
-"aY" = (
-/obj/structure/bed/medical/emergency,
-/obj/item/storage/box/bandages{
-	pixel_x = 1;
-	pixel_y = -5
-	},
-/obj/item/storage/pill_bottle/epinephrine{
-	pixel_x = 4;
-	pixel_y = 3
-	},
-/turf/open/floor/iron/white,
-/area/mine/lobby)
 "bb" = (
 /obj/structure/closet/crate/internals,
 /obj/item/tank/internals/emergency_oxygen,
@@ -148,6 +131,7 @@
 /obj/item/bedsheet/medical,
 /obj/structure/extinguisher_cabinet/directional/north,
 /obj/machinery/newscaster/directional/east,
+/obj/effect/turf_decal/tile/blue,
 /turf/open/floor/iron/white,
 /area/mine/medical)
 "bf" = (
@@ -167,13 +151,14 @@
 /turf/open/floor/plating/snowed/icemoon,
 /area/icemoon/surface/outdoors/nospawn)
 "bp" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/layer2{
-	dir = 4
-	},
 /obj/effect/turf_decal/stripes/line{
 	dir = 9
 	},
 /obj/structure/cable,
+/obj/structure/tank_holder/extinguisher,
+/obj/effect/turf_decal/trimline/yellow/filled/line{
+	dir = 8
+	},
 /turf/open/floor/iron,
 /area/mine/production)
 "bs" = (
@@ -187,15 +172,6 @@
 	},
 /turf/open/floor/iron/checker,
 /area/mine/laborcamp)
-"bD" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
-/turf/open/floor/iron/freezer,
-/area/mine/production)
 "bH" = (
 /obj/structure/table,
 /obj/item/book/manual/chef_recipes{
@@ -210,9 +186,12 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
+/obj/effect/turf_decal/tile/neutral{
+	dir = 8
+	},
 /turf/open/floor/iron,
 /area/mine/production)
 "bM" = (
@@ -226,8 +205,17 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/effect/turf_decal/tile/neutral,
 /turf/open/floor/iron,
 /area/mine/production)
+"bV" = (
+/obj/structure/lattice/catwalk/mining,
+/obj/structure/railing,
+/obj/structure/railing{
+	dir = 1
+	},
+/turf/open/lava/plasma/ice_moon,
+/area/icemoon/surface/outdoors/nospawn)
 "bZ" = (
 /obj/structure/closet/crate/freezer/blood{
 	anchored = 1
@@ -243,16 +231,12 @@
 /turf/open/floor/iron/dark,
 /area/mine/medical)
 "ca" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/machinery/door/firedoor,
 /obj/machinery/door/airlock{
 	name = "Restroom"
 	},
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
-/obj/machinery/door/firedoor,
 /turf/open/floor/iron,
 /area/mine/production)
 "cg" = (
@@ -304,12 +288,8 @@
 /turf/open/floor/iron/checker,
 /area/mine/laborcamp)
 "cp" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/machinery/firealarm/directional/south,
 /obj/effect/turf_decal/tile/brown,
@@ -320,14 +300,10 @@
 /turf/open/floor/iron/dark,
 /area/mine/laborcamp)
 "cv" = (
-/turf/open/floor/plating/lavaland_atmos,
+/obj/structure/railing/corner,
+/obj/structure/lattice/catwalk/mining,
+/turf/open/lava/plasma/ice_moon,
 /area/icemoon/surface/outdoors/nospawn)
-"cG" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
-/turf/open/floor/iron,
-/area/mine/production)
 "cN" = (
 /obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/plating,
@@ -352,12 +328,8 @@
 	},
 /area/mine/laborcamp/quarters)
 "cR" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/effect/turf_decal/tile/brown{
 	dir = 4
@@ -415,6 +387,9 @@
 /obj/structure/extinguisher_cabinet/directional/south,
 /turf/open/floor/iron/dark,
 /area/mine/maintenance/service/comms)
+"dy" = (
+/turf/open/misc/asteroid/snow/icemoon,
+/area/icemoon/surface/outdoors/labor_camp)
 "dB" = (
 /obj/structure/railing,
 /obj/structure/railing{
@@ -423,6 +398,15 @@
 /obj/structure/lattice/catwalk/mining,
 /turf/open/lava/plasma/ice_moon,
 /area/icemoon/surface/outdoors/nospawn)
+"dD" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/structure/cable,
+/obj/effect/turf_decal/tile/neutral{
+	dir = 8
+	},
+/turf/open/floor/iron,
+/area/mine/production)
 "dJ" = (
 /obj/structure/lattice/catwalk,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -447,11 +431,12 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/obj/machinery/atmospherics/components/unary/vent_pump/layer2{
-	dir = 4
-	},
 /obj/effect/turf_decal/stripes/line{
 	dir = 10
+	},
+/obj/structure/closet/emcloset,
+/obj/effect/turf_decal/trimline/yellow/filled/line{
+	dir = 8
 	},
 /turf/open/floor/iron,
 /area/mine/production)
@@ -500,12 +485,8 @@
 /turf/open/floor/iron/freezer,
 /area/mine/laborcamp)
 "eg" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 9
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 9
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/machinery/light{
 	dir = 4;
@@ -517,6 +498,7 @@
 "ei" = (
 /obj/machinery/vending/cigarette,
 /obj/effect/turf_decal/delivery,
+/obj/effect/turf_decal/tile/neutral,
 /turf/open/floor/iron,
 /area/mine/production)
 "eo" = (
@@ -529,8 +511,11 @@
 	},
 /area/mine/laborcamp/production)
 "er" = (
-/obj/structure/cable,
-/turf/open/floor/plating/lavaland_atmos,
+/obj/structure/lattice/catwalk/mining,
+/obj/structure/railing{
+	dir = 4
+	},
+/turf/open/lava/plasma/ice_moon,
 /area/icemoon/surface/outdoors/nospawn)
 "ev" = (
 /obj/effect/turf_decal/trimline/green/filled/corner{
@@ -539,10 +524,13 @@
 /turf/open/floor/iron/dark,
 /area/mine/laborcamp)
 "ew" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/machinery/firealarm/directional/west,
+/obj/effect/turf_decal/tile/neutral{
+	dir = 8
+	},
 /turf/open/floor/iron,
 /area/mine/production)
 "ex" = (
@@ -558,6 +546,7 @@
 /obj/item/toy/plush/shark{
 	desc = "A plushie depicting a somewhat cartoonish shark. The tag calls it a 'hákarl', noting that it was made by an obscure furniture manufacturer in old Scandinavia. This one seems to have some cable wiring sticking out of its mouth."
 	},
+/obj/structure/cable,
 /turf/open/lava/plasma/ice_moon,
 /area/icemoon/surface/outdoors/nospawn)
 "eA" = (
@@ -627,17 +616,8 @@
 	dir = 1;
 	scrubbing = 0
 	},
-/turf/open/floor/plating/lavaland_atmos,
+/turf/open/floor/catwalk_floor/airless,
 /area/icemoon/surface/outdoors/nospawn)
-"fc" = (
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/brown{
-	dir = 4
-	},
-/turf/open/floor/iron,
-/area/mine/eva)
 "fe" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -683,6 +663,10 @@
 	},
 /obj/effect/mapping_helpers/airlock/access/all/supply/mining_station,
 /obj/machinery/door/firedoor,
+/obj/structure/cable,
+/obj/effect/mapping_helpers/airlock/unres/delayed{
+	dir = 8
+	},
 /turf/open/floor/iron/dark/side{
 	dir = 8
 	},
@@ -737,12 +721,8 @@
 /turf/open/floor/iron/dark,
 /area/mine/eva)
 "fG" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/effect/turf_decal/tile/brown,
 /turf/open/floor/iron,
@@ -780,15 +760,6 @@
 	},
 /area/mine/laborcamp/security)
 "fZ" = (
-/turf/open/floor/iron/freezer,
-/area/mine/production)
-"gb" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 9
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 10
-	},
 /turf/open/floor/iron/freezer,
 /area/mine/production)
 "gf" = (
@@ -835,6 +806,7 @@
 	network = list("mine");
 	c_tag = "Mining Recovery Room"
 	},
+/obj/effect/turf_decal/tile/blue,
 /turf/open/floor/iron/white,
 /area/mine/medical)
 "gs" = (
@@ -856,8 +828,9 @@
 /turf/open/floor/iron,
 /area/mine/production)
 "gG" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/components/unary/airlock_pump/silent{
+	dir = 1
+	},
 /turf/open/floor/iron,
 /area/mine/eva)
 "gJ" = (
@@ -874,25 +847,18 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/cable,
 /turf/open/floor/iron/smooth,
 /area/mine/laborcamp/production)
 "gN" = (
-/obj/effect/turf_decal/tile/blue/half/contrasted{
-	dir = 8
+/obj/structure/extinguisher_cabinet/directional/north,
+/obj/effect/turf_decal/tile/neutral{
+	dir = 1
 	},
-/obj/machinery/firealarm/directional/north,
-/turf/open/floor/iron/white/side{
-	dir = 8
-	},
+/turf/open/floor/iron,
 /area/mine/lobby)
 "gV" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/door/airlock/medical,
 /obj/effect/mapping_helpers/airlock/access/any/supply/mining_station,
 /obj/effect/mapping_helpers/airlock/access/any/security/general,
@@ -940,15 +906,17 @@
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 1
 	},
+/obj/effect/turf_decal/tile/blue,
 /turf/open/floor/iron/white,
 /area/mine/medical)
 "hm" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/item/radio/intercom/directional/east{
 	name = "Station Intercom (General)"
 	},
+/obj/effect/turf_decal/tile/neutral,
 /turf/open/floor/iron,
 /area/mine/production)
 "hr" = (
@@ -1001,12 +969,8 @@
 	},
 /area/icemoon/surface/outdoors/nospawn)
 "hU" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable/layer1,
 /turf/open/floor/iron/dark,
 /area/mine/maintenance/service/comms)
@@ -1016,15 +980,6 @@
 /obj/item/kitchen/spoon,
 /turf/open/floor/iron/checker,
 /area/mine/laborcamp)
-"hX" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 5
-	},
-/turf/open/floor/iron,
-/area/mine/production)
 "hY" = (
 /obj/machinery/door/airlock/public/glass{
 	id_tag = "gulag1";
@@ -1045,9 +1000,6 @@
 /obj/effect/turf_decal/tile/neutral{
 	dir = 4
 	},
-/obj/machinery/computer/shuttle/mining/common{
-	dir = 8
-	},
 /turf/open/floor/iron,
 /area/mine/lobby)
 "il" = (
@@ -1059,19 +1011,13 @@
 	},
 /area/icemoon/surface/outdoors/nospawn)
 "im" = (
-/obj/effect/turf_decal/tile/blue/half/contrasted{
-	dir = 1
-	},
 /obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
-/turf/open/floor/iron/white/side{
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/effect/turf_decal/tile/neutral{
 	dir = 1
 	},
+/turf/open/floor/iron,
 /area/mine/lobby)
 "io" = (
 /obj/structure/cable,
@@ -1090,10 +1036,8 @@
 /turf/open/misc/asteroid/snow/icemoon,
 /area/icemoon/surface/outdoors/nospawn)
 "is" = (
-/obj/structure/closet/wardrobe/pjs{
-	anchored = 1
-	},
-/obj/effect/turf_decal/bot,
+/obj/structure/closet/wardrobe/white,
+/obj/effect/turf_decal/tile/blue,
 /turf/open/floor/iron/white,
 /area/mine/medical)
 "iw" = (
@@ -1118,14 +1062,15 @@
 /turf/open/floor/iron/dark,
 /area/mine/cafeteria)
 "iI" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/machinery/light_switch/directional/east,
 /obj/machinery/camera/directional/east{
 	network = list("mine");
 	c_tag = "Shuttle Docking Foyer East"
 	},
+/obj/effect/turf_decal/tile/neutral,
 /turf/open/floor/iron,
 /area/mine/production)
 "iR" = (
@@ -1142,7 +1087,7 @@
 	pixel_y = -2
 	},
 /turf/open/misc/asteroid/snow/icemoon,
-/area/icemoon/surface/outdoors/nospawn)
+/area/icemoon/surface/outdoors/labor_camp)
 "ji" = (
 /obj/machinery/computer/prisoner/management,
 /obj/structure/cable,
@@ -1168,6 +1113,10 @@
 	},
 /turf/open/floor/iron/freezer,
 /area/mine/laborcamp)
+"jo" = (
+/obj/structure/sign/nanotrasen/directional/north,
+/turf/open/lava/plasma/ice_moon,
+/area/icemoon/surface/outdoors/nospawn)
 "jp" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
 /obj/effect/turf_decal/tile/blue{
@@ -1211,12 +1160,8 @@
 	dir = 4
 	},
 /obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron,
 /area/mine/production)
@@ -1257,10 +1202,10 @@
 	},
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
 /obj/structure/railing{
 	dir = 1
 	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/iron,
 /area/mine/production)
 "jO" = (
@@ -1274,11 +1219,8 @@
 /obj/structure/mop_bucket/janitorialcart,
 /obj/item/reagent_containers/cup/bucket,
 /obj/item/mop,
-/obj/structure/sink/kitchen{
-	dir = 8;
-	pixel_x = 11
-	},
 /obj/structure/extinguisher_cabinet/directional/north,
+/obj/structure/sink/kitchen/directional/west,
 /turf/open/floor/iron/cafeteria,
 /area/mine/cafeteria)
 "jU" = (
@@ -1289,12 +1231,8 @@
 /turf/open/floor/plating,
 /area/mine/laborcamp/production)
 "kc" = (
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 5
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 5
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/light{
 	dir = 8
 	},
@@ -1346,13 +1284,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plating,
 /area/mine/maintenance/labor)
-"kM" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/brown,
-/turf/open/floor/iron,
-/area/mine/eva)
 "kO" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 1
@@ -1374,10 +1305,10 @@
 /turf/open/misc/asteroid/snow/icemoon,
 /area/icemoon/surface/outdoors/nospawn)
 "le" = (
-/obj/machinery/airalarm/directional/north,
 /obj/effect/turf_decal/tile/neutral{
 	dir = 1
 	},
+/obj/machinery/airalarm/directional/north,
 /turf/open/floor/iron,
 /area/mine/lobby)
 "lr" = (
@@ -1414,6 +1345,10 @@
 /obj/effect/turf_decal/tile/red/fourcorners,
 /turf/open/floor/iron/dark,
 /area/mine/laborcamp/security)
+"lK" = (
+/obj/effect/spawner/structure/window/reinforced,
+/turf/open/floor/plating,
+/area/mine/medical)
 "lV" = (
 /obj/structure/cable,
 /obj/effect/turf_decal/trimline/red/filled/line{
@@ -1495,7 +1430,7 @@
 "mK" = (
 /obj/item/cigbutt,
 /turf/open/misc/asteroid/snow/icemoon,
-/area/icemoon/surface/outdoors/nospawn)
+/area/icemoon/surface/outdoors/labor_camp)
 "mN" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -1518,10 +1453,18 @@
 /obj/item/pickaxe,
 /obj/item/mining_scanner,
 /obj/item/flashlight,
-/obj/item/clothing/glasses/meson,
 /obj/machinery/light/small/directional/north,
+/obj/item/clothing/suit/hooded/wintercoat,
+/obj/item/clothing/glasses/meson,
 /turf/open/floor/iron/smooth,
 /area/mine/laborcamp/production)
+"nd" = (
+/obj/effect/turf_decal/tile/neutral{
+	dir = 1
+	},
+/obj/machinery/computer/shuttle/mining/common,
+/turf/open/floor/iron,
+/area/mine/lobby)
 "np" = (
 /obj/effect/turf_decal/trimline/red/filled/line{
 	dir = 5
@@ -1538,17 +1481,17 @@
 	dir = 1;
 	scrubbing = 0
 	},
-/obj/structure/cable,
-/turf/open/floor/plating/lavaland_atmos,
+/obj/structure/railing,
+/turf/open/floor/catwalk_floor/airless,
 /area/icemoon/surface/outdoors/nospawn)
 "nu" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/siphon/layer4{
-	dir = 4
-	},
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/machinery/shower/directional/east,
+/obj/structure/closet/emcloset,
+/obj/effect/turf_decal/trimline/yellow/filled/line{
+	dir = 8
+	},
 /turf/open/floor/iron,
 /area/mine/production)
 "nx" = (
@@ -1575,6 +1518,12 @@
 	dir = 1
 	},
 /area/mine/laborcamp)
+"nH" = (
+/obj/machinery/camera/autoname/directional/east{
+	network = list("labor")
+	},
+/turf/open/misc/asteroid/snow/icemoon,
+/area/icemoon/surface/outdoors/labor_camp)
 "nI" = (
 /obj/structure/sink/kitchen/directional/south{
 	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
@@ -1587,12 +1536,8 @@
 /turf/open/floor/iron/dark,
 /area/mine/laborcamp)
 "nJ" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /turf/open/floor/iron/dark,
 /area/mine/medical)
 "nN" = (
@@ -1722,12 +1667,8 @@
 	dir = 1
 	},
 /obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /turf/open/floor/iron,
 /area/mine/production)
 "oZ" = (
@@ -1779,7 +1720,7 @@
 	pixel_y = -5
 	},
 /turf/open/misc/asteroid/snow/icemoon,
-/area/icemoon/surface/outdoors/nospawn)
+/area/icemoon/surface/outdoors/labor_camp)
 "pv" = (
 /obj/structure/cable,
 /obj/effect/turf_decal/weather/snow/corner{
@@ -1861,11 +1802,9 @@
 	},
 /area/mine/laborcamp/production)
 "pS" = (
-/obj/structure/closet/secure_closet/miner{
-	anchored = 1
-	},
 /obj/effect/turf_decal/bot,
 /obj/machinery/light_switch/directional/south,
+/obj/structure/closet/wardrobe/miner,
 /turf/open/floor/iron,
 /area/mine/production)
 "pU" = (
@@ -1892,11 +1831,11 @@
 /turf/open/floor/iron/smooth,
 /area/mine/laborcamp/production)
 "qe" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/layer2{
-	dir = 4
-	},
 /obj/effect/turf_decal/stripes/line{
 	dir = 10
+	},
+/obj/effect/turf_decal/trimline/yellow/filled/line{
+	dir = 8
 	},
 /turf/open/floor/iron,
 /area/mine/eva)
@@ -1939,12 +1878,8 @@
 /obj/machinery/door/airlock{
 	name = "Restroom"
 	},
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/door/firedoor,
 /turf/open/floor/iron/freezer,
 /area/mine/production)
@@ -2034,6 +1969,17 @@
 	},
 /turf/open/floor/iron,
 /area/mine/production)
+"qN" = (
+/obj/structure/rack,
+/obj/item/storage/bag/ore,
+/obj/item/pickaxe,
+/obj/item/mining_scanner,
+/obj/item/flashlight,
+/obj/effect/decal/cleanable/dirt,
+/obj/item/clothing/suit/hooded/wintercoat,
+/obj/item/clothing/glasses/meson,
+/turf/open/floor/iron/smooth,
+/area/mine/laborcamp/production)
 "qT" = (
 /obj/effect/turf_decal/weather/snow/corner{
 	dir = 9
@@ -2053,10 +1999,17 @@
 	dir = 1
 	},
 /area/mine/laborcamp/quarters)
+"qZ" = (
+/obj/effect/turf_decal/tile/neutral{
+	dir = 1
+	},
+/turf/open/floor/iron,
+/area/mine/production)
 "rb" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
+/obj/effect/turf_decal/tile/neutral,
 /turf/open/floor/iron,
 /area/mine/production)
 "rf" = (
@@ -2082,9 +2035,9 @@
 /turf/open/floor/plating,
 /area/mine/production)
 "rm" = (
-/obj/structure/sign/warning/gas_mask/directional/west,
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/light/small/directional/west,
+/obj/structure/sign/warning/cold_temp/directional/west,
 /turf/open/floor/iron/smooth,
 /area/mine/laborcamp/production)
 "ro" = (
@@ -2095,16 +2048,14 @@
 	},
 /turf/open/floor/iron/smooth,
 /area/mine/laborcamp)
-"rp" = (
-/obj/machinery/door/airlock/external/glass{
-	name = "Mining External Airlock"
+"rq" = (
+/obj/effect/landmark/mining_center,
+/obj/structure/ore_vent/starter_resources{
+	icon_state = "ore_vent_ice_active";
+	icon_state_tapped = "ore_vent_ice_active"
 	},
-/obj/effect/turf_decal/stripes/corner,
-/obj/effect/turf_decal/stripes/corner{
-	dir = 8
-	},
-/turf/open/floor/iron,
-/area/mine/lobby)
+/turf/open/floor/plating/snowed/icemoon,
+/area/icemoon/surface/outdoors/nospawn)
 "ru" = (
 /turf/open/floor/plating,
 /area/mine/production)
@@ -2119,9 +2070,7 @@
 /turf/open/floor/iron/freezer,
 /area/mine/laborcamp)
 "rD" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/structure/cable,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 4
@@ -2144,18 +2093,17 @@
 /obj/machinery/light{
 	dir = 4
 	},
-/obj/machinery/atmospherics/components/unary/vent_pump/layer2{
-	dir = 8
-	},
 /obj/effect/turf_decal/stripes/line{
 	dir = 5
+	},
+/obj/structure/closet/emcloset,
+/obj/effect/turf_decal/trimline/yellow/filled/line{
+	dir = 4
 	},
 /turf/open/floor/iron,
 /area/mine/eva)
 "rR" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/effect/turf_decal/tile/brown{
 	dir = 4
 	},
@@ -2235,7 +2183,7 @@
 "sy" = (
 /obj/structure/bonfire,
 /turf/open/misc/asteroid/snow/icemoon,
-/area/icemoon/surface/outdoors/nospawn)
+/area/icemoon/surface/outdoors/labor_camp)
 "sz" = (
 /obj/effect/turf_decal/bot,
 /obj/structure/sign/departments/medbay/alt/directional/north,
@@ -2243,9 +2191,7 @@
 /turf/open/floor/iron/smooth_edge,
 /area/mine/laborcamp/production)
 "sA" = (
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/effect/turf_decal/tile/brown{
 	dir = 1
@@ -2270,12 +2216,8 @@
 /area/mine/lobby)
 "sL" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 5
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 6
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/plating,
 /area/mine/maintenance)
 "sM" = (
@@ -2299,7 +2241,8 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/button/door/directional/south{
 	id = "mining1";
-	name = "Mining Emergency Lockdown"
+	name = "Mining Emergency Lockdown";
+	req_access = list("mining_station")
 	},
 /obj/effect/turf_decal/tile/brown,
 /turf/open/floor/iron,
@@ -2346,7 +2289,10 @@
 /turf/open/floor/iron/dark,
 /area/mine/lobby)
 "tC" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/effect/turf_decal/stripes/corner,
+/obj/effect/turf_decal/stripes/corner{
+	dir = 8
+	},
 /turf/open/floor/iron,
 /area/mine/eva)
 "tE" = (
@@ -2364,7 +2310,7 @@
 "tL" = (
 /obj/machinery/light/small/directional/east,
 /turf/open/misc/asteroid/snow/icemoon,
-/area/icemoon/surface/outdoors/nospawn)
+/area/icemoon/surface/outdoors/labor_camp)
 "tP" = (
 /turf/open/indestructible/necropolis{
 	initial_gas_mix = "ICEMOON_ATMOS"
@@ -2389,10 +2335,21 @@
 	dir = 8
 	},
 /area/mine/laborcamp)
+"ua" = (
+/obj/structure/sign/nanotrasen/directional/south,
+/turf/open/lava/plasma/ice_moon,
+/area/icemoon/surface/outdoors/nospawn)
+"ud" = (
+/obj/structure/sign/nanotrasen/directional/north,
+/turf/open/floor/plating/snowed/icemoon,
+/area/icemoon/surface/outdoors/nospawn)
+"uj" = (
+/turf/open/misc/asteroid/snow/ice/icemoon,
+/area/icemoon/surface/outdoors/labor_camp)
 "ul" = (
 /obj/item/crowbar/large/emergency,
 /turf/open/misc/asteroid/snow/icemoon,
-/area/icemoon/surface/outdoors/nospawn)
+/area/icemoon/surface/outdoors/labor_camp)
 "un" = (
 /obj/machinery/light/small/directional/east,
 /turf/open/floor/plating,
@@ -2400,7 +2357,7 @@
 "uo" = (
 /obj/structure/fluff/minepost,
 /turf/open/misc/asteroid/snow/icemoon,
-/area/icemoon/surface/outdoors/nospawn)
+/area/icemoon/surface/outdoors/labor_camp)
 "uq" = (
 /obj/effect/spawner/structure/window,
 /turf/open/floor/plating,
@@ -2432,7 +2389,8 @@
 	id = "mining1";
 	name = "Mining Emergency Lockdown";
 	pixel_x = -24;
-	pixel_y = -5
+	pixel_y = -5;
+	req_access = list("mining_station")
 	},
 /obj/machinery/light_switch/directional/west{
 	pixel_y = 5
@@ -2470,13 +2428,10 @@
 /area/mine/laborcamp/security)
 "uZ" = (
 /obj/machinery/computer/order_console/mining,
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 8
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/effect/turf_decal/delivery,
+/obj/structure/cable,
 /turf/open/floor/iron,
 /area/mine/eva)
 "vd" = (
@@ -2495,6 +2450,13 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plating,
 /area/mine/maintenance/labor)
+"vf" = (
+/obj/structure/flora/rock/icy/style_3{
+	pixel_x = 0;
+	pixel_y = 18
+	},
+/turf/open/misc/asteroid/snow/icemoon,
+/area/icemoon/surface/outdoors/nospawn)
 "vh" = (
 /obj/machinery/door/airlock/public/glass{
 	id_tag = "cellblock1";
@@ -2550,7 +2512,7 @@
 	dir = 4;
 	volume_rate = 200
 	},
-/turf/open/floor/plating/lavaland_atmos,
+/turf/open/floor/catwalk_floor/airless,
 /area/icemoon/surface/outdoors/nospawn)
 "vz" = (
 /obj/item/storage/bag/ore,
@@ -2571,9 +2533,10 @@
 /obj/item/pickaxe,
 /obj/item/mining_scanner,
 /obj/item/flashlight,
-/obj/item/clothing/glasses/meson,
 /obj/machinery/airalarm/directional/north,
 /obj/effect/decal/cleanable/dirt,
+/obj/item/clothing/suit/hooded/wintercoat,
+/obj/item/clothing/glasses/meson,
 /turf/open/floor/iron/smooth,
 /area/mine/laborcamp/production)
 "vD" = (
@@ -2636,7 +2599,7 @@
 /obj/item/seeds/plump,
 /obj/machinery/hydroponics/soil,
 /turf/open/misc/asteroid/snow/icemoon,
-/area/icemoon/surface/outdoors/nospawn)
+/area/icemoon/surface/outdoors/labor_camp)
 "wu" = (
 /obj/machinery/hydroponics/constructable,
 /obj/effect/decal/cleanable/dirt,
@@ -2681,26 +2644,29 @@
 /obj/structure/disposalpipe/segment{
 	dir = 1
 	},
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/effect/mapping_helpers/airlock/access/all/supply/mining_station,
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/unres/delayed,
 /turf/open/floor/iron,
 /area/mine/eva)
 "wE" = (
 /obj/item/chair/wood,
 /turf/open/misc/asteroid/snow/icemoon,
-/area/icemoon/surface/outdoors/nospawn)
-"wL" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
-/obj/structure/cable,
+/area/icemoon/surface/outdoors/labor_camp)
+"wI" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/effect/turf_decal/tile/neutral/half/contrasted{
+	dir = 8
+	},
 /turf/open/floor/iron,
 /area/mine/production)
 "wM" = (
 /obj/item/seeds/banana,
 /turf/open/misc/asteroid/snow/icemoon,
-/area/icemoon/surface/outdoors/nospawn)
+/area/icemoon/surface/outdoors/labor_camp)
 "wN" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/yellow/visible,
 /turf/open/floor/circuit/telecomms,
@@ -2721,13 +2687,6 @@
 /obj/item/book/random,
 /turf/open/floor/iron,
 /area/mine/production)
-"wT" = (
-/obj/structure/cable,
-/obj/effect/turf_decal/loading_area{
-	dir = 8
-	},
-/turf/open/misc/asteroid/snow/icemoon,
-/area/icemoon/surface/outdoors/nospawn)
 "wU" = (
 /obj/structure/lattice/catwalk,
 /obj/structure/cable,
@@ -2873,16 +2832,12 @@
 /turf/open/floor/iron/checker,
 /area/mine/laborcamp)
 "yq" = (
-/obj/structure/bed/medical/emergency,
-/obj/item/storage/medkit/emergency{
-	pixel_x = 4;
-	pixel_y = -4
+/obj/machinery/firealarm/directional/west,
+/obj/effect/turf_decal/tile/neutral{
+	dir = 1
 	},
-/obj/item/storage/medkit/emergency{
-	pixel_x = 4;
-	pixel_y = 2
-	},
-/turf/open/floor/iron/white,
+/obj/structure/closet/emcloset,
+/turf/open/floor/iron,
 /area/mine/lobby)
 "yr" = (
 /obj/effect/turf_decal/tile/brown,
@@ -2977,11 +2932,14 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/plating,
 /area/mine/laborcamp/security/maintenance)
+"yS" = (
+/obj/structure/sign/nanotrasen/directional/south,
+/turf/open/misc/asteroid/snow/icemoon,
+/area/icemoon/surface/outdoors/nospawn)
 "yT" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/structure/cable,
 /turf/open/floor/iron/smooth,
 /area/mine/laborcamp/production)
 "yY" = (
@@ -2993,9 +2951,9 @@
 /turf/open/floor/circuit/telecomms,
 /area/mine/maintenance/service/comms)
 "za" = (
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/door/airlock/glass{
 	name = "Mining Station North EVA"
 	},
@@ -3049,8 +3007,13 @@
 /turf/open/floor/plating,
 /area/mine/eva)
 "zG" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
+/obj/effect/turf_decal/stripes/corner{
+	dir = 4
+	},
+/obj/effect/turf_decal/stripes/corner{
+	dir = 1
+	},
 /turf/open/floor/iron,
 /area/mine/production)
 "zI" = (
@@ -3059,20 +3022,12 @@
 /turf/open/floor/iron,
 /area/mine/production)
 "zN" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
-/obj/effect/mapping_helpers/airlock/access/any/supply/mining_station,
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/mining/glass{
 	name = "Public Mining"
-	},
-/obj/effect/mapping_helpers/airlock/unres/delayed{
-	dir = 8
 	},
 /obj/machinery/door/poddoor/preopen{
 	id = "mining1";
@@ -3116,9 +3071,6 @@
 	},
 /turf/open/floor/iron/freezer,
 /area/mine/production)
-"Ab" = (
-/turf/closed/mineral/random/snow,
-/area/icemoon/underground/unexplored/rivers)
 "Af" = (
 /obj/machinery/mineral/processing_unit{
 	dir = 1;
@@ -3150,12 +3102,8 @@
 /turf/open/floor/iron/dark,
 /area/mine/laborcamp)
 "Au" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/effect/turf_decal/siding/wood{
 	dir = 4
@@ -3175,6 +3123,13 @@
 	},
 /turf/open/floor/iron,
 /area/mine/production)
+"Az" = (
+/obj/structure/lattice/catwalk/mining,
+/obj/structure/railing{
+	dir = 10
+	},
+/turf/open/lava/plasma/ice_moon,
+/area/icemoon/surface/outdoors/nospawn)
 "AC" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -3228,9 +3183,7 @@
 /turf/open/floor/circuit/telecomms,
 /area/mine/maintenance/service/comms)
 "AW" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/structure/cable,
 /obj/machinery/firealarm/directional/north,
 /obj/effect/turf_decal/tile/brown{
@@ -3303,9 +3256,7 @@
 /turf/open/floor/iron/dark/smooth_edge,
 /area/mine/lobby)
 "BH" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/iron,
 /area/mine/production)
 "BL" = (
@@ -3317,6 +3268,13 @@
 "BP" = (
 /turf/closed/mineral/random/snow/high_chance,
 /area/icemoon/surface/outdoors/nospawn)
+"BT" = (
+/obj/structure/railing/corner{
+	dir = 8
+	},
+/obj/structure/lattice/catwalk/mining,
+/turf/open/lava/plasma/ice_moon,
+/area/icemoon/surface/outdoors/nospawn)
 "BV" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -3325,6 +3283,14 @@
 /obj/structure/sign/poster/official/report_crimes/directional/west,
 /turf/open/floor/iron/smooth,
 /area/mine/laborcamp)
+"BX" = (
+/obj/structure/lattice/catwalk/mining,
+/obj/structure/railing,
+/obj/structure/railing/corner{
+	dir = 4
+	},
+/turf/open/lava/plasma/ice_moon,
+/area/icemoon/surface/outdoors/nospawn)
 "BY" = (
 /obj/structure/table,
 /obj/machinery/recharger,
@@ -3347,23 +3313,13 @@
 /turf/open/floor/iron/freezer,
 /area/mine/production)
 "Cd" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 4
 	},
 /turf/open/floor/iron,
 /area/mine/production)
-"Ch" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
-/obj/effect/turf_decal/stripes/line{
-	dir = 4
-	},
-/turf/open/floor/iron,
-/area/mine/lobby)
 "Ck" = (
 /obj/structure/flora/rock/pile/icy/style_random,
 /turf/open/misc/asteroid/snow/icemoon,
@@ -3373,12 +3329,8 @@
 	dir = 1
 	},
 /obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/railing{
 	dir = 1
 	},
@@ -3389,23 +3341,31 @@
 	dir = 1
 	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
+/obj/effect/turf_decal/tile/blue{
+	dir = 4
+	},
 /turf/open/floor/iron/white,
 /area/mine/medical)
 "Ct" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
-/obj/structure/sign/poster/official/random/directional/west,
 /obj/machinery/camera/directional/west{
 	network = list("mine");
 	c_tag = "Shuttle Docking Foyer West"
 	},
+/obj/machinery/mining_weather_monitor/directional/west,
+/obj/effect/turf_decal/tile/neutral{
+	dir = 8
+	},
 /turf/open/floor/iron,
 /area/mine/production)
 "Cu" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/effect/turf_decal/tile/neutral,
+/obj/effect/turf_decal/tile/neutral,
 /turf/open/floor/iron,
 /area/mine/production)
 "Cx" = (
@@ -3435,6 +3395,13 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/mine/maintenance/labor)
+"CK" = (
+/obj/structure/fence{
+	dir = 8
+	},
+/obj/effect/turf_decal/weather/snow/corner,
+/turf/open/floor/plating/snowed/icemoon,
+/area/icemoon/surface/outdoors/nospawn)
 "CN" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/machinery/door/poddoor/preopen{
@@ -3476,7 +3443,6 @@
 "Dg" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible,
-/obj/structure/cable,
 /turf/open/floor/iron/dark,
 /area/mine/eva)
 "Di" = (
@@ -3518,9 +3484,7 @@
 	},
 /area/mine/laborcamp)
 "Dr" = (
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/machinery/airalarm/directional/north,
 /obj/effect/turf_decal/tile/brown{
@@ -3531,6 +3495,9 @@
 "Ds" = (
 /obj/structure/closet/emcloset/anchored,
 /obj/effect/turf_decal/bot,
+/obj/effect/turf_decal/tile/neutral{
+	dir = 8
+	},
 /turf/open/floor/iron,
 /area/mine/production)
 "Dw" = (
@@ -3588,12 +3555,8 @@
 /turf/open/floor/iron/dark,
 /area/mine/medical)
 "DS" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/effect/turf_decal/bot,
 /turf/open/floor/iron/recharge_floor,
@@ -3605,10 +3568,11 @@
 /turf/open/floor/iron/smooth,
 /area/mine/laborcamp)
 "DX" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/structure/extinguisher_cabinet/directional/east,
+/obj/effect/turf_decal/tile/neutral,
 /turf/open/floor/iron,
 /area/mine/production)
 "Ee" = (
@@ -3636,6 +3600,10 @@
 	},
 /turf/open/floor/circuit/telecomms,
 /area/mine/maintenance/service/comms)
+"Em" = (
+/obj/effect/turf_decal/tile/neutral,
+/turf/open/floor/iron,
+/area/mine/production)
 "Eq" = (
 /obj/machinery/door/airlock/security/glass{
 	name = "Labor Camp Monitoring"
@@ -3660,12 +3628,12 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/obj/machinery/atmospherics/components/unary/vent_pump/layer2{
-	dir = 4
-	},
 /obj/structure/ore_box,
 /obj/effect/turf_decal/stripes/line{
 	dir = 9
+	},
+/obj/effect/turf_decal/trimline/yellow/filled/line{
+	dir = 8
 	},
 /turf/open/floor/iron,
 /area/mine/eva)
@@ -3712,9 +3680,7 @@
 /area/mine/laborcamp/quarters)
 "EC" = (
 /obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/iron,
 /area/mine/lobby)
 "EG" = (
@@ -3722,16 +3688,20 @@
 /obj/effect/spawner/random/contraband/permabrig_weapon,
 /turf/open/floor/plating,
 /area/mine/laborcamp)
+"EH" = (
+/obj/structure/lattice/catwalk/mining,
+/obj/structure/railing,
+/obj/structure/railing/corner{
+	dir = 1
+	},
+/turf/open/lava/plasma/ice_moon,
+/area/icemoon/surface/outdoors/nospawn)
 "EK" = (
 /obj/machinery/door/airlock{
 	name = "Dormitories"
 	},
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /turf/open/floor/iron,
 /area/mine/production)
 "EN" = (
@@ -3750,6 +3720,7 @@
 /obj/effect/turf_decal/loading_area,
 /obj/structure/cable,
 /obj/machinery/power/apc/auto_name/directional/west,
+/obj/structure/ore_box,
 /turf/open/floor/iron,
 /area/mine/production)
 "EU" = (
@@ -3771,8 +3742,8 @@
 /turf/open/floor/iron,
 /area/mine/production)
 "Fg" = (
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/effect/turf_decal/tile/red/half/contrasted,
 /turf/open/floor/iron,
 /area/mine/production)
@@ -3800,30 +3771,26 @@
 /obj/machinery/door/airlock/medical/glass{
 	name = "Infirmary"
 	},
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/effect/mapping_helpers/airlock/access/any/supply/mining_station,
 /obj/effect/mapping_helpers/airlock/access/any/security/general,
 /obj/effect/mapping_helpers/airlock/access/any/medical/general,
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/unres/delayed{
+	dir = 4
+	},
 /turf/open/floor/iron/white/side{
 	dir = 4
 	},
-/area/mine/eva)
+/area/mine/medical)
 "Fz" = (
 /obj/structure/tank_dispenser/oxygen,
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 8
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/effect/turf_decal/delivery,
+/obj/structure/cable,
 /turf/open/floor/iron,
 /area/mine/eva)
 "FA" = (
@@ -3887,19 +3854,17 @@
 /obj/effect/mapping_helpers/airlock/cyclelink_helper{
 	dir = 4
 	},
-/obj/structure/cable,
 /turf/open/floor/iron/smooth,
 /area/mine/laborcamp/production)
 "Gk" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
 /obj/structure/cable,
+/obj/machinery/atmospherics/components/unary/airlock_pump/silent,
 /turf/open/floor/iron,
 /area/mine/production)
 "Gl" = (
 /obj/item/reagent_containers/cup/glass/colocup,
 /turf/open/misc/asteroid/snow/icemoon,
-/area/icemoon/surface/outdoors/nospawn)
+/area/icemoon/surface/outdoors/labor_camp)
 "Gm" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -3919,6 +3884,7 @@
 /obj/effect/mapping_helpers/airlock/access/any/security/general,
 /obj/effect/mapping_helpers/airlock/access/any/medical/general,
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/unres/delayed,
 /turf/open/floor/iron/white,
 /area/mine/medical)
 "Gr" = (
@@ -3959,12 +3925,8 @@
 /obj/machinery/door/airlock/glass{
 	name = "Dormitories"
 	},
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/door/firedoor,
 /turf/open/floor/iron,
 /area/mine/production)
@@ -3993,6 +3955,9 @@
 	anchored = 1
 	},
 /obj/effect/turf_decal/bot,
+/obj/effect/turf_decal/tile/neutral{
+	dir = 1
+	},
 /turf/open/floor/iron,
 /area/mine/production)
 "GO" = (
@@ -4001,9 +3966,7 @@
 /turf/open/floor/iron,
 /area/mine/production)
 "GU" = (
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/effect/turf_decal/tile/brown{
 	dir = 4
 	},
@@ -4058,12 +4021,8 @@
 /obj/machinery/door/airlock/glass{
 	name = "Break Room"
 	},
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/machinery/door/firedoor,
 /turf/open/floor/iron,
@@ -4121,12 +4080,8 @@
 /turf/open/floor/plating,
 /area/mine/maintenance/labor)
 "Ig" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/effect/turf_decal/tile/blue/anticorner/contrasted{
 	dir = 8
@@ -4137,13 +4092,12 @@
 /obj/machinery/light{
 	dir = 4
 	},
-/obj/machinery/atmospherics/components/unary/vent_pump/layer2{
-	dir = 8
-	},
 /obj/effect/turf_decal/stripes/line{
 	dir = 6
 	},
-/obj/structure/ore_box,
+/obj/effect/turf_decal/trimline/yellow/filled/line{
+	dir = 4
+	},
 /turf/open/floor/iron,
 /area/mine/production)
 "Ip" = (
@@ -4151,19 +4105,12 @@
 /turf/open/misc/asteroid/snow/icemoon,
 /area/icemoon/surface/outdoors/less_spawns)
 "Iq" = (
-/obj/effect/turf_decal/tile/blue{
-	dir = 1
-	},
 /obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 8
 	},
-/turf/open/floor/iron/white/corner{
-	dir = 1
-	},
+/turf/open/floor/iron,
 /area/mine/lobby)
 "Ir" = (
 /obj/structure/cable,
@@ -4244,19 +4191,6 @@
 	},
 /turf/open/floor/iron,
 /area/mine/production)
-"IZ" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
-/obj/structure/cable,
-/obj/effect/turf_decal/tile/brown{
-	dir = 1
-	},
-/turf/open/floor/iron,
-/area/mine/production)
 "Jc" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
@@ -4300,8 +4234,14 @@
 /turf/open/floor/iron/dark,
 /area/mine/laborcamp/security)
 "Jk" = (
+/obj/effect/turf_decal/stripes/corner{
+	dir = 4
+	},
+/obj/effect/turf_decal/stripes/corner{
+	dir = 1
+	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/iron,
 /area/mine/eva)
 "Jn" = (
@@ -4315,12 +4255,8 @@
 /turf/open/floor/plating,
 /area/mine/laborcamp/security/maintenance)
 "Jp" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 5
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 6
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable/layer1,
 /obj/structure/cable/layer3,
 /turf/open/floor/iron/dark,
@@ -4368,12 +4304,8 @@
 /obj/machinery/computer/mech_bay_power_console{
 	dir = 8
 	},
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/effect/turf_decal/delivery,
 /turf/open/floor/iron,
@@ -4431,6 +4363,7 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/delivery,
+/obj/structure/cable,
 /turf/open/floor/iron/dark,
 /area/mine/eva)
 "Ku" = (
@@ -4460,16 +4393,13 @@
 /turf/open/floor/plating,
 /area/mine/laborcamp/production)
 "KK" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/siphon/layer4{
-	dir = 8
-	},
-/obj/machinery/airlock_controller{
-	dir = 8;
-	pixel_x = 24
-	},
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
+/obj/effect/turf_decal/trimline/yellow/filled/line{
+	dir = 4
+	},
+/obj/item/radio/intercom/departmental/cargo/directional/east,
 /turf/open/floor/iron,
 /area/mine/production)
 "KU" = (
@@ -4487,12 +4417,8 @@
 /turf/open/floor/iron/dark,
 /area/mine/maintenance/service/comms)
 "La" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 10
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 9
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/machinery/holopad,
 /turf/open/floor/iron/white,
@@ -4537,12 +4463,8 @@
 /turf/open/floor/iron/white,
 /area/mine/laborcamp/production)
 "Lr" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/door/airlock/medical{
 	name = "Recovery Room"
 	},
@@ -4550,6 +4472,9 @@
 /obj/effect/mapping_helpers/airlock/access/any/security/general,
 /obj/effect/mapping_helpers/airlock/access/any/medical/general,
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/unres/delayed{
+	dir = 4
+	},
 /turf/open/floor/iron/white/side{
 	dir = 4
 	},
@@ -4558,37 +4483,26 @@
 /obj/machinery/door/airlock/mining{
 	name = "Mining Station Storage"
 	},
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/effect/mapping_helpers/airlock/access/all/supply/mining_station,
+/obj/effect/mapping_helpers/airlock/unres/delayed{
+	dir = 8
+	},
 /turf/open/floor/iron,
 /area/mine/production)
 "Lt" = (
-/obj/machinery/door/airlock/external{
-	glass = 1;
-	name = "Mining External Airlock";
-	opacity = 0
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
 /obj/effect/mapping_helpers/airlock/cyclelink_helper,
 /obj/effect/mapping_helpers/airlock/access/all/supply/mining_station,
+/obj/machinery/door/airlock/external/glass{
+	name = "Mining External Airlock"
+	},
+/obj/effect/mapping_helpers/airlock/unres/delayed,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/iron,
 /area/mine/eva)
-"Lv" = (
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 6
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 10
-	},
-/turf/open/floor/iron,
-/area/mine/production)
 "Lw" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
@@ -4682,28 +4596,25 @@
 /area/mine/eva)
 "Mi" = (
 /obj/machinery/recharge_station,
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 8
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/effect/turf_decal/delivery,
+/obj/structure/cable,
 /turf/open/floor/iron,
 /area/mine/eva)
 "Mj" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/siphon/layer4{
-	dir = 8
-	},
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
-/obj/machinery/shower/directional/west,
+/obj/structure/closet/emcloset,
+/obj/effect/turf_decal/trimline/yellow/filled/line{
+	dir = 4
+	},
 /turf/open/floor/iron,
 /area/mine/eva)
 "Mo" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/effect/turf_decal/tile/brown{
 	dir = 1
@@ -4731,9 +4642,7 @@
 /area/mine/laborcamp)
 "Mz" = (
 /obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 8
 	},
@@ -4750,9 +4659,10 @@
 /obj/machinery/light{
 	dir = 4
 	},
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
+/obj/effect/turf_decal/tile/neutral,
 /turf/open/floor/iron,
 /area/mine/production)
 "MG" = (
@@ -4783,6 +4693,13 @@
 /obj/item/clothing/under/rank/cargo/miner/lavaland,
 /turf/open/floor/iron,
 /area/mine/production)
+"MT" = (
+/obj/structure/lattice/catwalk/mining,
+/obj/structure/railing{
+	dir = 8
+	},
+/turf/open/lava/plasma/ice_moon,
+/area/icemoon/surface/outdoors/nospawn)
 "MW" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/effect/spawner/random/trash/mess,
@@ -4796,6 +4713,7 @@
 /turf/open/floor/iron/cafeteria,
 /area/mine/cafeteria)
 "MZ" = (
+/obj/effect/turf_decal/siding/white,
 /obj/effect/turf_decal/siding/wood{
 	dir = 4
 	},
@@ -4808,6 +4726,9 @@
 /obj/structure/cable,
 /turf/open/floor/iron/smooth_large,
 /area/mine/laborcamp/production)
+"Nj" = (
+/turf/open/misc/asteroid/snow/icemoon,
+/area/mine/lobby)
 "Np" = (
 /turf/open/genturf,
 /area/icemoon/surface/outdoors/always_forested)
@@ -4820,8 +4741,11 @@
 /turf/open/floor/iron/smooth_large,
 /area/mine/laborcamp/production)
 "Nu" = (
-/obj/effect/spawner/random/vending/colavend,
 /obj/effect/turf_decal/delivery,
+/obj/effect/turf_decal/tile/neutral{
+	dir = 4
+	},
+/obj/machinery/vending/coffee,
 /turf/open/floor/iron,
 /area/mine/production)
 "Nx" = (
@@ -4839,16 +4763,13 @@
 /turf/open/floor/iron/smooth_large,
 /area/mine/laborcamp/production)
 "NA" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/siphon/layer4{
-	dir = 4
-	},
-/obj/machinery/airlock_controller{
-	dir = 4;
-	pixel_x = -24
-	},
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
+/obj/effect/turf_decal/trimline/yellow/filled/line{
+	dir = 8
+	},
+/obj/item/radio/intercom/departmental/cargo/directional/west,
 /turf/open/floor/iron,
 /area/mine/eva)
 "NB" = (
@@ -4865,7 +4786,7 @@
 "NC" = (
 /obj/structure/gulag_vent,
 /turf/open/misc/asteroid/snow/icemoon,
-/area/icemoon/surface/outdoors/nospawn)
+/area/icemoon/surface/outdoors/labor_camp)
 "NH" = (
 /turf/open/floor/plating/snowed,
 /area/icemoon/surface/outdoors/nospawn)
@@ -4873,12 +4794,8 @@
 /obj/machinery/mech_bay_recharge_port{
 	dir = 8
 	},
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/effect/turf_decal/delivery,
 /turf/open/floor/iron,
@@ -4927,8 +4844,8 @@
 /area/icemoon/surface/outdoors/nospawn)
 "Od" = (
 /obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/holopad,
 /turf/open/floor/iron,
 /area/mine/production)
@@ -4952,9 +4869,7 @@
 /turf/open/floor/iron,
 /area/mine/production)
 "Oo" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/effect/turf_decal/tile/brown{
 	dir = 4
 	},
@@ -4968,12 +4883,8 @@
 /turf/open/floor/iron/dark,
 /area/mine/cafeteria)
 "Os" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 9
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/chair/stool/bar/directional/north,
 /turf/open/floor/wood,
 /area/mine/cafeteria)
@@ -5014,6 +4925,11 @@
 	},
 /turf/open/floor/plating/snowed/icemoon,
 /area/icemoon/surface/outdoors/nospawn)
+"OF" = (
+/obj/structure/lattice/catwalk/mining,
+/obj/structure/railing,
+/turf/open/lava/plasma/ice_moon,
+/area/icemoon/surface/outdoors/nospawn)
 "OG" = (
 /obj/item/toy/xmas_cracker,
 /turf/open/misc/asteroid/snow/icemoon,
@@ -5024,7 +4940,7 @@
 	pixel_y = 6
 	},
 /turf/open/misc/asteroid/snow/icemoon,
-/area/icemoon/surface/outdoors/nospawn)
+/area/icemoon/surface/outdoors/labor_camp)
 "OK" = (
 /obj/structure/closet/secure_closet/brig,
 /obj/effect/decal/cleanable/dirt,
@@ -5059,19 +4975,19 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron/smooth_edge,
 /area/mine/laborcamp/quarters)
+"OT" = (
+/turf/closed/mineral/random/labormineral/ice,
+/area/icemoon/surface/outdoors/labor_camp)
 "OU" = (
-/obj/machinery/door/airlock/external{
-	glass = 1;
-	name = "Mining External Airlock";
-	opacity = 0
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
 /obj/effect/mapping_helpers/airlock/cyclelink_helper{
 	dir = 1
 	},
-/obj/effect/mapping_helpers/airlock/access/all/supply/mining_station,
 /obj/structure/cable,
+/obj/machinery/door/airlock/external/glass{
+	name = "Mining External Airlock"
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/iron,
 /area/mine/production)
 "OV" = (
@@ -5090,14 +5006,6 @@
 /obj/structure/closet/crate/grave,
 /turf/open/misc/asteroid/snow/icemoon,
 /area/icemoon/surface/outdoors/nospawn)
-"Pf" = (
-/obj/structure/ore_vent/starter_resources{
-	icon_state = "ore_vent_ice_active";
-	icon_state_tapped = "ore_vent_ice_active"
-	},
-/obj/effect/landmark/mining_center,
-/turf/open/misc/asteroid/snow/icemoon,
-/area/icemoon/surface/outdoors/nospawn)
 "Pg" = (
 /obj/machinery/power/weather_tower,
 /obj/structure/cable,
@@ -5112,6 +5020,7 @@
 "Ph" = (
 /obj/structure/extinguisher_cabinet/directional/south,
 /obj/effect/turf_decal/tile/brown,
+/obj/structure/ore_box,
 /turf/open/floor/iron,
 /area/mine/production)
 "Pi" = (
@@ -5144,17 +5053,18 @@
 "Pp" = (
 /obj/item/toy/beach_ball,
 /turf/open/misc/asteroid/snow/icemoon,
-/area/icemoon/surface/outdoors/nospawn)
+/area/icemoon/surface/outdoors/labor_camp)
 "Pt" = (
 /obj/machinery/vending/boozeomat,
 /turf/open/floor/iron/cafeteria,
 /area/mine/cafeteria)
 "Pu" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/layer2{
-	dir = 8
-	},
 /obj/effect/turf_decal/stripes/line{
 	dir = 6
+	},
+/obj/structure/tank_holder/extinguisher,
+/obj/effect/turf_decal/trimline/yellow/filled/line{
+	dir = 4
 	},
 /turf/open/floor/iron,
 /area/mine/eva)
@@ -5186,9 +5096,10 @@
 /turf/closed/wall,
 /area/mine/lobby)
 "PQ" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
 /obj/structure/cable,
+/obj/effect/turf_decal/stripes/corner,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/iron,
 /area/mine/production)
 "PW" = (
@@ -5266,20 +5177,20 @@
 /turf/open/floor/plating,
 /area/mine/lobby)
 "Qu" = (
-/obj/structure/closet/crate/secure/loot,
+/obj/effect/spawner/random/structure/crate_loot,
 /turf/open/floor/plating,
 /area/mine/maintenance)
 "Qv" = (
 /obj/machinery/door/airlock/maintenance{
 	name = "Mining Station Construction Area"
 	},
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
+/obj/effect/mapping_helpers/airlock/access/all/supply/mining_station,
+/obj/effect/mapping_helpers/airlock/unres/delayed{
+	dir = 8
+	},
 /turf/open/floor/plating,
 /area/mine/maintenance)
 "QB" = (
@@ -5296,9 +5207,7 @@
 /turf/open/floor/iron,
 /area/mine/production)
 "QC" = (
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/holopad,
 /obj/structure/chair/stool/bar/directional/north,
 /turf/open/floor/wood,
@@ -5319,12 +5228,8 @@
 /turf/open/floor/iron/smooth,
 /area/mine/laborcamp/quarters)
 "QM" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/effect/turf_decal/tile/blue{
 	dir = 8
@@ -5332,12 +5237,8 @@
 /turf/open/floor/iron/white,
 /area/mine/medical)
 "QU" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /turf/open/floor/iron/white,
 /area/mine/medical)
 "QZ" = (
@@ -5360,22 +5261,24 @@
 	dir = 4;
 	dwidth = 3;
 	height = 10;
-	name = "lavaland mine";
+	name = "icemoom mine";
 	shuttle_id = "mining_away";
 	width = 7
 	},
 /turf/open/floor/plating,
 /area/mine/production)
+"Ro" = (
+/obj/structure/fence/door,
+/obj/effect/turf_decal/weather/snow/corner,
+/turf/open/floor/plating/snowed/icemoon,
+/area/icemoon/surface/outdoors/nospawn)
 "Rr" = (
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 5
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 6
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/effect/turf_decal/tile/brown{
 	dir = 8
 	},
+/obj/structure/cable,
 /turf/open/floor/iron,
 /area/mine/eva)
 "Ru" = (
@@ -5424,9 +5327,7 @@
 /turf/open/floor/iron,
 /area/mine/production)
 "RU" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 9
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/effect/turf_decal/tile/brown,
 /turf/open/floor/iron,
 /area/mine/eva)
@@ -5457,7 +5358,7 @@
 	pixel_y = -10
 	},
 /turf/open/misc/asteroid/snow/icemoon,
-/area/icemoon/surface/outdoors/nospawn)
+/area/icemoon/surface/outdoors/labor_camp)
 "Sg" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -5493,6 +5394,10 @@
 /obj/machinery/newscaster/directional/south,
 /turf/open/floor/iron/freezer,
 /area/mine/production)
+"SA" = (
+/obj/structure/lattice/catwalk/mining,
+/turf/open/lava/plasma/ice_moon,
+/area/icemoon/surface/outdoors/labor_camp)
 "SB" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -5505,10 +5410,8 @@
 /turf/open/floor/iron/dark/smooth_edge,
 /area/mine/laborcamp/security)
 "SF" = (
-/obj/structure/closet/secure_closet/miner{
-	anchored = 1
-	},
 /obj/effect/turf_decal/bot,
+/obj/structure/closet/wardrobe/miner,
 /turf/open/floor/iron,
 /area/mine/production)
 "SG" = (
@@ -5535,15 +5438,6 @@
 /obj/structure/plasticflaps,
 /turf/open/floor/iron,
 /area/mine/production)
-"SZ" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 9
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 10
-	},
-/turf/open/floor/iron/dark,
-/area/mine/medical)
 "Ta" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
@@ -5588,6 +5482,9 @@
 /area/mine/lobby)
 "TA" = (
 /obj/machinery/newscaster/directional/south,
+/obj/effect/turf_decal/tile/neutral{
+	dir = 4
+	},
 /turf/open/floor/iron,
 /area/mine/production)
 "TB" = (
@@ -5601,6 +5498,9 @@
 /obj/structure/railing,
 /turf/open/floor/iron,
 /area/mine/production)
+"TJ" = (
+/turf/closed/wall/ice,
+/area/icemoon/surface/outdoors/nospawn)
 "TN" = (
 /obj/effect/turf_decal/tile/brown{
 	dir = 1
@@ -5646,7 +5546,7 @@
 	pixel_y = 8
 	},
 /turf/open/misc/asteroid/snow/icemoon,
-/area/icemoon/surface/outdoors/nospawn)
+/area/icemoon/surface/outdoors/labor_camp)
 "TY" = (
 /obj/item/storage/bag/ore,
 /obj/structure/rack,
@@ -5658,16 +5558,6 @@
 /obj/item/pickaxe,
 /turf/open/floor/iron/dark,
 /area/mine/lobby)
-"Ua" = (
-/obj/effect/spawner/structure/window/reinforced,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/violet/visible,
-/obj/machinery/door/poddoor/preopen{
-	id = "mining1";
-	name = "Mining Lockdown Blast Doors"
-	},
-/obj/structure/cable,
-/turf/open/floor/plating,
-/area/mine/eva)
 "Ub" = (
 /obj/item/kirbyplants/random,
 /obj/machinery/airalarm/directional/north,
@@ -5675,12 +5565,8 @@
 /turf/open/floor/iron/smooth,
 /area/mine/laborcamp)
 "Ud" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/structure/extinguisher_cabinet/directional/south,
 /obj/machinery/camera/directional/south{
@@ -5691,9 +5577,12 @@
 /turf/open/floor/iron,
 /area/mine/production)
 "Uk" = (
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/effect/turf_decal/tile/neutral{
+	dir = 8
+	},
 /turf/open/floor/iron,
 /area/mine/production)
 "Ul" = (
@@ -5704,7 +5593,9 @@
 /turf/open/floor/iron/smooth,
 /area/mine/laborcamp/quarters)
 "Us" = (
-/obj/structure/reagent_dispensers/watertank,
+/obj/structure/reagent_dispensers/plumbed{
+	dir = 1
+	},
 /turf/open/floor/plating,
 /area/mine/maintenance)
 "Ut" = (
@@ -5721,19 +5612,17 @@
 /turf/open/floor/iron/dark,
 /area/mine/laborcamp/security)
 "Uw" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/layer2{
-	dir = 8
-	},
 /obj/effect/turf_decal/stripes/line{
 	dir = 5
 	},
 /obj/structure/cable,
+/obj/effect/turf_decal/trimline/yellow/filled/line{
+	dir = 4
+	},
 /turf/open/floor/iron,
 /area/mine/production)
 "Uy" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/structure/cable,
 /turf/open/floor/iron,
 /area/mine/production)
@@ -5812,7 +5701,7 @@
 	pixel_y = -3
 	},
 /turf/open/misc/asteroid/snow/icemoon,
-/area/icemoon/surface/outdoors/nospawn)
+/area/icemoon/surface/outdoors/labor_camp)
 "Ve" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron/dark/textured_large,
@@ -5828,14 +5717,13 @@
 /obj/machinery/door/airlock/maintenance{
 	name = "Mining Station Maintenance"
 	},
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/effect/mapping_helpers/airlock/access/all/supply/mining_station,
 /obj/structure/cable/multilayer/connected,
+/obj/effect/mapping_helpers/airlock/unres/delayed{
+	dir = 8
+	},
 /turf/open/floor/iron/dark/side{
 	dir = 8
 	},
@@ -5877,8 +5765,8 @@
 /obj/structure/disposalpipe/segment{
 	dir = 6
 	},
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/item/beacon,
 /obj/effect/turf_decal/caution{
 	dir = 1
@@ -5927,12 +5815,8 @@
 /turf/open/floor/iron/checker,
 /area/mine/laborcamp)
 "VH" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/mine/maintenance)
@@ -5956,6 +5840,12 @@
 /obj/structure/cable,
 /turf/open/floor/iron,
 /area/mine/production)
+"VQ" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/effect/turf_decal/tile/blue,
+/turf/open/floor/iron/white,
+/area/mine/medical)
 "VR" = (
 /obj/machinery/recharge_station,
 /obj/structure/curtain,
@@ -5981,16 +5871,16 @@
 /turf/open/floor/iron/dark/textured_large,
 /area/mine/laborcamp)
 "VZ" = (
-/obj/machinery/door/airlock/external{
-	glass = 1;
-	name = "Mining External Airlock";
-	opacity = 0
-	},
 /obj/effect/mapping_helpers/airlock/cyclelink_helper,
 /obj/effect/turf_decal/siding/wideplating{
 	dir = 1
 	},
-/obj/effect/mapping_helpers/airlock/access/all/supply/mining_station,
+/obj/machinery/door/airlock/external/glass{
+	name = "Mining External Airlock"
+	},
+/obj/effect/mapping_helpers/airlock/unres/delayed{
+	dir = 1
+	},
 /turf/open/floor/iron,
 /area/mine/production)
 "Wa" = (
@@ -5998,16 +5888,9 @@
 	name = "Aux Waste Pump";
 	target_pressure = 4500
 	},
+/obj/structure/cable,
 /turf/open/floor/iron/dark,
 /area/mine/eva)
-"Wi" = (
-/obj/effect/turf_decal/tile/blue/half/contrasted{
-	dir = 8
-	},
-/turf/open/floor/iron/white/side{
-	dir = 8
-	},
-/area/mine/lobby)
 "Wm" = (
 /obj/structure/cable,
 /obj/effect/turf_decal/trimline/red/filled/corner{
@@ -6019,10 +5902,17 @@
 /area/mine/laborcamp/security)
 "Wp" = (
 /obj/structure/table,
+/obj/machinery/light_switch/directional/north,
+/obj/effect/turf_decal/tile/blue{
+	dir = 4
+	},
+/obj/item/storage/medkit/emergency{
+	pixel_x = 4;
+	pixel_y = 5
+	},
 /obj/item/book/random{
 	pixel_x = -4
 	},
-/obj/machinery/light_switch/directional/north,
 /turf/open/floor/iron/white,
 /area/mine/medical)
 "Ws" = (
@@ -6038,26 +5928,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/mine/medical)
-"Wv" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
-/turf/open/floor/iron,
-/area/mine/production)
-"WA" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
-/obj/structure/railing{
-	dir = 1
-	},
-/turf/open/floor/iron,
-/area/mine/production)
 "WC" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
@@ -6079,7 +5949,8 @@
 	},
 /obj/machinery/button/door/directional/south{
 	id = "mining1";
-	name = "Mining Emergency Lockdown"
+	name = "Mining Emergency Lockdown";
+	req_access = list("mining_station")
 	},
 /turf/open/floor/iron,
 /area/mine/production)
@@ -6090,11 +5961,10 @@
 /area/mine/medical)
 "WQ" = (
 /obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/effect/turf_decal/tile/neutral/half/contrasted{
+	dir = 8
 	},
 /turf/open/floor/iron,
 /area/mine/production)
@@ -6102,13 +5972,6 @@
 /obj/effect/spawner/structure/window,
 /turf/open/floor/plating,
 /area/mine/maintenance/service/comms)
-"WW" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
-/obj/effect/turf_decal/tile/brown,
-/turf/open/floor/iron,
-/area/mine/production)
 "WY" = (
 /obj/effect/spawner/random/vending/snackvend,
 /obj/effect/turf_decal/delivery,
@@ -6130,7 +5993,9 @@
 /area/mine/medical)
 "Xl" = (
 /obj/structure/lattice/catwalk/mining,
-/obj/structure/cable,
+/obj/structure/railing/corner{
+	dir = 8
+	},
 /turf/open/lava/plasma/ice_moon,
 /area/icemoon/surface/outdoors/nospawn)
 "Xm" = (
@@ -6158,8 +6023,8 @@
 /obj/machinery/door/airlock/security/glass{
 	name = "Security Office"
 	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/effect/mapping_helpers/airlock/access/all/security/general,
 /obj/machinery/door/firedoor,
 /turf/open/floor/iron,
@@ -6168,8 +6033,8 @@
 /turf/closed/indestructible/rock/snow/ore,
 /area/icemoon/surface/outdoors/nospawn)
 "XI" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable,
 /obj/machinery/door/airlock/glass{
 	name = "Mining Station North EVA"
@@ -6190,7 +6055,7 @@
 "XQ" = (
 /mob/living/basic/mining/goliath,
 /turf/open/misc/asteroid/snow/icemoon,
-/area/icemoon/surface/outdoors/nospawn)
+/area/icemoon/surface/outdoors/labor_camp)
 "XU" = (
 /obj/effect/turf_decal/stripes/corner,
 /turf/open/floor/iron,
@@ -6241,6 +6106,16 @@
 	},
 /turf/open/floor/iron/smooth_edge,
 /area/mine/laborcamp)
+"Yq" = (
+/obj/effect/turf_decal/bot,
+/obj/structure/rack,
+/obj/item/pickaxe,
+/obj/item/shovel,
+/obj/item/gps/mining,
+/obj/effect/turf_decal/tile/brown/fourcorners,
+/obj/item/radio/intercom/departmental/cargo/directional/west,
+/turf/open/floor/iron,
+/area/mine/eva)
 "Yr" = (
 /obj/structure/table,
 /obj/effect/decal/cleanable/dirt,
@@ -6278,15 +6153,6 @@
 	dir = 1
 	},
 /area/mine/laborcamp/quarters)
-"Yy" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer4{
-	dir = 6
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 5
-	},
-/turf/open/floor/iron,
-/area/mine/production)
 "YA" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/orange/visible,
 /obj/machinery/meter,
@@ -6296,23 +6162,20 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 4
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/effect/turf_decal/tile/brown,
 /turf/open/floor/iron,
 /area/mine/eva)
 "YH" = (
-/obj/machinery/door/airlock/external{
-	glass = 1;
-	name = "Mining External Airlock";
-	opacity = 0
-	},
 /obj/effect/mapping_helpers/airlock/cyclelink_helper{
 	dir = 1
 	},
 /obj/effect/turf_decal/siding/wideplating,
 /obj/effect/mapping_helpers/airlock/access/all/supply/mining_station,
+/obj/machinery/door/airlock/external/glass{
+	name = "Mining External Airlock"
+	},
+/obj/effect/mapping_helpers/airlock/unres/delayed,
 /turf/open/floor/iron,
 /area/mine/eva)
 "YI" = (
@@ -6328,7 +6191,7 @@
 "YM" = (
 /obj/structure/barricade/wooden,
 /turf/open/misc/asteroid/snow/icemoon,
-/area/icemoon/surface/outdoors/nospawn)
+/area/icemoon/surface/outdoors/labor_camp)
 "YO" = (
 /obj/effect/turf_decal/tile/brown{
 	dir = 4
@@ -6343,9 +6206,7 @@
 /turf/open/floor/iron/dark,
 /area/mine/medical)
 "YV" = (
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer2{
-	dir = 10
-	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/effect/turf_decal/tile/brown{
 	dir = 4
 	},
@@ -6356,9 +6217,10 @@
 /obj/item/storage/bag/ore,
 /obj/item/pickaxe,
 /obj/item/mining_scanner,
-/obj/item/flashlight,
-/obj/item/clothing/glasses/meson,
 /obj/effect/decal/cleanable/dirt,
+/obj/item/flashlight,
+/obj/item/clothing/suit/hooded/wintercoat,
+/obj/item/clothing/glasses/meson,
 /turf/open/floor/iron/smooth,
 /area/mine/laborcamp/production)
 "YZ" = (
@@ -6439,26 +6301,20 @@
 /turf/open/lava/plasma/ice_moon,
 /area/icemoon/surface/outdoors/nospawn)
 "ZN" = (
-/obj/structure/cable,
 /turf/open/floor/iron/smooth,
 /area/mine/laborcamp/production)
+"ZO" = (
+/obj/structure/sign/poster/official/random/directional/north,
+/obj/effect/turf_decal/tile/neutral{
+	dir = 8
+	},
+/turf/open/floor/iron,
+/area/mine/production)
 "ZS" = (
 /obj/effect/turf_decal/tile/neutral{
 	dir = 1
 	},
 /obj/structure/closet/emcloset,
-/turf/open/floor/iron,
-/area/mine/lobby)
-"ZV" = (
-/obj/machinery/door/airlock/external/glass{
-	name = "Mining External Airlock"
-	},
-/obj/effect/turf_decal/stripes/corner{
-	dir = 4
-	},
-/obj/effect/turf_decal/stripes/corner{
-	dir = 1
-	},
 /turf/open/floor/iron,
 /area/mine/lobby)
 
@@ -7734,9 +7590,9 @@ aj
 aj
 aj
 aj
-pU
-pU
-pU
+dy
+dy
+dy
 aj
 aj
 aj
@@ -7989,12 +7845,12 @@ aj
 aj
 aj
 aj
-uU
-uU
-uU
-uU
-uU
-uU
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -8242,16 +8098,16 @@ aj
 aj
 aj
 aj
-pU
-pU
+dy
+dy
 aj
 aj
-uU
-uU
-uU
+OT
+OT
+OT
 XQ
 ul
-uU
+OT
 aj
 aj
 aj
@@ -8456,8 +8312,8 @@ aj
 aj
 aj
 aj
-uU
-uU
+OT
+OT
 aj
 aj
 aj
@@ -8467,7 +8323,7 @@ aj
 aj
 aj
 aj
-uU
+OT
 aj
 aj
 aj
@@ -8479,7 +8335,7 @@ aj
 aj
 aj
 aj
-uU
+OT
 aj
 aj
 aj
@@ -8487,8 +8343,8 @@ aj
 aj
 aj
 aj
-uU
-uU
+OT
+OT
 aj
 aj
 aj
@@ -8496,20 +8352,20 @@ aj
 aj
 aj
 aj
-pU
+dy
 aj
-pU
+dy
 aj
-pU
+dy
 aj
-pU
-pU
-pU
-uU
-uU
+dy
+dy
+dy
+OT
+OT
 XQ
-uU
-uU
+OT
+OT
 aj
 aj
 aj
@@ -8712,47 +8568,47 @@ aj
 aj
 aj
 aj
-uU
-uU
-uU
-uU
-uU
+OT
+OT
+OT
+OT
+OT
 aj
 aj
-uU
-uU
-uU
+OT
+OT
+OT
 aj
 aj
-uU
-uU
-uU
-uU
-pU
-pU
+OT
+OT
+OT
+OT
+dy
+dy
 aj
 aj
-pU
-pU
-uU
-uU
-uU
-uU
-pU
-pU
+dy
+dy
+OT
+OT
+OT
+OT
+dy
+dy
 aj
 aj
-pU
-pU
-uU
-uU
-uU
-pU
-pU
+dy
+dy
+OT
+OT
+OT
+dy
+dy
 aj
 aj
 aj
-pU
+dy
 aj
 aj
 aj
@@ -8760,14 +8616,14 @@ aj
 aj
 aj
 YM
-pU
+dy
 aj
-pU
-uU
-uU
-uU
-uU
-pU
+dy
+OT
+OT
+OT
+OT
+dy
 aj
 aj
 aj
@@ -8943,21 +8799,17 @@ aj
 aj
 aj
 aj
-pU
-pU
-uU
-uU
+dy
+dy
+OT
+OT
 aj
 aj
 aj
-uU
-uU
-uU
-pU
-aj
-aj
-aj
-aj
+OT
+OT
+OT
+dy
 aj
 aj
 aj
@@ -8970,61 +8822,65 @@ aj
 aj
 aj
 aj
-pU
-pU
-pU
-pU
 aj
 aj
 aj
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-pU
-pU
+aj
+dy
+dy
+dy
+dy
+aj
+aj
+aj
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+dy
+dy
 aj
 Gl
-pU
-uU
-uU
-uU
-uU
-uU
-pU
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+dy
+OT
+OT
+OT
+OT
+OT
+dy
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
 aj
-pU
-uU
-uU
-pU
-aj
-aj
-aj
-tF
+dy
+OT
+OT
+dy
 aj
 aj
 aj
-pU
-pU
-uU
-uU
-uU
+SA
+aj
+aj
+aj
+dy
+dy
+OT
+OT
+OT
 aj
 aj
 aj
@@ -9191,96 +9047,96 @@ aj
 aj
 aj
 aj
-pU
-pU
-uU
-uU
-uU
-pU
-pU
-pU
+dy
+dy
+OT
+OT
+OT
+dy
+dy
+dy
 aj
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
+dy
+OT
+OT
+OT
+OT
+OT
+OT
 pU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-pU
-aj
-aj
+dy
 aj
 aj
 aj
 aj
 aj
-pU
-pU
-pU
-pU
 aj
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+aj
+dy
+dy
+dy
+dy
+aj
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 Vc
 Pp
-pU
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+dy
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
-uU
-uU
-uU
-pU
-pU
-pU
+OT
+OT
+OT
+dy
+dy
+dy
 aj
-tF
-aj
-aj
+SA
 aj
 aj
-pU
-uU
-uU
+aj
+aj
+dy
+OT
+OT
 aj
 aj
 aj
@@ -9444,100 +9300,100 @@ aj
 aj
 aj
 aj
-uU
-uU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+OT
+OT
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
 aj
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-pU
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+dy
 wM
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
-uU
-uU
-uU
-uU
-pU
-pU
-pU
+OT
+OT
+OT
+OT
+dy
+dy
+dy
 YM
-pU
+dy
 aj
 aj
 aj
 aj
-pU
-pU
+dy
+dy
 aj
 aj
 aj
@@ -9695,101 +9551,101 @@ Iu
 aj
 aj
 aj
-pU
-pU
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+dy
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
-pU
-uU
-uU
-uU
-uU
-pU
-pU
-pU
-pU
-pU
+dy
+OT
+OT
+OT
+OT
+dy
+dy
+dy
+dy
+dy
 aj
 aj
 aj
@@ -9951,103 +9807,103 @@ Iu
 Iu
 Iu
 aj
-pU
-pU
-pU
+dy
+dy
+dy
 wr
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-pU
-pU
-pU
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+dy
+dy
+dy
 aj
 aj
 aj
@@ -10209,103 +10065,103 @@ Iu
 Iu
 aj
 aj
-pU
+dy
 wE
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-pU
-pU
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+dy
+dy
 aj
 aj
 aj
@@ -10467,103 +10323,103 @@ pU
 aj
 aj
 aj
-pU
+dy
 sy
 wE
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-pU
-pU
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+dy
+dy
 aj
 aj
 aj
@@ -10725,102 +10581,102 @@ aj
 aj
 aj
 aj
-pU
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-pU
+dy
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+dy
 aj
 aj
 aj
@@ -10983,102 +10839,102 @@ Iu
 aj
 aj
 aj
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-pU
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+dy
 aj
 aj
 aj
@@ -11241,101 +11097,101 @@ Iu
 aj
 aj
 aj
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
 aj
 aj
@@ -11500,100 +11356,100 @@ aj
 aj
 aj
 aj
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-pU
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+dy
 aj
 aj
 pU
@@ -11759,98 +11615,98 @@ aj
 aj
 aj
 aj
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
 aj
 pU
@@ -12017,97 +11873,97 @@ aj
 aj
 aj
 aj
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -12275,96 +12131,96 @@ aj
 aj
 aj
 aj
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 pU
 aj
@@ -12532,96 +12388,96 @@ aj
 aj
 aj
 aj
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -12790,96 +12646,96 @@ aj
 Iu
 aj
 aj
-uU
-uU
-uU
-uU
-uU
-pU
+OT
+OT
+OT
+OT
+OT
+dy
 aj
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
 aj
 aj
@@ -13049,94 +12905,94 @@ aj
 aj
 aj
 aj
-pU
-pU
+dy
+dy
 aj
 aj
 aj
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-pU
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+dy
 aj
 aj
 aj
@@ -13310,88 +13166,88 @@ aj
 aj
 aj
 aj
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
 aj
 aj
@@ -13565,91 +13421,91 @@ aj
 Iu
 aj
 aj
-pU
-uU
-uU
-uU
-uU
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+OT
+OT
+OT
+OT
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -13825,87 +13681,87 @@ aj
 aj
 aj
 aj
-pU
-pU
+dy
+dy
 aj
 aj
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -14088,81 +13944,81 @@ aj
 aj
 aj
 aj
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -14344,83 +14200,83 @@ aj
 aj
 aj
 aj
-pU
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-pU
+dy
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+dy
 aj
 aj
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
 aj
 aj
@@ -14606,80 +14462,80 @@ aj
 aj
 aj
 aj
-uU
-uU
-pU
+OT
+OT
+dy
 aj
 aj
 aj
 aj
-pU
-uU
-uU
-uU
-uU
-pU
-pU
+dy
+OT
+OT
+OT
+OT
+dy
+dy
 aj
 aj
 aj
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-pU
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+dy
 aj
 aj
 aj
@@ -14869,74 +14725,74 @@ aj
 aj
 aj
 aj
-pU
-uU
-uU
-uU
-uU
-uU
+dy
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
 aj
-pU
-pU
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+dy
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -15140,60 +14996,60 @@ aj
 aj
 aj
 aj
-uU
-uU
-uU
-uU
-uU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+OT
+OT
+OT
+OT
+OT
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -15403,54 +15259,54 @@ aj
 aj
 aj
 aj
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -15661,54 +15517,54 @@ aj
 aj
 aj
 aj
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -15916,56 +15772,56 @@ aj
 aj
 aj
 aj
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -16175,54 +16031,54 @@ aj
 aj
 aj
 aj
-uU
-uU
-pU
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+OT
+OT
+dy
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -16435,51 +16291,51 @@ aj
 aj
 aj
 aj
-pU
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -16694,48 +16550,48 @@ aj
 aj
 aj
 aj
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -16951,48 +16807,48 @@ aj
 aj
 aj
 aj
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -17207,49 +17063,49 @@ pU
 pU
 aj
 aj
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -17464,49 +17320,49 @@ eA
 eA
 pU
 aj
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 NC
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -17723,47 +17579,47 @@ pU
 aj
 aj
 aj
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
 aj
 aj
@@ -17981,46 +17837,46 @@ pU
 aj
 aj
 aj
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
 aj
 aj
@@ -18239,45 +18095,45 @@ aj
 aj
 aj
 aj
-uU
-uU
-uU
-uU
-uU
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+OT
+OT
+OT
+OT
+OT
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
 aj
 aj
@@ -18496,44 +18352,44 @@ BP
 aj
 aj
 aj
-pU
-uU
-uU
-pU
+dy
+OT
+OT
+dy
 aj
 aj
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 uo
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -18754,43 +18610,43 @@ BP
 aj
 aj
 aj
-pU
+dy
 aj
 aj
 aj
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -19013,41 +18869,41 @@ aj
 aj
 aj
 aj
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -19268,43 +19124,43 @@ pU
 aj
 aj
 aj
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
 aj
 aj
@@ -19526,41 +19382,41 @@ aj
 aj
 aj
 aj
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -19784,41 +19640,41 @@ aj
 aj
 aj
 aj
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 uo
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+uj
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
 aj
 aj
@@ -20041,41 +19897,41 @@ aj
 aj
 aj
 aj
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-pU
-pU
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+dy
+dy
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -20299,40 +20155,40 @@ aj
 aj
 aj
 aj
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-pU
-pU
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+uj
+dy
 tL
-wT
-pV
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+nH
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -20556,40 +20412,40 @@ aj
 aj
 aj
 aj
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-pU
-pU
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+dy
+dy
 ff
 Gf
 ff
-pU
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+dy
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
 aj
 aj
@@ -20814,38 +20670,38 @@ aj
 aj
 aj
 aj
-pU
-pU
-uU
-uU
-uU
-pU
-pU
-pU
-pU
-pU
+dy
+dy
+OT
+OT
+OT
+dy
+dy
+dy
+dy
+dy
 ff
 yT
 ff
-pU
-pU
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+uj
+dy
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
 aj
 aj
@@ -21072,11 +20928,11 @@ aj
 aj
 aj
 aj
-pU
-pU
-pU
-pU
-pU
+dy
+dy
+dy
+dy
+dy
 ff
 ff
 eR
@@ -21086,22 +20942,22 @@ gK
 ff
 eR
 ff
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
 pU
 aj
@@ -21329,13 +21185,13 @@ aj
 aj
 aj
 aj
-pU
-pU
-pU
-pU
-pU
+dy
+dy
+dy
+dy
+dy
 eR
-YY
+qN
 YY
 LR
 bb
@@ -21343,22 +21199,22 @@ ZN
 rm
 Qe
 ff
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
 aj
 aj
@@ -21587,7 +21443,7 @@ aj
 aj
 aj
 aj
-pU
+dy
 eR
 eR
 ff
@@ -21605,18 +21461,18 @@ Ge
 Ge
 Ge
 Ge
-uU
-uU
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-pU
+OT
+OT
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+dy
 aj
 aj
 aj
@@ -21862,17 +21718,17 @@ IK
 qh
 gs
 Te
-pU
-pU
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+dy
+dy
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
 aj
 aj
@@ -22119,18 +21975,18 @@ RV
 UZ
 iw
 Te
-pU
-pU
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-pU
+dy
+dy
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+dy
 aj
 aj
 aj
@@ -22377,17 +22233,17 @@ Ge
 Ge
 Ge
 Ge
-pU
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+dy
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
 aj
 aj
@@ -22634,17 +22490,17 @@ Ge
 CB
 eT
 Te
-pU
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -22891,17 +22747,17 @@ Ge
 zR
 Yv
 Te
-pU
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -23150,14 +23006,14 @@ oI
 Te
 aj
 aj
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -23405,17 +23261,17 @@ Ge
 Ge
 Ge
 Ge
-pU
+dy
 aj
 aj
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
 aj
 aj
@@ -23662,18 +23518,18 @@ hY
 Ul
 yC
 Te
-pU
-pU
+dy
+dy
 aj
 aj
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -23919,18 +23775,18 @@ Ge
 da
 qV
 Te
-pU
+dy
 TX
-pU
+dy
 aj
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -24181,13 +24037,13 @@ pu
 jf
 aj
 aj
-pU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -24433,18 +24289,18 @@ Ge
 Ge
 Ge
 Ge
-pU
+dy
 mK
 OH
-pU
+dy
 aj
-uU
-uU
-uU
-uU
+OT
+OT
+OT
+OT
 aj
 aj
-uU
+OT
 aj
 aj
 aj
@@ -24689,19 +24545,19 @@ tr
 Zt
 pE
 Zt
-pU
-pU
-uU
-uU
-pU
+dy
+dy
+OT
+OT
+dy
 aj
 aj
-uU
-pU
-pU
+OT
+dy
+dy
 aj
-pU
-uU
+dy
+OT
 aj
 aj
 aj
@@ -24946,19 +24802,19 @@ zr
 Zt
 EG
 rX
-pU
-uU
-uU
-uU
-uU
-pU
+dy
+OT
+OT
+OT
+OT
+dy
 aj
 aj
-pU
+dy
 aj
 aj
-uU
-uU
+OT
+OT
 aj
 aj
 aj
@@ -25205,17 +25061,17 @@ Zt
 RD
 RD
 RD
-uU
-uU
-uU
-uU
-pU
+OT
+OT
+OT
+OT
+dy
 aj
 aj
 aj
-pU
-uU
-uU
+dy
+OT
+OT
 aj
 aj
 aj
@@ -25463,17 +25319,17 @@ IA
 VO
 RD
 RD
-uU
-pU
+OT
+dy
 aj
 aj
 aj
-pU
-uU
-uU
-uU
-uU
-uU
+dy
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -25720,17 +25576,17 @@ hx
 uI
 Mr
 RD
-uU
+OT
 aj
 aj
-pU
+dy
 aj
 aj
-uU
-uU
-uU
-uU
-uU
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -25977,18 +25833,18 @@ If
 kE
 Mr
 RD
-uU
-uU
-uU
-uU
-uU
+OT
+OT
+OT
+OT
+OT
 aj
-uU
-uU
-uU
-uU
-uU
-uU
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -26234,18 +26090,18 @@ Ee
 ve
 RD
 RD
-uU
-uU
-uU
-uU
-uU
+OT
+OT
+OT
+OT
+OT
 aj
-uU
-uU
-uU
-uU
-uU
-uU
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -26490,18 +26346,18 @@ rF
 rF
 Hb
 RD
-uU
-uU
-uU
-uU
-uU
-uU
-pU
-uU
-uU
-uU
-uU
-uU
+OT
+OT
+OT
+OT
+OT
+OT
+dy
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -26747,19 +26603,19 @@ CD
 Vq
 Ha
 RD
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
 aj
 aj
@@ -27004,18 +26860,18 @@ Vq
 rF
 YJ
 RD
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -27261,18 +27117,18 @@ dJ
 rF
 JE
 RD
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -27519,16 +27375,16 @@ pU
 aj
 aj
 aj
-pU
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -27777,15 +27633,15 @@ aj
 aj
 aj
 aj
-pU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+dy
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -28035,14 +27891,14 @@ aj
 aj
 aj
 aj
-uU
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+OT
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -28293,13 +28149,13 @@ aj
 aj
 aj
 aj
-uU
-uU
-uU
-uU
-uU
-uU
-uU
+OT
+OT
+OT
+OT
+OT
+OT
+OT
 aj
 aj
 aj
@@ -28550,13 +28406,13 @@ aj
 aj
 aj
 aj
-uU
-uU
-uU
-uU
-uU
-uU
-pU
+OT
+OT
+OT
+OT
+OT
+OT
+dy
 aj
 aj
 aj
@@ -28808,11 +28664,11 @@ aj
 aj
 aj
 aj
-uU
-uU
-uU
-uU
-pU
+OT
+OT
+OT
+OT
+dy
 aj
 aj
 aj
@@ -29066,10 +28922,10 @@ aj
 aj
 aj
 aj
-uU
-uU
-pU
-pU
+OT
+OT
+dy
+dy
 aj
 aj
 aj
@@ -31093,7 +30949,7 @@ eA
 pU
 pU
 pU
-pU
+lc
 pU
 pU
 pU
@@ -31348,7 +31204,7 @@ eA
 eA
 pU
 pU
-pU
+dX
 pU
 pU
 pU
@@ -32119,7 +31975,7 @@ pU
 pU
 pU
 pU
-pU
+fQ
 pU
 pU
 pU
@@ -32374,11 +32230,11 @@ pU
 pU
 pU
 pU
+fQ
 pU
+fQ
 pU
-pU
-pU
-pU
+fQ
 AQ
 ZM
 ZM
@@ -32628,11 +32484,11 @@ eA
 eA
 eA
 pU
+dX
 pU
 pU
 pU
-pU
-pU
+fQ
 pU
 Bd
 VK
@@ -32906,8 +32762,8 @@ aj
 aj
 aj
 aj
-aj
-aj
+pU
+pU
 aj
 aj
 aj
@@ -33400,7 +33256,7 @@ eA
 eA
 pU
 pU
-pU
+lc
 pU
 pU
 aj
@@ -36427,8 +36283,8 @@ AR
 ZD
 Ek
 xD
-tF
-tF
+MT
+Az
 aj
 aj
 aj
@@ -36663,7 +36519,7 @@ eA
 eA
 eA
 pU
-pU
+dX
 pU
 pU
 pU
@@ -36671,11 +36527,11 @@ pU
 aj
 NU
 wS
-Yy
+zI
 eB
 NU
 pU
-pU
+dX
 pU
 pU
 pU
@@ -36685,12 +36541,12 @@ xK
 wN
 xD
 vy
-tF
-tF
-tF
-tF
-tF
-tF
+Xl
+MT
+MT
+MT
+MT
+Az
 aj
 aj
 eA
@@ -36928,7 +36784,7 @@ sM
 sM
 sM
 wQ
-Cd
+zI
 De
 NU
 NU
@@ -36947,8 +36803,8 @@ pK
 pK
 pK
 pK
-tF
 Xl
+Az
 aj
 aj
 eA
@@ -37206,7 +37062,7 @@ Sj
 zz
 eY
 Xl
-tF
+Az
 aj
 pU
 eA
@@ -37442,7 +37298,7 @@ LN
 Zu
 sM
 MR
-Cd
+zI
 SF
 NU
 yw
@@ -37463,7 +37319,7 @@ Gy
 QZ
 cv
 er
-tF
+BX
 aj
 pU
 eA
@@ -37717,10 +37573,10 @@ fF
 Oz
 Dg
 az
-Ua
+zz
 nr
-er
-tF
+aj
+bV
 aj
 pU
 pU
@@ -37956,13 +37812,13 @@ lY
 KU
 sM
 jI
-Cd
+zI
 pS
 NU
 yw
 RY
 CV
-hX
+zI
 Ph
 cP
 aR
@@ -37975,9 +37831,9 @@ Ks
 wx
 nZ
 QZ
-cv
-er
-tF
+BT
+MT
+EH
 aj
 pU
 pU
@@ -38233,8 +38089,8 @@ mp
 yK
 wo
 eY
-Xl
 tF
+OF
 pU
 pU
 pU
@@ -38461,7 +38317,7 @@ pU
 pU
 pU
 pU
-pU
+yS
 sM
 sM
 sM
@@ -38469,9 +38325,9 @@ Qv
 sM
 sM
 sM
-VV
-Cd
-VV
+ZO
+wI
+qZ
 NU
 NU
 NU
@@ -38489,12 +38345,12 @@ fm
 Gd
 pK
 pK
-tF
-Xl
+ud
+wZ
+TJ
+vf
 pU
-pU
-pU
-pU
+dX
 pU
 pU
 pU
@@ -38722,21 +38578,21 @@ pU
 vP
 Gt
 YO
-IZ
+Mo
 TN
 TN
 RY
 Bn
 zI
-cG
+sj
 aE
 bJ
 Ct
-rb
-wL
+dD
+Uk
 Uk
 ew
-rb
+VP
 TP
 FA
 pK
@@ -38744,11 +38600,11 @@ Ib
 YV
 Rr
 RU
-Ib
+Yq
 CN
-tF
-pU
-pU
+rq
+wZ
+Ro
 pU
 pU
 pU
@@ -38980,10 +38836,10 @@ vP
 Jv
 YO
 pe
-WW
-WW
+pe
+pe
 XI
-WW
+pe
 eg
 Uy
 XU
@@ -39003,11 +38859,11 @@ Mi
 yr
 gJ
 CN
-tF
+wZ
+wZ
+CK
 pU
-pU
-pU
-pU
+dX
 pU
 pU
 pU
@@ -39508,13 +39364,13 @@ ru
 ru
 ru
 ru
-WA
+Cn
 kO
 YI
 oh
-fc
+YV
 Fz
-kM
+RU
 dK
 Es
 NA
@@ -39753,7 +39609,7 @@ hz
 sZ
 NU
 fu
-Lv
+GO
 Fg
 Xz
 yP
@@ -40379,7 +40235,7 @@ eA
 pU
 Ze
 pU
-ai
+Kb
 pU
 aj
 aj
@@ -40784,7 +40640,7 @@ CW
 RY
 VT
 GO
-Wv
+TP
 DX
 hm
 MF
@@ -40792,7 +40648,7 @@ Cu
 bP
 rb
 iI
-rb
+VP
 VP
 WG
 pK
@@ -41031,7 +40887,7 @@ pU
 pU
 pU
 pU
-aj
+ua
 PP
 PP
 Tz
@@ -41049,21 +40905,21 @@ Pm
 HJ
 Pm
 NU
-VV
+Em
 Cd
 TA
-pK
-pK
-dK
+Dz
+Dz
+lK
 Fw
-dK
-pK
-pK
-aj
+lK
+Dz
+Dz
+jo
 pU
 pU
 pU
-Pf
+pU
 pU
 pU
 pU
@@ -41291,7 +41147,7 @@ pU
 pU
 sK
 yq
-aY
+ZS
 im
 qf
 vz
@@ -41543,18 +41399,18 @@ eA
 pU
 pU
 pU
-Sk
-PP
-Qr
+pU
+Nj
+Nj
 PP
 gN
-Wi
+xs
 Iq
 BG
 vo
 PP
 Cc
-bD
+tq
 VR
 kY
 Pt
@@ -41801,9 +41657,9 @@ pU
 pU
 pU
 pU
-rp
-Ch
-ZV
+Nj
+Nj
+sK
 fz
 MA
 EC
@@ -42057,9 +41913,9 @@ eA
 pU
 pU
 pU
-Sk
-PP
-Qr
+pU
+Nj
+Nj
 PP
 le
 xs
@@ -42068,7 +41924,7 @@ BG
 vo
 PP
 Jd
-bD
+tq
 nV
 kY
 Vv
@@ -42078,7 +41934,7 @@ ma
 TU
 Dz
 bc
-QU
+VQ
 gr
 Dz
 bg
@@ -42313,12 +42169,12 @@ eA
 eA
 eA
 eA
-pU
+dX
 pU
 pU
 aj
 sK
-ZS
+nd
 ih
 zm
 tA
@@ -42582,7 +42438,7 @@ PP
 sK
 PP
 Cx
-bD
+tq
 Ld
 kY
 kY
@@ -42839,7 +42695,7 @@ Qr
 pU
 NU
 Aa
-gb
+tq
 EN
 NU
 pU
@@ -42849,7 +42705,7 @@ pU
 pU
 Dz
 WM
-SZ
+nJ
 GJ
 eM
 pU
@@ -44127,8 +43983,8 @@ pU
 pU
 pU
 pU
-Ab
-Ab
+eA
+eA
 eA
 eA
 eA
@@ -44382,10 +44238,10 @@ ZB
 pU
 pU
 pU
-Ab
-Ab
-Ab
-Ab
+eA
+eA
+eA
+eA
 eA
 eA
 eA
@@ -44639,10 +44495,10 @@ pU
 pU
 eA
 eA
-Ab
-Ab
-Ab
-Ab
+eA
+eA
+eA
+eA
 eA
 eA
 eA
@@ -44896,10 +44752,10 @@ pU
 kl
 eA
 eA
-Ab
-Ab
-Ab
-Ab
+eA
+eA
+eA
+eA
 eA
 eA
 eA
@@ -45153,10 +45009,10 @@ eA
 eA
 eA
 eA
-Ab
-Ab
-Ab
-Ab
+eA
+eA
+eA
+eA
 eA
 eA
 eA
@@ -45408,12 +45264,12 @@ eA
 eA
 eA
 eA
-Ab
-Ab
-Ab
-Ab
-Ab
-Ab
+eA
+eA
+eA
+eA
+eA
+eA
 eA
 eA
 eA
@@ -45662,13 +45518,13 @@ eA
 eA
 eA
 eA
-Ab
-Ab
-Ab
-Ab
-Ab
-Ab
-Ab
+eA
+eA
+eA
+eA
+eA
+eA
+eA
 Iu
 Iu
 Iu
