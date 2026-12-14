@@ -1,12 +1,21 @@
 /datum/component/judo_state
-	// Переменные, которые хранятся на мобе
 	var/judo_tier = 0
 	var/judo_flow = 0
 	var/judo_tier_timer = null
 	var/grabbed_mob = null
 	var/grabbed_timer = null
 	var/gb_progress = ""
-	var/obj/screen/judo_tier_hud/tier_hud = null
+	var/atom/movable/screen/judo_tier_hud/tier_hud = null
+
+/datum/component/judo_state/proc/set_tier(value)
+	judo_tier = value
+	if(ishuman(parent))
+		var/mob/living/carbon/human/H = parent
+		if(H.client)
+			if(!tier_hud)
+				tier_hud = new()
+				H.client.screen += tier_hud
+			tier_hud.update_tier(value)
 
 /datum/component/judo_state/Initialize()
 	. = ..()
@@ -26,16 +35,6 @@
 /datum/component/judo_state/proc/get_tier()
 	return judo_tier
 
-/datum/component/judo_state/proc/set_tier(value)
-	judo_tier = value
-	if(parent && ishuman(parent))
-		var/mob/living/carbon/human/H = parent
-		if(H.client)
-			if(!tier_hud)
-				tier_hud = new()
-				H.client.screen += tier_hud
-			tier_hud.update_tier(value)
-
 /datum/component/judo_state/proc/get_flow()
 	return judo_flow
 
@@ -44,15 +43,19 @@
 
 /datum/component/judo_state/proc/reset()
 	judo_tier = 0
-	judo_flow = 0
 	has_twisted = FALSE
+	grabbed_mob = null
 	if(judo_tier_timer)
 		deltimer(judo_tier_timer)
 		judo_tier_timer = null
 	if(grabbed_timer)
 		deltimer(grabbed_timer)
 		grabbed_timer = null
-	grabbed_mob = null
+
+	if(parent && ishuman(parent))
+		var/mob/living/carbon/human/H = parent
+		if(H.client && tier_hud)
+			tier_hud.update_tier(0)
 
 /datum/component/judo_state/proc/refresh_timer(mob/living/attacker, datum/martial_art/judo/art)
 	if(judo_tier_timer)

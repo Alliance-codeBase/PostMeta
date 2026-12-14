@@ -1,19 +1,11 @@
-/obj/screen/judo_tier_hud
-	icon = 'icons/hud/style_meter.dmi'
-	icon_state = "style_0"
-	screen_loc = "CENTER,BOTTOM"
-	layer = 20
+/atom/movable/screen/judo_tier_hud
+	screen_loc = "WEST,CENTER"
+	layer = SCREENTIP_LAYER
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	maptext_width = 128
+	maptext_height = 32
+	maptext_x = 0
+	maptext_y = 0
 
-/obj/screen/judo_tier_hud/proc/update_tier(new_tier)
-	switch(new_tier)
-		if(0)
-			icon_state = "style_0"
-		if(1)
-			icon_state = "style_1"
-		if(2)
-			icon_state = "style_2"
-		if(3)
-			icon_state = "style_3"
-		else
-			icon_state = "style_0"
+/atom/movable/screen/judo_tier_hud/proc/update_tier(new_tier)
+	maptext = "<span style='font-family: \"Grand9K Pixel\"; font-size: 12px; color: yellow; -dm-text-outline: 1px black;'>TIER: [new_tier]</span>"
