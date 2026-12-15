@@ -1,4 +1,4 @@
-﻿name: Upstream Sync
+name: Upstream Sync
 
 on:
   schedule:
@@ -57,7 +57,7 @@ jobs:
 
       - name: Create Pull Request
         id: create_pr
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ steps.generate-token.outputs.token }}
           committer: mass-bot <179393467+mass-bot@users.noreply.github.com>
