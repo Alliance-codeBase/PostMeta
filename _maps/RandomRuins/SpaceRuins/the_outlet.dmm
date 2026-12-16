@@ -85,13 +85,6 @@
 	},
 /turf/open/floor/iron/white,
 /area/ruin/space/has_grav/the_outlet/researchrooms)
-"cL" = (
-/obj/effect/rune/apocalypse{
-	req_cultists = 999
-	},
-/obj/structure/destructible/cult/pants_altar,
-/turf/open/floor/cult,
-/area/ruin/space/has_grav/the_outlet/cultinfluence)
 "cZ" = (
 /obj/structure/kitchenspike,
 /obj/effect/decal/cleanable/blood/gibs{
@@ -1110,6 +1103,11 @@
 /obj/structure/lattice/catwalk,
 /turf/open/floor/plating/airless,
 /area/ruin/space)
+"AC" = (
+/obj/effect/rune/narsie,
+/obj/structure/destructible/cult/pants_altar,
+/turf/open/floor/cult,
+/area/ruin/space/has_grav/the_outlet/cultinfluence)
 "AH" = (
 /obj/structure/cable,
 /turf/open/floor/plating/rust,
@@ -3631,7 +3629,7 @@ qy
 wl
 RO
 PE
-cL
+AC
 ML
 RO
 zc
