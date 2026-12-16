@@ -60,6 +60,10 @@ map wawastation
 	minplayers 20
 endmap
 
+map echostation
+	votable
+endmap
+
 map protoboxstation
 	votable
 endmap
