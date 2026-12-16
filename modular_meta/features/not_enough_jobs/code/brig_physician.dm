@@ -10,6 +10,12 @@
 	paycheck_department = ACCOUNT_SEC
 	display_order = JOB_DISPLAY_ORDER_BRIG_PHYSICIAN
 	departments_list = list(/datum/job_department/security)
+	job_flags = STATION_JOB_FLAGS | JOB_ANTAG_PROTECTED
+	plasmaman_outfit = /datum/outfit/plasmaman/security
+	paycheck_department = ACCOUNT_SEC
+	desensitized_base = DESENSITIZED_THRESHOLD
+	liver_traits = list(TRAIT_LAW_ENFORCEMENT_METABOLISM)
+	bounty_types = CIV_JOB_SEC
 
 /datum/outfit/job/brig_physician
 	parent_type = /datum/outfit/job/doctor
@@ -66,6 +72,8 @@
 	worn_icon = 'modular_meta/features/not_enough_jobs/icons/on_mob/suits.dmi'
 	icon_state = "labcoat_secmed_alt"
 	armor_type = /datum/armor/armor_secjacket/brig_physician
+	cold_protection = CHEST|ARMS
+	min_cold_protection_temperature = ARMOR_MIN_TEMP_PROTECT
 
 /datum/armor/armor_secjacket/brig_physician
 	bio = 50
@@ -177,7 +185,7 @@
 
 /obj/item/reagent_containers/hypospray/brig_physician
 	name = "brig physician's hypospray"
-	desc = "A medical autoinjector designed by DeForest with cooperation of Aussec Armory; Allegedly first prototype was stolen from a deceased Cybersun operative during an <b>REDACTED</b> operation abroad NTSS-<b>REDACTED</b>\
+	desc = "A medical autoinjector designed by DeForest with cooperation of Aussec Armory; Allegedly first prototype was stolen from a deceased Cybersun operative during an <b>REDACTED</b> operation abroad NTSS-<b>REDACTED </b>\
 	this version features an advanced piercing tip to administer medicine through protective clothing."
 	icon_state = "sec_hypo"
 	inhand_icon_state = "combat_hypo"
