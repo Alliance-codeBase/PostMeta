@@ -45,3 +45,8 @@
 	stop_soundtrack_music()
 
 #undef CHANNEL_SOUNDTRACK
+
+// testing purpouses
+/obj/machinery/nuclearbomb
+	minimum_timer_set = 25
+	r_code = "12345"

@@ -695,14 +695,14 @@ GLOBAL_VAR(station_nuke_source)
 /obj/machinery/nuclearbomb/proc/really_actually_explode(detonation_status)
 	var/turf/bomb_loc = get_turf(src)
 	var/fireball_radius = 75
-	var/cinematic = get_cinematic_type(detonation_status)
-	if(!isnull(cinematic))
-		play_cinematic(cinematic, world)
+//	var/cinematic = get_cinematic_type(detonation_status)
+//	if(!isnull(cinematic))
+//		play_cinematic(cinematic, world)
 
 	var/drop_level = TRUE
 	switch(detonation_status)
 		if(DETONATION_HIT_STATION)
-			nuke_effects(SSmapping.levels_by_trait(ZTRAIT_STATION))
+		//	nuke_effects(SSmapping.levels_by_trait(ZTRAIT_STATION))
 			drop_level = FALSE
 
 		if(DETONATION_HIT_SYNDIE_BASE)

@@ -691,7 +691,7 @@ ADMIN_VERB(check_bomb_impacts, R_DEBUG, "Check Bomb Impact", "See what the effec
 
 		timer = TICK_USAGE_REAL
 
-		var/limit = min(500, length(highturf))
+		var/limit = min(50, length(highturf))
 		var/list/high_turf = highturf.Copy(1, limit + 1)
 		highturf.Cut(1, limit + 1)
 
