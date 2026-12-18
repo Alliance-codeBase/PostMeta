@@ -18,6 +18,8 @@ To check if a reward is bought
 
 /datum/metacoinshop/listing/persistent
 	listing_type = "persistent"
+	/// whether it has an on/off toggle in the settings panel and gets granted on spawn
+	var/has_settings = TRUE
 
 /datum/metacoinshop/persistent
 	var/datum/metacoin_shop_controller/shop
@@ -159,26 +161,33 @@ To check if a reward is bought
 		return FALSE
 
 	for(var/listing_id in owned_items)
-		var/datum/metacoinshop/listing/listing = shop.persistent_catalog[listing_id]
-		if(listing && is_enabled(target_ckey, listing_id))
+		var/datum/metacoinshop/listing/persistent/listing = shop.persistent_catalog[listing_id]
+		if(listing?.has_settings && is_enabled(target_ckey, listing_id))
 			listing.persistent_grant(shop, target_ckey, spawned, player_client)
 
 	return TRUE
 
+/// returns the purchases row id a new purchase of this listing goes under
+/datum/metacoinshop/listing/persistent/proc/purchase_row_id(list/owned_items)
+	return id
+
 /datum/metacoinshop/listing/persistent/buy(datum/metacoin_shop_controller/shop, target_ckey, client/player_client, variant, role_id)
-	var/owned = shop.persistent.owns(target_ckey, id)
-	if(isnull(owned))
+	var/list/owned_items = shop.persistent.get_owned(target_ckey)
+	if(isnull(owned_items))
 		return list("ok" = FALSE, "error" = "db_unavailable")
-	if(owned)
+	if(is_owned(target_ckey, owned_items))
 		return list("ok" = FALSE, "error" = "already_owned")
 
 	var/list/take = shop.wallet.take_metacoins(target_ckey, price)
 	if(!take["ok"])
 		return take
 
-	if(!shop.persistent.set_owned(target_ckey, id))
+	var/row_id = purchase_row_id(owned_items)
+	if(!shop.persistent.set_owned(target_ckey, row_id))
 		shop.wallet.add_metacoins(target_ckey, price)
 		return list("ok" = FALSE, "error" = "db_failed")
+
+	player_client.prefs.metacoin_purchases[row_id] = TRUE
 
 	var/mob/player_mob = player_client?.mob || get_mob_by_ckey(target_ckey)
 	on_bought(shop, target_ckey, player_mob, player_client, take["balance"])

@@ -10,6 +10,10 @@
 	if(client.prefs.unlock_content)
 		preferred_form = client.prefs.read_preference(/datum/preference/choiced/ghost_form)
 		ghost_orbit = client.prefs.read_preference(/datum/preference/choiced/ghost_orbit)
+	//MASSMETA EDIT ADDITION BEGIN (metacoins)
+	var/chosen_form = client.prefs.read_preference(/datum/preference/choiced/ghost_form)
+	preferred_form = client.owns_ghost_form(chosen_form) ? chosen_form : null
+	//MASSMETA EDIT ADDITION END
 
 	update_icon(ALL, preferred_form)
 	updateghostimages()

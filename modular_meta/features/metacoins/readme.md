@@ -22,6 +22,12 @@ code\modules\deathmatch\deathmatch_controller.dm -
 code\modules\escape_menu\escape_menu.dm - tip button
 tgui\packages\tgui-escape-menu\pages\HomePage.tsx - tip button
 modular_meta\features\mentors\code\mentorpm.dm - tip link on mentor answers
+code\modules\client\preferences.dm - New - loads persistent purchases, bought character slots
+code\modules\client\preferences\ghost.dm - ghost_form/apply_to_client - bought ghost forms
+code\modules\mob\dead\observer\login.dm - Login - bought ghost forms
+code\modules\client\preferences.dm - ui_data - owned ghost forms for the picker
+tgui\packages\tgui\interfaces\PreferencesMenu\types.ts - owned ghost forms
+tgui\packages\tgui\interfaces\PreferencesMenu\preferences\features\game_preferences\ghost.tsx - ghost form picker shows owned forms
 
 ### Modular Overrides:
 

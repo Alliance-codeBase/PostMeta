@@ -122,6 +122,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			try_savefile_type_migration()
 
 		refresh_membership()
+		//MASSMETA EDIT ADDITION BEGIN (metacoins)
+		load_metacoin_purchases()
+		//MASSMETA EDIT ADDITION END
 	else
 		CRASH("attempted to create a preferences datum without a client or mock!")
 	load_savefile()
@@ -183,6 +186,9 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	data["character_preferences"] = compile_character_preferences(user)
 
 	data["active_slot"] = default_slot
+	//MASSMETA EDIT ADDITION BEGIN (metacoins)
+	data["owned_ghost_forms"] = parent.owned_ghost_forms()
+	//MASSMETA EDIT ADDITION END
 
 	for (var/datum/preference_middleware/preference_middleware as anything in middleware)
 		data += preference_middleware.get_ui_data(user)
