@@ -7251,4 +7251,6 @@
 #include "modular_meta\main_modular_include.dm"
 #include "modular_meta\features\martials\code\judo\judo_component.dm"
 #include "modular_meta\features\martials\code\judo\judo_tier_hud.dm"
+#include "modular_meta\features\vending\includes.dm"
+#include "modular_meta\features\vending\code\security_vending.dm"
 // END_INCLUDE
