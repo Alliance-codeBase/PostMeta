@@ -26,8 +26,9 @@
 	. = ..()
 	new_holder.AddComponent(/datum/component/judo_state)
 	RegisterSignal(new_holder, COMSIG_MOB_EQUIPPED_ITEM, PROC_REF(check_baton))
-	for(var/obj/item/item in new_holder.held_items)
-		check_baton(equipped_item = item, slot = ITEM_SLOT_HANDS)
+	for(var/obj/item/item as anything in new_holder.get_active_handset_items())
+		try_reject_baton(new_holder, item, ITEM_SLOT_HANDS)
+
 	tackle_comp = new_holder.AddComponent(/datum/component/tackler, \
 		stamina_cost = 25, \
 		base_knockdown = 1 SECONDS, \
@@ -55,12 +56,15 @@
 
 /datum/martial_art/judo/proc/check_baton(datum/source, obj/item/equipped_item, slot)
 	SIGNAL_HANDLER
+	try_reject_baton(holder, equipped_item, slot)
+
+/datum/martial_art/judo/proc/try_reject_baton(mob/living/user, obj/item/equipped_item, slot)
 	if(!istype(equipped_item, /obj/item/melee/baton))
 		return
 	if(slot != ITEM_SLOT_HANDS)
 		return
-	to_chat(holder, span_warning("Your hands are rejecting the [equipped_item] against your will!"))
-	holder.dropItemToGround(equipped_item)
+	to_chat(user, span_warning("Your hands are rejecting the [equipped_item] against your will!"))
+	user.dropItemToGround(equipped_item)
 
 /datum/martial_art/judo/proc/play_style_sound(mob/living/attacker, tier)
 	var/list/sounds = list()
@@ -185,8 +189,14 @@
 			return MARTIAL_ATTACK_SUCCESS
 		else
 			defender.apply_status_effect(/datum/status_effect/staggered)
-			to_chat(attacker, span_warning("You stagger [defender]! Any attack will bring them down."))
-			to_chat(defender, span_warning("[attacker] sweeps at your legs, staggering you!"))
+			attacker.visible_message(
+				span_warning("[attacker] sweeps at [defender]'s legs, staggering [defender.p_them()]!"),
+				span_warning("You sweep at [defender]'s legs, staggering [defender.p_them()]!"),
+			)
+			defender.visible_message(
+				span_warning("[attacker] sweeps at [defender]'s legs, staggering [defender.p_them()]!"),
+				span_userdanger("You are staggered!"),
+			)
 			log_combat(attacker, defender, "staggered (Judo)")
 			return MARTIAL_ATTACK_SUCCESS
 
@@ -416,8 +426,6 @@
 		defender.forceMove(attacker.loc)
 
 	attacker.stop_pulling()
-
-	defender.apply_damage(15, OXY)
 	defender.apply_damage(30, STAMINA)
 	defender.Paralyze(7 SECONDS)
 	defender.Knockdown(7 SECONDS)
