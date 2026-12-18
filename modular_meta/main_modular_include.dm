@@ -85,6 +85,7 @@
 #include "reverts\kitsune\includes.dm"
 #include "reverts\shields\includes.dm"
 #include "reverts\telescopic\includes.dm"
+#include "reverts\sleeping_carp\includes.dm"
 
 /* --- Tweaks --- */
 
