@@ -1,6 +1,6 @@
 /obj/item/melee/baton/telescopic
-	knockdown_time = 3 SECONDS // actually paralyze time
-	stamina_damage = 35
+	knockdown_time = 3.5 SECONDS // actually paralyze time
+	stamina_damage = 45
 
 // keeping removed codeblocks for easy reference on what were changed, without having to look through diff
 /obj/item/melee/baton/telescopic/baton_effect(mob/living/target, mob/living/user, stun_override, clumsy)

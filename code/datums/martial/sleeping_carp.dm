@@ -294,7 +294,7 @@
 
 	var/determine_avoidance = clamp(round(carp_style_check(carp_user) / (attack_type == OVERWHELMING_ATTACK ? 2 : 1), 1), 0, 75)
 
-	if(!can_deflect(carp_user) || !carp_user.combat_mode)
+	if(!can_deflect(carp_user))
 		return
 
 	if(attack_type == PROJECTILE_ATTACK || attack_type == THROWN_PROJECTILE_ATTACK)
