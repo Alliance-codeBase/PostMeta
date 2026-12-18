@@ -214,5 +214,4 @@ To check if a reward is bought
 	icon_state = "insuls"
 
 /datum/metacoinshop/listing/persistent/signer/persistent_grant(datum/metacoin_shop_controller/shop, target_ckey, mob/living/spawned, client/player_client)
-	var/mob/living/carbon/human/patient = spawned
-	ADD_TRAIT(patient, TRAIT_SIGN_LANG)
+	ADD_TRAIT(spawned, TRAIT_SIGN_LANG)
