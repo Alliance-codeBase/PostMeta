@@ -52,6 +52,11 @@ function GhostFormInput(
   }[] = [];
 
   for (const [name, displayName] of Object.entries(displayNames)) {
+    // MASSMETA EDIT ADDITION START (metacoins)
+    if (!data.owned_ghost_forms.includes(name)) {
+      continue;
+    }
+    // MASSMETA EDIT ADDITION END
     const displayText = (
       <Flex key={name}>
         <Flex.Item>
@@ -82,7 +87,7 @@ function GhostFormInput(
   return (
     <Dropdown
       autoScroll={false}
-      disabled={!data.content_unlocked}
+      // MASSMETA EDIT REMOVAL (metacoins): disabled={!data.content_unlocked}
       selected={props.value}
       placeholder={displayTexts[props.value]}
       onSelected={props.handleSetValue}
@@ -95,7 +100,7 @@ function GhostFormInput(
 export const ghost_form: FeatureChoiced = {
   name: 'Ghosts form',
   category: 'GHOST',
-  description: 'The appearance of your ghost. Requires BYOND membership.',
+  description: 'The appearance of your ghost.', // MASSMETA EDIT CHANGE (metacoins)
   component: GhostFormInput,
 };
 

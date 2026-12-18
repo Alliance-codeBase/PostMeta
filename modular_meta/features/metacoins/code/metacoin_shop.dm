@@ -37,6 +37,10 @@ GLOBAL_DATUM(metacoin_shop_controller, /datum/metacoin_shop_controller)
 /datum/metacoin_shop_controller/proc/setup_catalog()
 	preround_catalog = make_catalog(/datum/metacoinshop/listing/preround)
 	persistent_catalog = make_catalog(/datum/metacoinshop/listing/persistent)
+	var/datum/preference/choiced/ghost_form/form_preference = GLOB.preference_entries[/datum/preference/choiced/ghost_form]
+	for(var/form in form_preference.ghost_forms - form_preference.create_default_value())
+		var/datum/metacoinshop/listing/persistent/ghost_form/listing = new(form, form_preference.ghost_forms[form])
+		persistent_catalog[listing.id] = listing
 
 /datum/metacoin_shop_controller/proc/make_catalog(listing_type)
 	var/list/catalog = alist()

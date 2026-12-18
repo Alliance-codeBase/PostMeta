@@ -180,6 +180,7 @@ export type PreferencesMenuData = {
   character_preferences: CharacterPreferencesData;
 
   content_unlocked: BooleanLike;
+  owned_ghost_forms: string[]; // MASSMETA EDIT ADDITION (metacoins)
 
   job_bans?: string[];
   job_days_left?: Record<string, number>;

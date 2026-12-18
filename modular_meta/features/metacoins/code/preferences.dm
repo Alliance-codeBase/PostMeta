@@ -21,8 +21,8 @@
 	var/list/rewards_data = list()
 
 	for(var/reward_id in persistent.get_owned(user_ckey))
-		var/datum/metacoinshop/listing/listing = shop.persistent_catalog[reward_id]
-		if(!listing)
+		var/datum/metacoinshop/listing/persistent/listing = shop.persistent_catalog[reward_id]
+		if(!listing?.has_settings)
 			continue
 
 		rewards_data += list(list(
