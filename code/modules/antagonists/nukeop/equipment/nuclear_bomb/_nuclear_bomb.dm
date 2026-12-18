@@ -693,6 +693,8 @@ GLOBAL_VAR(station_nuke_source)
 	return detonation_status
 
 /obj/machinery/nuclearbomb/proc/really_actually_explode(detonation_status)
+	var/turf/bomb_loc = get_turf(src)
+	var/fireball_radius = 75
 	var/cinematic = get_cinematic_type(detonation_status)
 	if(!isnull(cinematic))
 		play_cinematic(cinematic, world)
@@ -726,6 +728,12 @@ GLOBAL_VAR(station_nuke_source)
 
 	if(drop_level)
 		SSsecurity_level.set_level(SEC_LEVEL_RED)
+
+	explosion(bomb_loc, fireball_radius, ignorecap = TRUE)
+	for(var/turf/fireball_tile as anything in prepare_explosion_turfs(fireball_radius - round((fireball_radius / 2), 1), bomb_loc))
+		fireball_tile.empty()
+		CHECK_TICK
+
 	qdel(src)
 	return TRUE
 
