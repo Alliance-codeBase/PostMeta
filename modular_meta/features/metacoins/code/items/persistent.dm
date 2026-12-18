@@ -204,3 +204,15 @@ To check if a reward is bought
 /datum/metacoinshop/listing_variant/wycc_soul/strange
 	id = "strange"
 	name = "Stranniy"
+
+/datum/metacoinshop/listing/persistent/signer
+	id = "signer"
+	name = "Fast Learning of forbiden mime skill"
+	desc = "With in <REDACTED> amount of time, you can learn how talk to people without air around"
+	price = 4000
+	icon = 'icons/obj/storage/book.dmi'
+	icon_state = "insuls"
+
+/datum/metacoinshop/listing/persistent/signer/persistent_grant(datum/metacoin_shop_controller/shop, target_ckey, mob/living/spawned, client/player_client)
+	var/mob/living/carbon/human/patient = spawned
+	ADD_TRAIT(patient, TRAIT_SIGN_LANG)
