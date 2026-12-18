@@ -150,7 +150,7 @@
 	return TRUE
 
 /datum/martial_art/the_sleeping_carp/grab_act(mob/living/attacker, mob/living/defender)
-	if(!can_deflect(attacker)) //allows for deniability
+	if(!can_deflect(attacker) || !attacker.combat_mode) //allows for deniability
 		return MARTIAL_ATTACK_INVALID
 
 	if(defender.check_block(attacker, 0, "[attacker]'s grab", UNARMED_ATTACK))
@@ -223,8 +223,13 @@
 	return MARTIAL_ATTACK_INVALID // normal disarm
 
 /datum/martial_art/the_sleeping_carp/proc/can_deflect(mob/living/carp_user)
+// MASSMETA EDIT REMOVAL START (sleeping_carp)
+/* ORIGINAL:
 	if(!can_use(carp_user) || !carp_user.combat_mode)
+*/
+	if(!can_use(carp_user))
 		return FALSE
+// MASSMETA EDIT REMOVAL END(sleeping_carp)
 	if(INCAPACITATED_IGNORING(carp_user, INCAPABLE_GRAB)) //NO STUN
 		return FALSE
 	if(!(carp_user.mobility_flags & MOBILITY_USE)) //NO UNABLE TO USE
@@ -248,9 +253,11 @@
 
 	if(istype(hitting_projectile, /obj/projectile/bullet/harpoon)) // WHITE WHALE HOLY GRAIL
 		return NONE
-
-	if(!can_deflect(carp_user))
+	// MASSMETA EDIT START (sleeping_carp)
+	// this allows to deflect the projectiles only in throw mode
+	if(!can_deflect(carp_user) || carp_user.throw_mode != THROW_MODE_HOLD)
 		return NONE
+	// MASSMETA EDIT END (sleeping_carp)
 
 	if(!prob(determine_avoidance))
 		return NONE

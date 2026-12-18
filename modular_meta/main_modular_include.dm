@@ -83,6 +83,9 @@
 #include "reverts\d_sword\includes.dm"
 #include "reverts\krav_maga\includes.dm"
 #include "reverts\kitsune\includes.dm"
+#include "reverts\shields\includes.dm"
+#include "reverts\telescopic\includes.dm"
+#include "reverts\sleeping_carp\includes.dm"
 
 /* --- Tweaks --- */
 
