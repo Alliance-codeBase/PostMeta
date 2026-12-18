@@ -62,7 +62,6 @@
 	to_chat(holder, span_warning("Your hands are rejecting the [equipped_item] against your will!"))
 	holder.dropItemToGround(equipped_item)
 
-// озвучка тира
 /datum/martial_art/judo/proc/play_style_sound(mob/living/attacker, tier)
 	var/list/sounds = list()
 	if(tier >= 3)
@@ -85,7 +84,6 @@
 		)
 	playsound(attacker, pick(sounds), 50, TRUE, -1)
 
-//интенты
 /datum/martial_art/judo/harm_act(mob/living/attacker, mob/living/defender)
 	var/datum/component/judo_state/state = attacker.GetComponent(/datum/component/judo_state)
 	if(!state)
@@ -105,8 +103,6 @@
 			span_danger("[attacker] sweeps [defender] off their feet!"),
 			span_userdanger("[attacker] takes you down!"),
 			span_hear("You hear a thud!"),
-			null,
-			attacker,
 		)
 		to_chat(attacker, span_danger("You take down [defender]!"))
 		reset_streak()
@@ -129,8 +125,6 @@
 		span_danger("[attacker] [picked_hit_type]ed [defender]!"),
 		span_userdanger("You're [picked_hit_type]ed by [attacker]!"),
 		span_hear("You hear a sickening sound of flesh hitting flesh!"),
-		COMBAT_MESSAGE_RANGE,
-		attacker,
 	)
 	to_chat(attacker, span_danger("You [picked_hit_type] [defender]!"))
 	log_combat(attacker, defender, "attacked ([picked_hit_type]'d)(judo)")
@@ -184,8 +178,6 @@
 				span_danger("[attacker] drags [defender] down!"),
 				span_userdanger("[attacker] drags you down!"),
 				span_hear("You hear a thud!"),
-				null,
-				attacker,
 			)
 			to_chat(attacker, span_danger("You drag [defender] down to the ground!"))
 			reset_streak()
@@ -216,7 +208,6 @@
 	attacker.changeNext_move(CLICK_CD_MELEE / 4)
 	return MARTIAL_ATTACK_SUCCESS
 
-//прерывание комбо
 /datum/martial_art/judo/proc/valid_start(mob/living/attacker, mob/living/defender)
 	if(!length(streak))
 		return TRUE
@@ -237,7 +228,6 @@
 
 	return FALSE
 
-
 /datum/martial_art/judo/proc/check_streak(mob/living/attacker, mob/living/defender)
 	var/datum/component/judo_state/state = attacker.GetComponent(/datum/component/judo_state)
 	if(!state)
@@ -247,7 +237,6 @@
 		reset_streak()
 		return FALSE
 
-	// ===ГОЛДЕН БЛАСТ===
 	if(findtext(streak, GB_SEG_3))
 		if(state.get_tier() >= 2)
 			reset_streak()
@@ -268,7 +257,6 @@
 		reset_streak()
 		return golden_blast_1(attacker, defender)
 
-	// ===СТОЙКА===
 	if(attacker.body_position == STANDING_UP)
 		if(streak == WHIRL_COMBO)
 			if(state.get_tier() >= 2)
@@ -290,7 +278,6 @@
 			reset_streak()
 			return Throw(attacker, defender)
 
-	// ===ПАРТЕР===
 	if(attacker.body_position == LYING_DOWN && defender.body_position == LYING_DOWN)
 		if(streak == FISTING_COMBO)
 			if(state.get_tier() >= 2)
@@ -322,7 +309,6 @@
 
 	return FALSE
 
-// ============= ГОЛДЕН БЛАСТ =============
 /datum/martial_art/judo/proc/golden_blast_1(mob/living/attacker, mob/living/defender)
 	defender.Stun(3 SECONDS)
 	defender.apply_damage(20, STAMINA)
@@ -333,8 +319,6 @@
 		span_danger("[attacker] hits [defender] with a flurry of strikes!"),
 		span_userdanger("[attacker] hits you with a flurry!"),
 		span_hear("You hear a series of slaps!"),
-		null,
-		attacker,
 	)
 	to_chat(attacker, span_danger("You hit [defender] with a flurry of strikes!"))
 	play_style_sound(attacker, 1)
@@ -355,8 +339,6 @@
 		span_danger("[attacker] strikes [defender] with a devastating combo!"),
 		span_userdanger("[attacker] strikes you with a devastating combo!"),
 		span_hear("You hear a sickening crunch!"),
-		null,
-		attacker,
 	)
 	to_chat(attacker, span_danger("You strike [defender] with a devastating combo!"))
 	play_style_sound(attacker, 2)
@@ -378,8 +360,6 @@
 		span_danger("[attacker] delivers the final blow to [defender]!"),
 		span_userdanger("[attacker] delivers the final blow to you!"),
 		span_hear("You hear a loud crash!"),
-		null,
-		attacker,
 	)
 	to_chat(attacker, span_danger("You deliver the final blow to [defender]!"))
 	play_style_sound(attacker, 3)
@@ -390,7 +370,6 @@
 	state.refresh_timer(attacker, src)
 	return TRUE
 
-// ============= СТОЙКА =============
 /datum/martial_art/judo/proc/Throw(mob/living/attacker, mob/living/defender)
 	if(attacker.body_position != STANDING_UP)
 		return FALSE
@@ -405,8 +384,6 @@
 		span_danger("[attacker] grabs [defender] and starts spinning!"),
 		span_userdanger("[attacker] spins you!"),
 		span_hear("You hear the sound of swirling air!"),
-		null,
-		attacker,
 	)
 	to_chat(attacker, span_danger("You whirl [defender]!"))
 
@@ -449,8 +426,6 @@
 		span_danger("[attacker] slams [defender] into the ground!"),
 		span_userdanger("You're slammed into the ground by [attacker]!"),
 		span_hear("You hear a sickening thud!"),
-		null,
-		attacker,
 	)
 	to_chat(attacker, span_danger("You slam [defender] into the ground!"))
 	log_combat(attacker, defender, "slammed T1 (Judo)")
@@ -475,8 +450,6 @@
 			span_danger("[attacker] brutally throws [defender] down!"),
 			span_userdanger("You're brutally thrown down by [attacker]!"),
 			span_hear("You hear a sickening thud!"),
-			null,
-			attacker,
 		)
 		to_chat(attacker, span_danger("You brutally throw [defender] down!"))
 		log_combat(attacker, defender, "slammed T2 (Judo)")
@@ -512,8 +485,6 @@
 		span_danger("[attacker] strikes [defender] on the ground!"),
 		span_userdanger("You're struck by [attacker] on the ground!"),
 		span_hear("You hear a sickening thud!"),
-		null,
-		attacker,
 	)
 	to_chat(attacker, span_danger("You strike [defender] on the ground!"))
 	log_combat(attacker, defender, "T2 ground strike (Judo)")
@@ -534,8 +505,6 @@
 		span_danger("[attacker] grabs [defender] and starts spinning!"),
 		span_userdanger("[attacker] spins you!"),
 		span_hear("You hear the sound of swirling air!"),
-		null,
-		attacker,
 	)
 	to_chat(attacker, span_danger("You whirl [defender]!"))
 	attacker.emote("scream")
@@ -567,8 +536,6 @@
 			span_danger("[attacker] throws [defender] with immense force!"),
 			span_userdanger("You were thrown by [attacker]!"),
 			span_hear("You hear a loud crash!"),
-			null,
-			attacker,
 		)
 		to_chat(attacker, span_danger("You throw [defender]!"))
 		playsound(attacker.loc, 'sound/items/weapons/slam.ogg', 50, TRUE)
@@ -585,7 +552,7 @@
 		state.set_tier(3)
 		state.refresh_timer(attacker, src)
 	return TRUE
-// ============= ПАРТЕР =============
+
 /datum/martial_art/judo/proc/ground(mob/living/attacker, mob/living/defender)
 	if(attacker.body_position != LYING_DOWN || defender.body_position != LYING_DOWN)
 		return FALSE
@@ -608,8 +575,6 @@
 		span_danger("[attacker] locks [defender] in a grapple!"),
 		span_userdanger("[attacker] locks you in a grapple!"),
 		span_hear("You hear sounds of struggle!"),
-		null,
-		attacker,
 	)
 	to_chat(attacker, span_danger("You lock [defender] in a grapple!"))
 	log_combat(attacker, defender, "grappled (Judo)")
@@ -658,8 +623,6 @@
 		span_danger("[attacker] violently twists [defender]'s arm!"),
 		span_userdanger("[attacker] violently twists your arm!"),
 		span_hear("You hear a sickening crunch!"),
-		null,
-		attacker,
 	)
 	to_chat(attacker, span_danger("You violently twist [defender]'s arm!"))
 	play_style_sound(attacker, 2)
@@ -690,8 +653,6 @@
 		span_danger("[attacker] drives a knee into [defender] while getting up!"),
 		span_userdanger("[attacker] drives a knee into you!"),
 		span_hear("You hear a sickening sound of flesh hitting flesh!"),
-		null,
-		attacker,
 	)
 	to_chat(attacker, span_danger("You drive a knee into [defender]!"))
 	play_style_sound(attacker, 2)
@@ -736,8 +697,6 @@
 		span_danger("[attacker] locks [defender]'s leg in a kneebar!"),
 		span_userdanger("[attacker] locks your leg in a kneebar!"),
 		span_hear("You hear a sickening crunch!"),
-		null,
-		attacker,
 	)
 	to_chat(attacker, span_danger("You lock [defender]'s leg in a kneebar!"))
 	play_style_sound(attacker, 2)
@@ -767,8 +726,6 @@
 		span_danger("[attacker] performs a brutal move on [defender]!"),
 		span_userdanger("[attacker] performs a brutal move on you!"),
 		span_hear("You hear a sickening sound!"),
-		null,
-		attacker,
 	)
 	defender.emote("scream")
 
