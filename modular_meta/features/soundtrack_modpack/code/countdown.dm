@@ -1,4 +1,4 @@
-#define CHANNEL_SOUNDTRACK		1015
+#define CHANNEL_SOUNDTRACK 1015
 
 /proc/play_soundtrack_music(sound_path, list/hearers = null, volume = 80, ignore_prefs = FALSE, play_to_lobby = FALSE, allow_deaf = TRUE, only_station = FALSE)
 	var/sound/S = sound(sound_path, volume=volume, wait=0, channel=CHANNEL_SOUNDTRACK)
@@ -45,3 +45,13 @@
 	stop_soundtrack_music()
 
 #undef CHANNEL_SOUNDTRACK
+
+// testing purpouses
+/obj/machinery/nuclearbomb
+	minimum_timer_set = 25
+	r_code = "12345"
+
+/obj/effect/temp_visual/fire/devastation
+    duration = 1.5 SECONDS
+    light_range = 0
+    plane = ABOVE_LIGHTING_PLANE
