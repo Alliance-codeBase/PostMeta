@@ -123,7 +123,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 		refresh_membership()
 		//MASSMETA EDIT ADDITION BEGIN (metacoins)
-		load_metacoin_purchases()
+		apply_bought_slots()
 		//MASSMETA EDIT ADDITION END
 	else
 		CRASH("attempted to create a preferences datum without a client or mock!")

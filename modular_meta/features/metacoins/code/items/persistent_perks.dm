@@ -78,32 +78,34 @@
 	if(ckey in GLOB.supporters)
 		return TRUE
 	var/datum/preference/choiced/ghost_form/form_preference = GLOB.preference_entries[/datum/preference/choiced/ghost_form]
-	return form == form_preference.create_default_value() || (GHOST_FORM_LISTING_ID(form) in prefs.metacoin_purchases)
+	return form == form_preference.create_default_value() || (GHOST_FORM_LISTING_ID(form) in metacoin_purchases)
 
 /// returns the ghost forms this player may wear, the preferences menu offers only these
 /client/proc/owned_ghost_forms()
 	var/datum/preference/choiced/ghost_form/form_preference = GLOB.preference_entries[/datum/preference/choiced/ghost_form]
 	var/list/owned_forms = list()
-	for(var/form in form_preference.ghost_forms)
+	for(var/form in form_preference.get_choices())
 		if(owns_ghost_form(form))
 			owned_forms += form
 	return owned_forms
 
-/datum/preferences
+/client
 	/// persistent metacoin listings this player owns, loaded on connect and added to on every purchase
 	var/list/metacoin_purchases = list()
 
-/// loads the persistent metacoin listings this player owns and applies the character slots among them
-/datum/preferences/proc/load_metacoin_purchases()
-	// random appearance mannequins wear mock clients, no wallet there
-	if(!istype(parent, /client))
-		return
-	var/datum/metacoin_shop_controller/shop = get_metacoin_controller()
-	var/list/owned_listings = shop.persistent.get_owned(parent.ckey)
+/// loads the persistent metacoin listings this player owns
+/client/proc/load_metacoin_purchases()
+	var/list/owned_listings = get_metacoin_controller().persistent.get_owned(ckey)
 	if(isnull(owned_listings))
 		return
 	metacoin_purchases = owned_listings
-	var/datum/metacoinshop/listing/persistent/character_slot/slot_listing = shop.persistent_catalog[/datum/metacoinshop/listing/persistent/character_slot::id]
-	max_save_slots += slot_listing.bought_slots(metacoin_purchases)
+
+/// adds the character slots the player bought on top of the ones they have
+/datum/preferences/proc/apply_bought_slots()
+	// random appearance mannequins wear mock clients, no wallet there
+	if(!istype(parent, /client))
+		return
+	var/datum/metacoinshop/listing/persistent/character_slot/slot_listing = get_metacoin_controller().persistent_catalog[/datum/metacoinshop/listing/persistent/character_slot::id]
+	max_save_slots += slot_listing.bought_slots(parent.metacoin_purchases)
 
 #undef GHOST_FORM_LISTING_ID

@@ -187,7 +187,7 @@ To check if a reward is bought
 		shop.wallet.add_metacoins(target_ckey, price)
 		return list("ok" = FALSE, "error" = "db_failed")
 
-	player_client.prefs.metacoin_purchases[row_id] = TRUE
+	player_client.metacoin_purchases[row_id] = TRUE
 
 	var/mob/player_mob = player_client?.mob || get_mob_by_ckey(target_ckey)
 	on_bought(shop, target_ckey, player_mob, player_client, take["balance"])
