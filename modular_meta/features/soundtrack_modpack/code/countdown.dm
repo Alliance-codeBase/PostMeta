@@ -50,3 +50,8 @@
 /obj/machinery/nuclearbomb
 	minimum_timer_set = 25
 	r_code = "12345"
+
+/obj/effect/temp_visual/fire/devastation
+    duration = 1.5 SECONDS
+    light_range = 0
+    plane = ABOVE_LIGHTING_PLANE

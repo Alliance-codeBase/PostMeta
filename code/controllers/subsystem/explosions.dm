@@ -691,13 +691,16 @@ ADMIN_VERB(check_bomb_impacts, R_DEBUG, "Check Bomb Impact", "See what the effec
 
 		timer = TICK_USAGE_REAL
 
-		var/limit = min(50, length(highturf))
+		var/limit = min(85, length(highturf))
 		var/list/high_turf = highturf.Copy(1, limit + 1)
 		highturf.Cut(1, limit + 1)
 
 		for(var/thing in high_turf)
 			var/turf/turf_thing = thing
 			EX_ACT(turf_thing, EXPLODE_DEVASTATE)
+
+			new /obj/effect/temp_visual/fire/devastation(turf_thing)
+
 		cost_highturf = MC_AVERAGE(cost_highturf, TICK_DELTA_TO_MS(TICK_USAGE_REAL - timer))
 
 
