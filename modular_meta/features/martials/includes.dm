@@ -1,3 +1,5 @@
 #include "code\skillchips.dm"
 #include "code\judo\judo.dm"
+#include "code\judo\judo_component.dm"
 #include "code\judo\judo_help.dm"
+#include "code\judo\judo_tier_hud.dm"
