@@ -729,13 +729,49 @@ GLOBAL_VAR(station_nuke_source)
 	if(drop_level)
 		SSsecurity_level.set_level(SEC_LEVEL_RED)
 
-	explosion(bomb_loc, fireball_radius, ignorecap = TRUE)
-	for(var/turf/fireball_tile as anything in prepare_explosion_turfs(fireball_radius - round((fireball_radius / 2), 1), bomb_loc))
-		fireball_tile.empty()
-		CHECK_TICK
+	var/processed = 0
+	for(var/turf/turf as anything in prepare_explosion_turfs(fireball_radius, bomb_loc))
+		var/dist = CHEAP_HYPOTENUSE(turf.x, turf.y, bomb_loc.x, bomb_loc.y)
+		if(dist >= fireball_radius)
+			continue
+
+		if(dist < fireball_radius * 0.5)
+			turf.nuclear_act()
+		else
+			EX_ACT(turf, EXPLODE_DEVASTATE)
+
+		new /obj/effect/temp_visual/fire/nuke_blast(turf)
+
+		if(++processed >= 85)
+			processed = 0
+			sleep(world.tick_lag)
+
 
 	qdel(src)
 	return TRUE
+
+/turf/proc/nuclear_act()
+	for(var/obj/object in src)
+		if(object.resistance_flags & INDESTRUCTIBLE)
+			continue
+		object.obj_flags |= NO_DEBRIS_AFTER_DECONSTRUCTION // kill the nasty pipe debris
+		if(istype(object, /obj/structure/grille))
+			qdel(object)
+			continue
+
+		EX_ACT(object, EXPLODE_DEVASTATE)
+
+	for(var/mob/living/living_mob in src)
+	// sorry my roaches, you ain't surviving a nuclear blast
+	/*
+	if(HAS_TRAIT(living_mob, TRAIT_NUKEIMMUNE))
+		continue
+	*/
+		living_mob.dust(TRUE, FALSE)
+
+
+	ScrapeAway(INFINITY)
+
 
 /// Cause nuke effects to the passed z-levels.
 /obj/machinery/nuclearbomb/proc/nuke_effects(list/affected_z_levels)

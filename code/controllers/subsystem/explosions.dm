@@ -699,7 +699,7 @@ ADMIN_VERB(check_bomb_impacts, R_DEBUG, "Check Bomb Impact", "See what the effec
 			var/turf/turf_thing = thing
 			EX_ACT(turf_thing, EXPLODE_DEVASTATE)
 
-			new /obj/effect/temp_visual/fire/devastation(turf_thing)
+			new /obj/effect/temp_visual/fire/nuke_blast(turf_thing)
 
 		cost_highturf = MC_AVERAGE(cost_highturf, TICK_DELTA_TO_MS(TICK_USAGE_REAL - timer))
 

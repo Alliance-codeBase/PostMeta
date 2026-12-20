@@ -51,7 +51,7 @@
 	minimum_timer_set = 25
 	r_code = "12345"
 
-/obj/effect/temp_visual/fire/devastation
-    duration = 1.5 SECONDS
-    light_range = 0
+/obj/effect/temp_visual/fire/nuke_blast
+    duration = 1 SECONDS
+    light_range = 0 // ye fuck lighting lag
     plane = ABOVE_LIGHTING_PLANE
