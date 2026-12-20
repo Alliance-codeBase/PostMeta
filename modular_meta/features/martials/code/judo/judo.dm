@@ -749,7 +749,7 @@
 	end_ground(attacker, defender)
 	state.set_tier(3)
 	state.refresh_timer(attacker, src)
-	playsound(attacker, 'sound/effects/gachi.ogg', 50, TRUE, -1)
+	playsound(attacker, 'modular_meta/features/martials/sound/gachi.ogg', 50, TRUE, -1)
 	playsound(attacker, 'sound/effects/wounds/pierce1.ogg', 50, TRUE, -1)
 	return TRUE
 
