@@ -7,3 +7,8 @@ files: ["future_perception.ogg"]
 license: "GNU AGPL v3"
 copyright: "BeeStation"
 source: "https://github.com/BeeStation/BeeStation-Hornet"
+
+files: ["nuke.ogg"]
+license: "Creative Commons 0"
+copyright: "unfa"
+source: "ttps://freesound.org/s/259300/"
