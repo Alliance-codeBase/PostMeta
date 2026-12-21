@@ -1008,3 +1008,20 @@
 	icon_state = "justice-broken"
 	welder_salvage = list(/obj/item/stack/sheet/iron, /obj/item/stack/rods)
 	icon = 'modular_meta/features/uplink_items/icons/mecha.dmi'
+
+//Justice effects
+/obj/effect/temp_visual/mech_attack_aoe_charge
+	name = "mech attack aoe charge"
+	icon = 'modular_meta/features/uplink_items/icons/96x96.dmi'
+	icon_state = "mech_attack_aoe_charge"
+	duration = 0.5 SECONDS
+	pixel_x = -32
+	pixel_y = -32
+
+/obj/effect/temp_visual/mech_attack_aoe_attack
+	name = "mech attack aoe attack"
+	icon = 'modular_meta/features/uplink_items/icons/96x96.dmi'
+	icon_state = "mech_attack_aoe_attack"
+	duration = 0.5 SECONDS
+	pixel_x = -32
+	pixel_y = -32

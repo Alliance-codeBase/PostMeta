@@ -146,7 +146,7 @@
 	. = ..()
 	var/mob/living/carbon/human/user = src.loc
 	if(istype(user))
-		user.apply_damage(5, BURN, spread_damage = TRUE)
+		user.apply_damage(5, BURN, damage_flags = DAMAGE_SPREAD)
 		to_chat(user, span_warning("You feel \the [src] heat up from the EMP burning you slightly."))
 		if (prob(10))
 			user.emote("scream")
