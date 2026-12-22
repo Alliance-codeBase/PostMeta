@@ -2,18 +2,22 @@
 /datum/cinematic/nuke
 	/// If set, this is the summary screen that pops up after the nuke is done.
 	var/after_nuke_summary_state
+	var/cinematic_rewind_time = 5 SECONDS
 
 /datum/cinematic/nuke/play_cinematic()
 // MASSMETA EDIT CHANGE START (nuke)
-	flick("rewind", screen)
+	screen.icon_state = "rewind"
 	play_cinematic_sound(sound('modular_meta/features/soundtrack_modpack/sound/soundtrack/cassete.ogg'))
-	sleep(2.1 SECONDS)
+	sleep(cinematic_rewind_time)
+	screen.icon_state = "station_intact"
+	sleep(2 SECONDS)
 // MASSMETA EDIT CHANGE END (nuke)
 	play_nuke_effect()
 	if(special_callback)
 		special_callback.Invoke()
 	if(after_nuke_summary_state)
 		screen.icon_state = after_nuke_summary_state
+		addtimer(CALLBACK(src, PROC_REF(show_statistics)), 9 SECONDS)
 
 /// Specific effects for each type of cinematics goes here.
 /datum/cinematic/nuke/proc/play_nuke_effect()
@@ -98,3 +102,67 @@
 
 /datum/cinematic/nuke/far_explosion/play_nuke_effect()
 	play_cinematic_sound(sound('sound/effects/explosion/explosion_distant.ogg'))
+
+
+/datum/cinematic/nuke/proc/show_statistics()
+	var/atom/movable/screen/prog_bar = new()
+	prog_bar.maptext_width = 480
+	prog_bar.maptext_height = 35
+	prog_bar.maptext_x = 22
+	prog_bar.maptext_y = 23
+	prog_bar.plane = SPLASHSCREEN_PLANE
+	prog_bar.icon = null
+
+	var/atom/movable/screen/report = new()
+	report.maptext_width = 480
+	report.maptext_height = 170
+	report.maptext_x = 22
+	report.maptext_y = 57
+	report.plane = SPLASHSCREEN_PLANE
+	report.icon = null
+	report.color = list(
+	1, 0, 0, 0,
+	0, 1, 0, 0,
+	0, 0, 1, 0,
+	0, 0, 0, 255,
+	0, 0, 0, -127,
+)
+
+	screen.vis_contents += report
+	screen.vis_contents += prog_bar
+
+
+/*
+
+sound/machines/radar-ping.ogg
+
+*/
+
+
+	play_cinematic_sound(sound('sound/machines/terminal/terminal_prompt.ogg'))
+	var/list/lines = list(
+		"// TOTAL DAMAGE:",
+		"",
+		"Structural integrity ......... %",
+		"Destroyed machinery .......... x pcs.",
+		"Personnel casualties ......... xx/xx",
+		"BOTTOM TEXT .................. xx/xx",
+		"Estimated financial losses ... 9999999999 cr.",
+	)
+	var/progress_bar_symbol = "█"
+	var/fuckass_symbol = "▒"
+	var/progress_bar = "SYNDICATE PRESENCE IN THE REGION:"
+	var/total_points = 65
+
+
+	var/output = ""
+	for(var/line in lines)
+		output += "[line]<br>"
+		report.maptext = "<span style='font-family: Courier New; font-size: 9px; color: #ff0000;'>[output]</span>"
+		sleep(0.5 SECONDS)
+
+	for(var/i in 0 to total_points step 5)
+		var/filled_part = repeat_string(i / 5, "[progress_bar_symbol]")
+		var/empty_part = repeat_string((100 - i) / 5, "[fuckass_symbol]")
+		prog_bar.maptext = "<span style='font-family: Courier New; font-size: 9px; color: #ff0000;'>[progress_bar]<br>[filled_part][empty_part]</span>"
+		sleep(0.6 SECONDS)
