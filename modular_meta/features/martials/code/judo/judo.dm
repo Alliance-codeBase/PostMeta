@@ -170,7 +170,7 @@
 
 	if(attacker.body_position == LYING_DOWN && defender.body_position == LYING_DOWN)
 		defender.apply_damage(5, STAMINA)
-		to_chat(attacker, span_notice("You struggle on the ground with [defender]."))
+		attacker.visible_message(span_notice("[attacker] struggles on the ground with [defender]."))
 		log_combat(attacker, defender, "grappled (Judo)")
 		return MARTIAL_ATTACK_SUCCESS
 
@@ -527,12 +527,12 @@
 			return FALSE
 
 		attacker.setDir(turn(attacker.dir, 90))
-		var/turf/T = get_step(attacker, attacker.dir)
-		var/turf/S = defender.loc
+		var/turf/next_turf = get_step(attacker, attacker.dir)
+		var/turf/defender_turf = defender.loc
 		var/direction = get_dir(defender, attacker)
 
-		if ((S && isturf(S) && S.Exit(defender, direction)) && (T && isturf(T) && T.Enter(attacker)))
-			defender.forceMove(T)
+		if ((defender_turf && isturf(defender_turf) && defender_turf.Exit(defender, direction)) && (next_turf && isturf(next_turf) && next_turf.Enter(attacker)))
+			defender.forceMove(next_turf)
 			defender.setDir(direction)
 
 		sleep(0.4)
@@ -547,11 +547,11 @@
 		)
 		to_chat(attacker, span_danger("You throw [defender]!"))
 		playsound(attacker.loc, 'sound/items/weapons/slam.ogg', 50, TRUE)
-		var/turf/T = get_edge_target_turf(attacker, attacker.dir)
-		if (T && isturf(T))
+		var/turf/throw_target = get_edge_target_turf(attacker, attacker.dir)
+		if (throw_target && isturf(throw_target))
 			if (!IS_UNCONSCIOUS_OR_CRIT(defender))
 				defender.emote("scream")
-			defender.throw_at(T, 4, 3, attacker, TRUE, TRUE, callback = CALLBACK(defender, TYPE_PROC_REF(/mob/living, Paralyze), 20))
+			defender.throw_at(throw_target, 4, 3, attacker, TRUE, TRUE, callback = CALLBACK(defender, TYPE_PROC_REF(/mob/living, Paralyze), 20))
 			defender.apply_damage(90, STAMINA)
 			log_combat(attacker, defender, "whirled (Judo)")
 
@@ -598,10 +598,10 @@
 			return FALSE
 
 		defender.apply_damage(10, STAMINA)
-		to_chat(attacker, span_notice("You continue to exhaust [defender]."))
+		attacker.visible_message(span_notice("[attacker] continues to exhaust [defender]."))
 
 	if (state.grabbed_mob == defender)
-		to_chat(attacker, span_danger("You have fully exhausted [defender]!"))
+		attacker.visible_message(span_danger("[attacker] has fully exhausted [defender]!"))
 		end_ground(attacker, defender)
 
 	defender.Knockdown(3 SECONDS)
@@ -688,7 +688,7 @@
 			to_chat(attacker, span_warning("Your kneebar attempt failed!"))
 			defender.Knockdown(3 SECONDS)
 			return FALSE
-		to_chat(attacker, span_notice("Step [i]/3: You apply pressure to the leg..."))
+		attacker.visible_message(span_notice("[attacker] applies pressure to [defender]'s leg..."))
 
 	var/obj/item/bodypart/leg = pick(list(
 		defender.get_bodypart(BODY_ZONE_L_LEG),
