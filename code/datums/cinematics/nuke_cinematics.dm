@@ -4,8 +4,11 @@
 	var/after_nuke_summary_state
 
 /datum/cinematic/nuke/play_cinematic()
-	flick("intro_nuke", screen)
-	stoplag(3.5 SECONDS)
+// MASSMETA EDIT CHANGE START (nuke)
+	flick("rewind", screen)
+	play_cinematic_sound(sound('modular_meta/features/soundtrack_modpack/sound/soundtrack/cassete.ogg'))
+	sleep(2.1 SECONDS)
+// MASSMETA EDIT CHANGE END (nuke)
 	play_nuke_effect()
 	if(special_callback)
 		special_callback.Invoke()
@@ -21,7 +24,7 @@
 	after_nuke_summary_state = "summary_nukewin"
 
 /datum/cinematic/nuke/ops_victory/play_nuke_effect()
-	flick("station_explode_fade_red", screen)
+	flick("nuke_blast", screen)
 	play_cinematic_sound(sound('sound/effects/explosion/explosion_distant.ogg'))
 
 /// The syndicate nuclear bomb was activated, but just barely missed the station!
@@ -37,7 +40,7 @@
 	after_nuke_summary_state = "summary_selfdes"
 
 /datum/cinematic/nuke/self_destruct/play_nuke_effect()
-	flick("station_explode_fade_red", screen)
+	flick("nuke_blast", screen)
 	play_cinematic_sound(sound('sound/effects/explosion/explosion_distant.ogg'))
 
 /// The self destruct was activated, yet somehow avoided destroying the station!
@@ -53,7 +56,7 @@
 	after_nuke_summary_state = "summary_totala"
 
 /datum/cinematic/nuke/mutual_destruction/play_nuke_effect()
-	flick("station_explode_fade_red", screen)
+	flick("nuke_blast", screen)
 	play_cinematic_sound(sound('sound/effects/explosion/explosion_distant.ogg'))
 
 /// A blood cult summoned Nar'sie, but central command deployed a nuclear package to stop them.
@@ -61,7 +64,7 @@
 	after_nuke_summary_state = "summary_cult"
 
 /datum/cinematic/nuke/cult/play_nuke_effect()
-	flick("station_explode_fade_red", screen)
+	flick("nuke_blast", screen)
 	play_cinematic_sound(sound('sound/effects/explosion/explosion_distant.ogg'))
 
 /// A fake version of the nuclear detonation, where it winds up, but doesn't explode.
@@ -93,8 +96,5 @@
 /datum/cinematic/nuke/far_explosion
 	cleanup_time = 0 SECONDS
 
-/datum/cinematic/nuke/far_explosion/play_cinematic()
-	// This one has no intro sequence.
-	// It's actually just a global sound, which makes you wonder why it's a cinematic.
+/datum/cinematic/nuke/far_explosion/play_nuke_effect()
 	play_cinematic_sound(sound('sound/effects/explosion/explosion_distant.ogg'))
-	special_callback?.Invoke()

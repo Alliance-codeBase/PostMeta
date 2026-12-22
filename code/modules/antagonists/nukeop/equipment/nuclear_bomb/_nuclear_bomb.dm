@@ -693,10 +693,6 @@ GLOBAL_VAR(station_nuke_source)
 	return detonation_status
 
 /obj/machinery/nuclearbomb/proc/really_actually_explode(detonation_status)
-	var/turf/bomb_loc = get_turf(src)
-//	var/cinematic = get_cinematic_type(detonation_status)
-//	if(!isnull(cinematic))
-//		play_cinematic(cinematic, world)
 	SEND_SOUND(world, 'modular_meta/features/soundtrack_modpack/sound/soundtrack/nuke.ogg')
 	var/drop_level = TRUE
 	switch(detonation_status)
@@ -728,6 +724,13 @@ GLOBAL_VAR(station_nuke_source)
 	if(drop_level)
 		SSsecurity_level.set_level(SEC_LEVEL_RED)
 
+	explode_for_real(detonation_status)
+	qdel(src)
+	return TRUE
+
+
+/obj/machinery/nuclearbomb/proc/explode_for_real(detonation_status)
+	var/turf/bomb_loc = get_turf(src)
 	var/processed = 0
 	for(var/turf/turf as anything in prepare_explosion_turfs(NUKE_RADIUS, bomb_loc))
 		var/dist = CHEAP_HYPOTENUSE(turf.x, turf.y, bomb_loc.x, bomb_loc.y)
@@ -744,15 +747,16 @@ GLOBAL_VAR(station_nuke_source)
 			EX_ACT(turf, EXPLODE_DEVASTATE)
 
 		new /obj/effect/temp_visual/fire/nuke_blast(turf)
-//
 
 		if(++processed >= 85 || (processed >= 40 && TICK_CHECK))
 			processed = 0
 			sleep(world.tick_lag)
 
+	var/cinematic = get_cinematic_type(detonation_status)
+	if(!isnull(cinematic))
+		play_cinematic(cinematic, world)
 
-	qdel(src)
-	return TRUE
+
 
 /turf/proc/nuclear_act()
 	for(var/obj/object in src)
@@ -778,7 +782,6 @@ GLOBAL_VAR(station_nuke_source)
 
 
 	ScrapeAway(INFINITY)
-
 
 /// Cause nuke effects to the passed z-levels.
 /obj/machinery/nuclearbomb/proc/nuke_effects(list/affected_z_levels)
