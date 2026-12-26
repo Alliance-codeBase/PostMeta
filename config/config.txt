@@ -653,7 +653,7 @@ UPLOAD_LIMIT 524288
 UPLOAD_LIMIT_ADMIN 5242880
 
 ## Uncomment to allow admins with +DEBUG to start the byond-tracy profiler during the round.
-#ALLOW_TRACY_START
+ALLOW_TRACY_START
 
 ## Uncomment to allow admins with +DEBUG to queue the next round to run the byond-tracy profiler.
 #ALLOW_TRACY_QUEUE
