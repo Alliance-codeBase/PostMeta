@@ -53,23 +53,26 @@
 /mob/proc/get_inactive_held_item() as /obj/item
 	return get_item_for_held_index(get_inactive_hand_index())
 
+/// Returns the items in your "active hand set", essentially your active hand and offhand
+/mob/proc/get_active_handset_items() as /list
+	RETURN_TYPE(/list/obj/item)
 
-/**
- * Returns the hand *opposite* to the [active hand][/mob/var/active_hand_index].
- *
- * The "opposite" hand refers to the other side of a given "set" of hands.<br>
- * The opposite of the left hand would be the right hand,
- * but it will not be an upper/lower right hand.
- */
+	var/list/ret = list(get_active_held_item(), get_inactive_held_item())
+	ret.RemoveAll(null)
+	return ret
+
 /mob/proc/get_inactive_hand_index()
-	var/other_hand = 0
-	if(IS_RIGHT_INDEX(active_hand_index))
-		other_hand = active_hand_index-1 //finding the matching "left" limb
+	return get_offhand_index(active_hand_index)
+
+//Finds the opposite index for the given hand index (eg: upper left arm will find the item in upper right arm)
+//So we're treating each "pair" of limbs as a team, so "both" refers to them
+/mob/proc/get_offhand_index(hand_index)
+	if(hand_index > held_items.len || hand_index <= 0)
+		return 0
+	if(IS_RIGHT_INDEX(hand_index))
+		return hand_index-1 //finding the matching "left" limb
 	else
-		other_hand = active_hand_index+1 //finding the matching "right" limb
-	if(other_hand < 0 || other_hand > held_items.len)
-		other_hand = 0
-	return other_hand
+		return hand_index+1 //finding the matching "right" limb
 
 /// Returns the item at the specified hand index.
 /mob/proc/get_item_for_held_index(i)
@@ -184,8 +187,8 @@
 		if(ret_item)
 			return ret_item
 
-//Checks if we're holding a tool that has given quality
-//Returns the tool that has the best version of this quality
+/// Checks if we're holding a tool that has given quality
+/// Returns the tool that has the best version of this quality
 /mob/proc/is_holding_tool_quality(quality)
 	var/obj/item/best_item
 	var/best_quality = INFINITY
@@ -197,6 +200,21 @@
 
 	return best_item
 
+/// Checks if we're holding a tool via telekinesis that has the given quality
+/// Returns the tool that has the best version of this quality
+/mob/proc/is_tk_focused_tool_quality(quality)
+	var/obj/item/best_item
+	var/best_quality = INFINITY
+
+	for(var/obj/item/tk_grab/tk in held_items)
+		if(!isitem(tk.focus))
+			continue
+		var/obj/item/tk_focused = tk.focus
+		if(tk_focused.tool_behaviour == quality && tk_focused.toolspeed < best_quality)
+			best_item = tk_focused
+			best_quality = tk_focused.toolspeed
+
+	return best_item
 
 //To appropriately fluff things like "they are holding [I] in their [get_held_index_name(get_held_index_of_item(I))]"
 //Can be overridden to pass off the fluff to something else (eg: science allowing people to add extra robotic limbs, and having this proc react to that
@@ -292,24 +310,24 @@
 		return FALSE
 
 	// If the item is a stack and we're already holding a stack then merge
-	if (isstack(I))
+	if(isstack(I))
 		var/obj/item/stack/item_stack = I
-		var/obj/item/stack/active_stack = get_active_held_item()
-
-		if (item_stack.is_zero_amount(delete_if_zero = TRUE))
+		if(item_stack.is_zero_amount(delete_if_zero = TRUE))
 			return FALSE
 
-		if (merge_stacks)
-			if (istype(active_stack) && active_stack.can_merge(item_stack, inhand = TRUE))
-				if (item_stack.merge(active_stack))
-					to_chat(usr, span_notice("Your [active_stack.name] stack now contains [active_stack.get_amount()] [active_stack.singular_name]\s."))
+		if(merge_stacks)
+			var/list/obj/item/stack/held_stacks = get_held_items_of_type(item_stack.merge_type) - item_stack
+			if(held_stacks.len > 1)
+				// we shuffle incase there are two candidates with the same amount so that it's more organic
+				sortTim(shuffle_inplace(held_stacks), GLOBAL_PROC_REF(cmp_stack_amount_asc))
+			for(var/obj/item/stack/other_stack as anything in held_stacks)
+				if(!item_stack.can_merge(other_stack, inhand = TRUE))
+					continue
+				var/added_count = item_stack.merge(other_stack)
+				if(added_count)
+					to_chat(src, span_notice("You add [added_count] more [other_stack.singular_name]\s to the [other_stack.singular_name] stack."))
+				if(QDELING(item_stack))
 					return TRUE
-			else
-				var/obj/item/stack/inactive_stack = get_inactive_held_item()
-				if (istype(inactive_stack) && inactive_stack.can_merge(item_stack, inhand = TRUE))
-					if (item_stack.merge(inactive_stack))
-						to_chat(usr, span_notice("Your [inactive_stack.name] stack now contains [inactive_stack.get_amount()] [inactive_stack.singular_name]\s."))
-						return TRUE
 
 	if(put_in_active_hand(I, forced, ignore_animation, visuals_only))
 		return TRUE
@@ -579,19 +597,57 @@
 		else if(!disable_warning)
 			to_chat(src, span_warning("You are unable to equip that!"))
 		return FALSE
-	equip_to_slot(W, slot, initial, redraw_mob, indirect_action = indirect_action) //This proc should not ever fail.
+	equip_to_slot(W, slot, initial) //This proc should not ever fail.
 	return TRUE
 
 /**
- * Actually equips an item to a slot (UNSAFE)
+ * # This is an UNSAFE proc. Do not call this unless you know you have to.
+ * Actually equips an item to a slot, bypassing checks or sanity.
  *
- * This is an UNSAFE proc. It merely handles the actual job of equipping. All the checks on
- * whether you can or can't equip need to be done before! Use mob_can_equip() for that task.
- *
- *In most cases you will want to use equip_to_slot_if_possible()
+ * In most cases you will want to use [/mob/proc/equip_to_slot_if_possible] or at the very least call [/obj/item/proc/mob_can_equip] first.
  */
-/mob/proc/equip_to_slot(obj/item/equipping, slot, initial = FALSE, redraw_mob = FALSE, indirect_action = FALSE)
-	return
+/mob/proc/equip_to_slot(obj/item/equipping, slot, initial = FALSE)
+	if(!slot)
+		return
+	if(!istype(equipping))
+		return
+
+	var/update_hands = FALSE
+	var/held_index = get_held_index_of_item(equipping)
+	if(held_index)
+		held_items[held_index] = null
+		update_hands = TRUE
+
+	equipping.pulledby?.stop_pulling()
+	hud_used?.update_inventory_slot(slot)
+
+	for(var/mob/dead/observe as anything in observers)
+		observe.client?.screen -= equipping
+
+	equipping.forceMove(src) //This has to come before has_equipped is called.
+	SET_PLANE_EXPLICIT(equipping, ABOVE_HUD_PLANE, src)
+	equipping.appearance_flags |= NO_CLIENT_COLOR
+
+	// We have to handle this here because put_in_hands also calls has_equipped
+	if(slot == ITEM_SLOT_HANDS)
+		put_in_hands(equipping)
+		update_hands = FALSE // we already called this
+	else if(handle_set_item_in_slot(equipping, slot)) // Should not fail unless an error occurred
+		has_equipped(equipping, slot, initial)
+
+	if(update_hands)
+		update_held_items()
+
+
+/**
+ * # Never call this proc.
+ * ## You may think you have a good reason, but you don't. Call [/mob/proc/equip_to_slot_if_possible] instead.
+ * Handles the work of assigning an item to an item slot. Returns TRUE if an item was successfully put into a slot.
+ */
+/mob/proc/handle_set_item_in_slot(obj/item/equipping, slot)
+	SHOULD_CALL_PARENT(TRUE)
+	PROTECTED_PROC(TRUE)
+	return FALSE
 
 /// This proc is called after an item has been successfully handled and equipped to a slot.
 /mob/proc/has_equipped(obj/item/item, slot, initial = FALSE)
@@ -634,15 +690,14 @@
 	var/slot_priority = W.slot_equipment_priority
 
 	if(!slot_priority)
-		slot_priority = list( \
-			ITEM_SLOT_BACK, ITEM_SLOT_ID,\
-			ITEM_SLOT_ICLOTHING, ITEM_SLOT_OCLOTHING,\
-			ITEM_SLOT_MASK, ITEM_SLOT_HEAD, ITEM_SLOT_NECK,\
-			ITEM_SLOT_FEET, ITEM_SLOT_GLOVES,\
-			ITEM_SLOT_EARS, ITEM_SLOT_EYES,\
-			ITEM_SLOT_BELT, ITEM_SLOT_SUITSTORE,\
-			ITEM_SLOT_LPOCKET, ITEM_SLOT_RPOCKET,\
-			ITEM_SLOT_DEX_STORAGE\
+		slot_priority = list(
+			ITEM_SLOT_BACK, ITEM_SLOT_ID,
+			ITEM_SLOT_ICLOTHING, ITEM_SLOT_OCLOTHING,
+			ITEM_SLOT_MASK, ITEM_SLOT_HEAD, ITEM_SLOT_NECK,
+			ITEM_SLOT_FEET, ITEM_SLOT_GLOVES,
+			ITEM_SLOT_EARS, ITEM_SLOT_EYES,
+			ITEM_SLOT_BELT, ITEM_SLOT_SUITSTORE,
+			ITEM_SLOT_LPOCKET, ITEM_SLOT_RPOCKET,
 		)
 
 	for(var/slot in slot_priority)
@@ -668,7 +723,6 @@
 	var/static/list/equip_priorities = list(
 		ITEM_SLOT_BELT,
 		ITEM_SLOT_BACK,
-		ITEM_SLOT_DEX_STORAGE,
 		ITEM_SLOT_OCLOTHING,
 		ITEM_SLOT_ICLOTHING,
 	)
@@ -715,20 +769,20 @@ GAME_VERB_HIDDEN(/mob, quick_equip, "quick-equip")
 	if(!QDELETED(I))
 		I.equip_to_best_slot(src)
 
-//used in code for items usable by both carbon and drones, this gives the proper back slot for each mob.(defibrillator, backpack watertank, ...)
-/mob/proc/getBackSlot()
-	return ITEM_SLOT_BACK
-
 //Inventory.dm is -kind of- an ok place for this I guess
 
-//This is NOT for dismemberment, as the user still technically has 2 "hands"
-//This is for multi-handed mobs, such as a human with a third limb installed
-//This is a very rare proc to call (besides admin fuckery) so
-//any cost it has isn't a worry
+/// Changes the amount of hands that a mob thinks it can have.
+/// Note that this does not change the amount of hands that it actually has,
+/// Just the amount that it thinks it can hold.
 /mob/proc/change_number_of_hands(amt)
 	if(amt < held_items.len)
-		for(var/i in held_items.len to amt step -1)
+		for(var/i in held_items.len to amt + 1 step -1)
 			dropItemToGround(held_items[i])
+		// Move the active hand onto one of the remaining hands
+		if(amt && active_hand_index > amt)
+			var/fallback_index = min(IS_RIGHT_INDEX(active_hand_index) ? RIGHT_HANDS : LEFT_HANDS, amt)
+			if(!swap_hand(fallback_index, silent = TRUE))
+				active_hand_index = fallback_index
 	held_items.len = amt
 
 	if(!hud_used)

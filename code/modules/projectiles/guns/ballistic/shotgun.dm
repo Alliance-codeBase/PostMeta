@@ -27,7 +27,6 @@
 	tac_reloads = FALSE
 	weapon_weight = WEAPON_HEAVY
 	misfire_probability_cap = 35 // Even if the misfire probability and increment are both zero, we've some shots that may do that.
-
 	pb_knockback = 2
 
 /obj/item/gun/ballistic/shotgun/blow_up(mob/user)
@@ -50,7 +49,10 @@
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/shot/riot
 	sawn_desc = "Come with me if you want to live."
 	can_be_sawn_off = TRUE
-	chambered_attack_block = TRUE // necessary for riot shotgun due to fire_delay and wanting to shoot point blank without accidental melee
+	// necessary for riot shotgun due to fire_delay and wanting to shoot point blank without accidental melee
+	chambered_attack_block = TRUE
+	/// Check if the holder is attempting to slam fire
+	VAR_PRIVATE/slam_fire = FALSE
 
 //component for seclight attachment
 /obj/item/gun/ballistic/shotgun/riot/add_seclight_point()
@@ -59,6 +61,58 @@
 		light_overlay = "flight", \
 		overlay_x = 20, \
 		overlay_y = 11)
+
+/obj/item/gun/ballistic/shotgun/riot/equipped(mob/user, slot, initial)
+	. = ..()
+	if(slot & ITEM_SLOT_HANDS)
+		RegisterSignal(user, COMSIG_KB_MOB_ACTIVATEINHAND_DOWN, PROC_REF(pump_held_down), override = TRUE)
+		RegisterSignal(user, DEACTIVATE_KEYBIND(COMSIG_KB_MOB_ACTIVATEINHAND_DOWN), PROC_REF(pump_released), override = TRUE)
+
+/obj/item/gun/ballistic/shotgun/riot/dropped(mob/user, silent)
+	. = ..()
+	UnregisterSignal(user, list(COMSIG_KB_MOB_ACTIVATEINHAND_DOWN, DEACTIVATE_KEYBIND(COMSIG_KB_MOB_ACTIVATEINHAND_DOWN)))
+	if(slam_fire)
+		fire_delay = initial(fire_delay)
+		slam_fire = FALSE
+
+/obj/item/gun/ballistic/shotgun/riot/proc/pump_held_down(...)
+	SIGNAL_HANDLER
+	if(slam_fire)
+		return
+	slam_fire = TRUE
+	fire_delay = initial(fire_delay) * 0.5
+
+/obj/item/gun/ballistic/shotgun/riot/proc/pump_released(...)
+	SIGNAL_HANDLER
+	if(!slam_fire)
+		return
+	slam_fire = FALSE
+	fire_delay = initial(fire_delay)
+
+/obj/item/gun/ballistic/shotgun/riot/before_firing(atom/target, mob/user)
+	. = ..()
+	if(slam_fire)
+		chambered.variance += 60
+
+/obj/item/gun/ballistic/shotgun/riot/calculate_recoil(mob/living/user, recoil_amount)
+	if(slam_fire)
+		recoil_amount += 0.5
+	return ..()
+
+/obj/item/gun/ballistic/shotgun/riot/shoot_live_shot(mob/living/user)
+	. = ..()
+	if(!.)
+		return
+	if(!slam_fire)
+		return
+	if(user.is_holding(src))
+		if(user.get_stamina_loss() > 80)
+			balloon_alert(user, "too exhausted!")
+			slam_fire = FALSE
+			fire_delay = initial(fire_delay)
+			return
+		user.adjust_stamina_loss(5)
+	rack()
 
 // Pump-Action Grenade Launcher //
 
@@ -91,6 +145,7 @@
 	projectile_damage_multiplier = 1.5
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/shot/com
 	w_class = WEIGHT_CLASS_HUGE
+	pressure_threshold = AMMO_CASING_PRESSURE_EXTREME
 
 //component for seclight attachment
 /obj/item/gun/ballistic/shotgun/automatic/combat/add_seclight_point()
@@ -102,11 +157,12 @@
 
 /obj/item/gun/ballistic/shotgun/automatic/combat/compact
 	name = "compact combat shotgun"
-	desc = "A compact version of the semi automatic combat shotgun. Lower magazine capacity, but more easily carried."
+	desc = "A compact version of the semi automatic combat shotgun. Lower magazine capacity and worse pressure handling, but more easily carried."
 	icon_state = "cshotgunc"
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/shot/com/compact
 	w_class = WEIGHT_CLASS_BULKY
 	weapon_weight = WEAPON_MEDIUM
+	pressure_threshold = AMMO_CASING_PRESSURE_MEDIUM
 
 //component for seclight attachment
 /obj/item/gun/ballistic/shotgun/automatic/combat/compact/add_seclight_point()
@@ -214,6 +270,7 @@
 	internal_magazine = FALSE
 	tac_reloads = TRUE
 	burst_fire_selection = TRUE
+	pressure_threshold = AMMO_CASING_PRESSURE_EXTREME
 	/// The type of secondary magazine for the bulldog
 	var/secondary_magazine_type
 	/// The secondary magazine
@@ -450,7 +507,6 @@
 	worn_icon_state = "donk_musket"
 	desc = "A large-bore boltloading firearm with a classy wooden frame. Cheap, accurate, and easy to maintain. Reload and rack after every shot."
 	semi_auto = TRUE
-	alternative_caliber = CALIBER_50BMG
 	casing_ejector = TRUE
 	bolt_type = BOLT_TYPE_LOCKING
 	bolt_wording = "bolt"

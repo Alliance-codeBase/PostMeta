@@ -157,6 +157,9 @@
 
 	for(var/obj/item/radio/called_radio as anything in radios)
 		called_radio.on_receive_message(data)
+		if(called_radio.runechat_on_receive) // show runechat above this radio
+			for(var/mob/radio_hearer as anything in mob_only_listeners(get_hearers_in_LOS(called_radio.canhear_range, called_radio)))
+				LAZYSET(virt.runechat_anchors, radio_hearer, called_radio)
 	var/list/message_mods = data["mods"]
 
 	var/tts_radio_id = LAZYACCESS(message_mods, MODE_TTS_IDENTIFIER)
@@ -191,6 +194,10 @@
 		SStts.queued_radio_messages[tts_radio_id] = receive_radios
 		SStts.queued_radio_messages_compression[tts_radio_id] = compression
 
+	//MASSMETA EDIT ADDITION BEGIN (blooper)
+	virt.source.say_blooper(message, message_mods, receive, frequency)
+	//MASSMETA EDIT ADDITION END
+
 	// Render the message and have everybody hear it.
 	// Always call this on the virtualspeaker to avoid issues.
 	var/spans = data["spans"]
@@ -201,6 +208,7 @@
 			continue
 		spans -= blacklisted_spans
 		hearer.Hear(virt, language, message, frequency, data["frequency_name"], data["frequency_color"], spans, message_mods, message_range = INFINITY)
+	virt.runechat_anchors = null // runechat is already made
 
 	// This following recording is intended for research and feedback in the use of department radio channels
 	if(length(receive))

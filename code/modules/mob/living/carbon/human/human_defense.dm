@@ -82,7 +82,7 @@
 		return SUCCESSFUL_BLOCK
 
 	var/block_chance_modifier = round(damage / -3)
-	for(var/obj/item/worn_thing as anything in get_equipped_items(INCLUDE_HELD|INCLUDE_PROSTHETICS|INCLUDE_ABSTRACT))
+	for(var/obj/item/worn_thing as anything in get_equipped_items(INCLUDE_PROSTHETICS|INCLUDE_ABSTRACT) | get_active_handset_items())
 		// Things that are supposed to be worn, being held = cannot block
 		if(isclothing(worn_thing))
 			if(is_holding(worn_thing))
@@ -136,10 +136,21 @@
 		target.Knockdown(SHOVE_KNOCKDOWN_HUMAN, daze_amount = 3 SECONDS)
 	if(!HAS_TRAIT(src, TRAIT_BRAWLING_KNOCKDOWN_BLOCKED))
 		Knockdown(SHOVE_KNOCKDOWN_COLLATERAL, daze_amount = 3 SECONDS)
-	target.visible_message(span_danger("[shover] shoves [target.name] into [name]!"),
-		span_userdanger("You're shoved into [name] by [shover]!"), span_hear("You hear aggressive shuffling followed by a loud thud!"), COMBAT_MESSAGE_RANGE, list(shover))
-	to_chat(shover, span_danger("You shove [target.name] into [name]!"))
+	combat_message(
+		attacker = shover,
+		defender = target,
+		to_attacker = "You shove [target] into [src]!",
+		to_defender = "[shover] shoves you into [src]!",
+		to_blind_attacker = "You shove someone into someone else!",
+		to_blind_defender = "You are shoved into someone!",
+		to_viewers = "[shover] shoves [target] into [src]!",
+		to_blind_viewers = "You hear aggressive shuffling followed by a loud thud!",
+		dangerous = TRUE,
+	)
 	log_combat(shover, target, "shoved", addition = "into [name][weapon ? " with [weapon]" : ""]")
+	if(on_fire && fire_stacks >= MOB_BIG_FIRE_STACK_THRESHOLD)
+		target.adjust_fire_stacks(fire_stacks / 2)
+		target.ignite_mob()
 	return COMSIG_LIVING_SHOVE_HANDLED
 
 /mob/living/carbon/human/attack_paw(mob/living/carbon/human/user, list/modifiers)

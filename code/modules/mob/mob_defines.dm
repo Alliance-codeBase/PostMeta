@@ -9,6 +9,7 @@
 /mob
 	density = TRUE
 	layer = MOB_LAYER
+	flags_1 = NAV_IRRELEVANT_1 //Mobs move too much and are really not relevant for navigation
 	abstract_type = /mob
 	animate_movement = SLIDE_STEPS
 	hud_possible = list(ANTAG_HUD)
@@ -140,9 +141,8 @@
 	  * [get_active_held_item()][/mob/proc/get_active_held_item] instead, because OOP
 	  */
 	VAR_PROTECTED/list/held_items = list()
-	///How many hands this mob has by default, which we divide by to know what y offset to give open inventories.
-	var/default_hand_amount = 2
-
+	/// How many hands this mob has per hand "set"
+	var/hands_per_handset = 2
 	//HUD things
 
 	/// Storage component (for mob inventory)
@@ -188,9 +188,9 @@
 	var/list/alerts = list()
 	var/list/screens = list()
 	/// Assoc list of client_colour datum -> source it came from
-	var/list/client_colours = list()
+	var/list/client_colours
 	/// List of filter names used in the past client color update for cleanup
-	var/list/color_filter_store = list()
+	var/list/color_filter_store
 	var/datum/hud/hud_type = /datum/hud
 
 	var/datum/focus //What receives our keyboard inputs. src by default

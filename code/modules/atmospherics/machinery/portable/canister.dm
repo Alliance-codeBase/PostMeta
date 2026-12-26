@@ -85,6 +85,10 @@
 		playsound(src, 'sound/machines/compiler/compiler-failure.ogg', 50, TRUE)
 		return
 
+/obj/machinery/portable_atmospherics/canister/attack_self_tk(mob/user)
+	if(attack_hand(user))
+		return ITEM_INTERACT_BLOCKING
+
 /obj/machinery/portable_atmospherics/canister/emp_act(severity)
 	. = ..()
 	if(. & EMP_PROTECT_SELF)
@@ -693,7 +697,7 @@
 
 			var/datum/greyscale_modify_menu/menu = new(
 				src, usr, list("[initial_config]"), CALLBACK(src, PROC_REF(recolor)),
-				starting_icon_state = initial(post_init_icon_state) || initial(icon_state),
+				starting_icon_state = INITIAL_ICON_STATE(src),
 				starting_config = initial_config,
 				starting_colors = initial(greyscale_colors)
 			)

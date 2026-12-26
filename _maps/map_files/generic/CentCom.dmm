@@ -1184,10 +1184,7 @@
 /obj/structure/flora/bush/lavendergrass/style_random,
 /obj/structure/flora/bush/ferny/style_random,
 /obj/machinery/light/floor,
-/turf/open/floor/iron{
-	icon_state = "asteroid5";
-	name = "plating"
-	},
+/turf/open/misc/asteroid,
 /area/centcom/central_command_areas/courtroom)
 "dG" = (
 /obj/structure/table/wood,
@@ -1801,13 +1798,6 @@
 /obj/structure/sign/warning/electric_shock/directional/east,
 /turf/open/floor/iron/smooth_large,
 /area/centcom/central_command_areas/evacuation/ship)
-"fR" = (
-/obj/item/food/egg/rainbow{
-	desc = "I bet you think you're pretty clever... well you are.";
-	name = "easter egg"
-	},
-/turf/open/space/basic,
-/area/space)
 "fS" = (
 /obj/item/kirbyplants/organic/plant22,
 /obj/effect/turf_decal/tile/green{
@@ -3021,7 +3011,7 @@
 /area/centcom/tdome/administration)
 "jN" = (
 /turf/cordon,
-/area/centcom/central_command_areas/supply)
+/area/misc/cordon)
 "jO" = (
 /obj/machinery/vending/cola,
 /turf/open/floor/iron,
@@ -5170,11 +5160,7 @@
 /obj/structure/flora/bush/sparsegrass/style_random,
 /obj/structure/flora/bush/grassy/style_random,
 /obj/structure/flora/bush/ferny/style_random,
-/turf/open/floor/iron{
-	dir = 6;
-	icon_state = "asteroid8";
-	name = "sand"
-	},
+/turf/open/misc/asteroid,
 /area/centcom/central_command_areas/courtroom)
 "qY" = (
 /obj/effect/turf_decal/tile/neutral/fourcorners,
@@ -6211,7 +6197,7 @@
 /obj/structure/lattice,
 /obj/structure/sign/warning/docking/directional/south,
 /turf/open/floor/fakespace,
-/area/centcom/central_command_areas/supply)
+/area/misc/cordon)
 "ut" = (
 /obj/docking_port/stationary{
 	dir = 8;
@@ -7095,7 +7081,7 @@
 /area/centcom/tdome/administration)
 "xs" = (
 /turf/open/floor/fakespace,
-/area/centcom/central_command_areas/supply)
+/area/misc/cordon)
 "xt" = (
 /obj/structure/flora/bush/sparsegrass/style_random,
 /obj/structure/flora/bush/flowers_br/style_random,
@@ -8258,7 +8244,7 @@
 "Bd" = (
 /obj/structure/lattice/catwalk,
 /turf/open/floor/fakespace,
-/area/centcom/central_command_areas/supply)
+/area/misc/cordon)
 "Bf" = (
 /obj/machinery/door/airlock/centcom{
 	name = "CentCom Test Chamber"
@@ -9427,11 +9413,7 @@
 /obj/structure/flora/bush/grassy/style_random,
 /obj/structure/flora/bush/ferny/style_random,
 /obj/machinery/light/floor,
-/turf/open/floor/iron{
-	dir = 6;
-	icon_state = "asteroid8";
-	name = "sand"
-	},
+/turf/open/misc/asteroid,
 /area/centcom/central_command_areas/courtroom)
 "EQ" = (
 /obj/structure/cable,
@@ -9901,7 +9883,7 @@
 /obj/structure/lattice/catwalk,
 /obj/structure/marker_beacon/bronze,
 /turf/open/floor/fakespace,
-/area/centcom/central_command_areas/supply)
+/area/misc/cordon)
 "GF" = (
 /obj/structure/flora/bush/lavendergrass/style_random,
 /obj/structure/flora/bush/sparsegrass/style_random,
@@ -10459,7 +10441,7 @@
 "It" = (
 /obj/structure/sign/warning/directional/west,
 /turf/open/floor/fakespace,
-/area/centcom/central_command_areas/supply)
+/area/misc/cordon)
 "Iv" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 8
@@ -14816,7 +14798,7 @@
 "Ws" = (
 /obj/structure/sign/warning/directional/east,
 /turf/open/floor/fakespace,
-/area/centcom/central_command_areas/supply)
+/area/misc/cordon)
 "Wt" = (
 /obj/effect/turf_decal/tile/yellow/fourcorners,
 /turf/open/floor/iron,
@@ -15186,7 +15168,7 @@
 "XI" = (
 /obj/structure/lattice,
 /turf/open/floor/fakespace,
-/area/centcom/central_command_areas/supply)
+/area/misc/cordon)
 "XJ" = (
 /obj/structure/flora/bush/lavendergrass/style_random,
 /obj/structure/flora/bush/sparsegrass/style_random,
@@ -16114,20 +16096,20 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
+jN
+xs
+xs
+xs
+xs
+xs
+xs
+xs
+xs
+xs
+xs
+xs
+xs
+xs
 "}
 (2,1,1) = {"
 TJ
@@ -16371,8 +16353,8 @@ aa
 aa
 aa
 aa
-aa
-aa
+jN
+xs
 LV
 LV
 LV
@@ -16384,7 +16366,7 @@ LV
 LV
 LV
 LV
-aa
+xs
 "}
 (3,1,1) = {"
 TJ
@@ -16628,8 +16610,8 @@ aa
 aa
 aa
 aa
-aa
-aa
+jN
+xs
 LV
 LW
 LW
@@ -16641,7 +16623,7 @@ LW
 LW
 LW
 LV
-aa
+xs
 "}
 (4,1,1) = {"
 TJ
@@ -16885,8 +16867,8 @@ aa
 aa
 aa
 aa
-aa
-aa
+jN
+xs
 LV
 LW
 zi
@@ -16898,7 +16880,7 @@ zi
 zi
 LW
 LV
-aa
+xs
 "}
 (5,1,1) = {"
 TJ
@@ -17142,8 +17124,8 @@ aa
 aa
 aa
 aa
-aa
-aa
+jN
+xs
 LV
 LW
 zi
@@ -17155,7 +17137,7 @@ zi
 zi
 LW
 LV
-aa
+xs
 "}
 (6,1,1) = {"
 TJ
@@ -17399,8 +17381,8 @@ aa
 aa
 aa
 aa
-aa
-aa
+jN
+xs
 LV
 LW
 zi
@@ -17412,7 +17394,7 @@ zi
 zi
 LW
 LV
-aa
+xs
 "}
 (7,1,1) = {"
 TJ
@@ -17656,8 +17638,8 @@ aa
 aa
 aa
 aa
-aa
-aa
+jN
+xs
 LV
 LW
 ik
@@ -17669,7 +17651,7 @@ ik
 ik
 LW
 LV
-aa
+xs
 "}
 (8,1,1) = {"
 TJ
@@ -17913,8 +17895,8 @@ aa
 aa
 aa
 aa
-aa
-aa
+jN
+xs
 LV
 LW
 zi
@@ -17926,7 +17908,7 @@ ik
 ik
 LW
 LV
-aa
+xs
 "}
 (9,1,1) = {"
 TJ
@@ -18170,8 +18152,8 @@ aa
 aa
 aa
 aa
-aa
-aa
+jN
+xs
 LV
 LX
 zi
@@ -18183,7 +18165,7 @@ ZE
 FM
 LW
 LV
-aa
+xs
 "}
 (10,1,1) = {"
 TJ
@@ -18427,8 +18409,8 @@ aa
 aa
 aa
 aa
-aa
-aa
+jN
+xs
 LV
 LW
 zi
@@ -18440,7 +18422,7 @@ ik
 ik
 LW
 LV
-aa
+xs
 "}
 (11,1,1) = {"
 TJ
@@ -18684,8 +18666,8 @@ aa
 aa
 aa
 aa
-aa
-aa
+jN
+xs
 LV
 LW
 ik
@@ -18697,7 +18679,7 @@ ik
 ik
 LW
 LV
-aa
+xs
 "}
 (12,1,1) = {"
 TJ
@@ -18941,8 +18923,8 @@ aa
 aa
 aa
 aa
-aa
-aa
+jN
+xs
 LV
 LW
 zi
@@ -18954,7 +18936,7 @@ zi
 zi
 LW
 LV
-aa
+xs
 "}
 (13,1,1) = {"
 TJ
@@ -19198,8 +19180,8 @@ aa
 aa
 aa
 aa
-aa
-aa
+jN
+xs
 LV
 LW
 zi
@@ -19211,7 +19193,7 @@ zi
 zi
 LW
 LV
-aa
+xs
 "}
 (14,1,1) = {"
 TJ
@@ -19455,8 +19437,8 @@ aa
 aa
 aa
 aa
-aa
-aa
+jN
+xs
 LV
 LW
 zi
@@ -19468,7 +19450,7 @@ zi
 zi
 LW
 LV
-aa
+xs
 "}
 (15,1,1) = {"
 TJ
@@ -19712,8 +19694,8 @@ aa
 aa
 aa
 aa
-aa
-aa
+jN
+xs
 LV
 LW
 LW
@@ -19725,7 +19707,7 @@ LW
 LW
 LW
 LV
-aa
+xs
 "}
 (16,1,1) = {"
 TJ
@@ -19969,8 +19951,8 @@ aa
 aa
 aa
 aa
-aa
-aa
+jN
+xs
 LV
 LV
 LV
@@ -19982,7 +19964,7 @@ LV
 LV
 LV
 LV
-aa
+xs
 "}
 (17,1,1) = {"
 TJ
@@ -20226,20 +20208,20 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-fR
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
+jN
+xs
+xs
+xs
+xs
+xs
+xs
+xs
+xs
+xs
+xs
+xs
+xs
+xs
 "}
 (18,1,1) = {"
 aa
@@ -20483,20 +20465,20 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
+jN
+jN
+jN
+jN
+jN
+jN
+jN
+jN
+jN
+jN
+jN
+jN
+jN
+jN
 "}
 (19,1,1) = {"
 aa
@@ -22749,9 +22731,9 @@ jN
 jN
 jN
 jN
-aa
-aa
-aa
+jN
+jN
+jN
 aa
 aa
 aa
@@ -23005,10 +22987,10 @@ xs
 xs
 xs
 xs
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -23262,10 +23244,10 @@ xs
 xs
 xs
 xs
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -23519,10 +23501,10 @@ xs
 xs
 xs
 xs
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -23776,10 +23758,10 @@ xs
 xs
 xs
 xs
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -24033,10 +24015,10 @@ xs
 xs
 xs
 xs
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -24290,10 +24272,10 @@ iF
 iF
 iF
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -24547,10 +24529,10 @@ sT
 sT
 sT
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -24804,10 +24786,10 @@ sT
 sT
 sT
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -25061,10 +25043,10 @@ sT
 sT
 uT
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -25318,10 +25300,10 @@ sT
 sT
 sT
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -25575,10 +25557,10 @@ sT
 sT
 sT
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -25832,10 +25814,10 @@ sT
 sT
 sT
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -26089,10 +26071,10 @@ sT
 sT
 sT
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -26346,10 +26328,10 @@ sT
 sT
 uT
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -26603,10 +26585,10 @@ sT
 sT
 sT
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -26860,10 +26842,10 @@ sT
 sT
 sT
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -27117,10 +27099,10 @@ Dl
 FQ
 sT
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -27374,10 +27356,10 @@ je
 UL
 oJ
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -27631,10 +27613,10 @@ FD
 ha
 KI
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -27888,10 +27870,10 @@ SY
 zp
 oJ
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -28145,10 +28127,10 @@ Dl
 FQ
 sT
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -28402,10 +28384,10 @@ sT
 sT
 sT
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -28659,10 +28641,10 @@ sT
 sT
 sT
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -28916,10 +28898,10 @@ sT
 sT
 uT
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -29173,10 +29155,10 @@ sT
 sT
 sT
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -29430,10 +29412,10 @@ sT
 sT
 sT
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -29687,10 +29669,10 @@ sT
 sT
 sT
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -29944,10 +29926,10 @@ sT
 sT
 sT
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -30201,10 +30183,10 @@ sT
 sT
 uT
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -30458,10 +30440,10 @@ sT
 sT
 sT
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -30715,10 +30697,10 @@ sT
 sT
 sT
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -30972,10 +30954,10 @@ iF
 iF
 iF
 iF
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -31229,10 +31211,10 @@ xs
 xs
 xs
 xs
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -31486,10 +31468,10 @@ xs
 xs
 xs
 xs
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -31743,10 +31725,10 @@ xs
 xs
 xs
 xs
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -32000,10 +31982,10 @@ xs
 xs
 xs
 xs
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -32257,10 +32239,10 @@ xs
 xs
 xs
 xs
+xs
+xs
+xs
 jN
-aa
-aa
-aa
 aa
 aa
 aa
@@ -32515,9 +32497,9 @@ jN
 jN
 jN
 jN
-aa
-aa
-aa
+jN
+jN
+jN
 aa
 aa
 aa

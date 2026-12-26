@@ -47,8 +47,8 @@
 
 	INVOKE_ASYNC(owner, TYPE_PROC_REF(/mob, emote), "spin")
 	owner.visible_message(
-		span_warning("[owner] instinctively dodges [the_attack] from [hit_by]!"),
-		span_warning("You instinctively dodge out of the way of [the_attack] from [hit_by]!"),
+		span_attack_blocked("[owner] instinctively dodges [the_attack] from [hit_by]!"),
+		span_attack_blocked("You instinctively dodge out of the way of [the_attack] from [hit_by]!"),
 		vision_distance = COMBAT_MESSAGE_RANGE,
 	)
 	owner.add_movespeed_modifier(/datum/movespeed_modifier/stoat_dodge)
@@ -152,7 +152,7 @@
 	say_mod = "chirps"
 	modifies_speech = TRUE
 	icon = 'icons/map_icons/items/_item.dmi'
-	icon_state = "/obj/item/organ/tongue/rat"
+	icon_state = "/obj/item/organ/tongue/mouse"
 	post_init_icon_state = "tongue"
 	greyscale_config = /datum/greyscale_config/mutant_organ
 	greyscale_colors = STOAT_COLORS

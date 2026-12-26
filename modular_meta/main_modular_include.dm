@@ -40,6 +40,7 @@
 #include "features\copytech\includes.dm"
 #include "features\cargo_extended\includes.dm"
 #include "features\not_enough_decor\includes.dm"
+#include "features\not_enough_jobs\includes.dm"
 #include "features\mod_vend\includes.dm"
 #include "features\roundstart_shell\includes.dm"
 #include "features\security_extended\includes.dm"
@@ -51,11 +52,12 @@
 #include "features\jukeboxes_to_bartender\includes.dm"
 #include "features\bot_topic\includes.dm"
 #include "features\metacoins\includes.dm"
+#include "features\supporter\includes.dm"
 #include "features\spaceman_races\includes.dm"
 #include "features\ntts-nd-tg-tts\includes.dm"
 #include "features\meta_redesign\includes.dm"
 #include "features\holidays\includes.dm"
-#include "features\jukeboxes_music\code\music.dm"
+#include "features\jukeboxes_music\include.dm"
 #include "features\mentors\includes.dm"
 #include "features\arcades\includes.dm"
 #include "features\progressive_traitor\includes.dm"
@@ -63,7 +65,9 @@
 #include "features\explosives_ban\includes.dm"
 #include "features\unmanned_vechicle\includes.dm"
 #include "features\title_screenz\includes.dm"
+#include "features\blooper\includes.dm"
 #include "features\_code_helpers\includes.dm"
+#include "features\hemag\includes.dm"
 
 /* --- Reverts --- */
 
@@ -77,6 +81,8 @@
 #include "reverts\nanomed\includes.dm"
 #include "reverts\satchels_back\includes.dm"
 #include "reverts\d_sword\includes.dm"
+#include "reverts\krav_maga\includes.dm"
+#include "reverts\kitsune\includes.dm"
 
 /* --- Tweaks --- */
 

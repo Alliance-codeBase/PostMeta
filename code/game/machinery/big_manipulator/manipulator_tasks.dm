@@ -160,6 +160,9 @@
 			if(skip_anchored && thing.anchored)
 				continue
 
+			if(HAS_TRAIT(thing, TRAIT_UNDERFLOOR))
+				continue
+
 			if(isliving(thing))
 				var/mob/living/living_mob = thing
 				if(living_mob.stat == DEAD)
@@ -491,7 +494,12 @@
 		new /datum/manipulator_priority/interact/with_items,
 		new /datum/manipulator_priority/interact/with_turf,
 	)
+	//MASSMETA EDIT CHANGE BEGIN (parts_tier_5)
+	/* ORIGINAL
 	if(manipulator_tier == 4)
+	*/
+	if(manipulator_tier >= 4)
+	//MASSMETA EDIT CHANGE END
 		priorities += new /datum/manipulator_priority/interact/with_vehicles
 	return priorities
 
@@ -534,7 +542,12 @@
 		new /datum/manipulator_priority/interact/with_items,
 		new /datum/manipulator_priority/interact/with_turf,
 	)
+	//MASSMETA EDIT CHANGE BEGIN (parts_tier_5)
+	/* ORIGINAL
 	if(manipulator_tier == 4)
+	*/
+	if(manipulator_tier >= 4)
+	//MASSMETA EDIT CHANGE END
 		priorities += new /datum/manipulator_priority/interact/with_vehicles
 	return priorities
 

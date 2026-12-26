@@ -242,7 +242,11 @@
 	if(has_sensor == BROKEN_SENSORS || has_sensor == NO_SENSORS)
 		return
 
-	visible_message(span_warning("[src]'s medical sensors short out!"), blind_message = span_warning("The [src] makes an electronic sizzling sound!"), vision_distance = COMBAT_MESSAGE_RANGE)
+	visible_message(
+		span_grey("[src]'s medical sensors short out!"),
+		blind_message = span_hear("You hear an electronic sizzling sound!"),
+		vision_distance = COMBAT_MESSAGE_RANGE,
+	)
 	set_has_sensor(BROKEN_SENSORS)
 	sensor_malfunction()
 
@@ -323,7 +327,11 @@
 
 	set_sensor_mode(pick(SENSOR_OFF, SENSOR_OFF, SENSOR_OFF, SENSOR_LIVING, SENSOR_LIVING, SENSOR_VITALS, SENSOR_VITALS, SENSOR_COORDS))
 	playsound(source = src, soundin = 'sound/effects/sparks/sparks3.ogg', vol = 75, vary = TRUE, extrarange = SHORT_RANGE_SOUND_EXTRARANGE, ignore_walls = FALSE)
-	visible_message(span_warning("The [src]'s medical sensors flash and change rapidly!"), blind_message = span_warning("The [src] makes an electronic sizzling sound!"), vision_distance = COMBAT_MESSAGE_RANGE)
+	visible_message(
+		span_grey("The [src]'s medical sensors flash and change rapidly!"),
+		blind_message = span_hear("You hear an electronic sizzling sound!"),
+		vision_distance = COMBAT_MESSAGE_RANGE
+	)
 
 /**
  * Called by medical scanners a simple summary of the status
@@ -556,14 +564,11 @@ GAME_VERB_SRC(/obj/item/clothing/under, jumpsuit_adjust, usr, "Adjust Jumpsuit S
 /obj/item/clothing/under/proc/adjust_to_normal()
 	adjusted = NORMAL_STYLE
 	female_sprite_flags = initial(female_sprite_flags)
-	if(!alt_covers_chest)
-		body_parts_covered |= CHEST
-		body_parts_covered |= ARMS
-	if(LAZYLEN(damage_by_parts))
+	if(alt_covers_chest && LAZYLEN(damage_by_parts))
 		// ugly check to make sure we don't reenable protection on a disabled part
 		for(var/zone in list(BODY_ZONE_CHEST, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM))
-			if(damage_by_parts[zone] > limb_integrity)
-				body_parts_covered &= body_zone2cover_flags(zone)
+			if(LAZYACCESS(damage_by_parts, zone) <= limb_integrity)
+				add_bodypart_coverage(body_zone2cover_flags(zone))
 
 /// Helper to adjust to alt jumpsuit state
 /obj/item/clothing/under/proc/adjust_to_alt()
@@ -571,8 +576,7 @@ GAME_VERB_SRC(/obj/item/clothing/under, jumpsuit_adjust, usr, "Adjust Jumpsuit S
 	if(!(female_sprite_flags & FEMALE_UNIFORM_TOP_ONLY))
 		female_sprite_flags = NO_FEMALE_UNIFORM
 	if(!alt_covers_chest) // for the special snowflake suits that expose the chest when adjusted (and also the arms, realistically)
-		body_parts_covered &= ~CHEST
-		body_parts_covered &= ~ARMS
+		remove_bodypart_coverage(CHEST | ARMS)
 
 /obj/item/clothing/under/can_use(mob/user)
 	if(ismob(user) && !user.can_perform_action(src, NEED_DEXTERITY|NEED_HANDS|ALLOW_RESTING))

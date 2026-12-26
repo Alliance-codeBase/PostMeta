@@ -359,7 +359,7 @@
 
 // sliceable into 4xtempehslices
 /obj/item/food/tempeh/make_processable()
-	AddElement(/datum/element/processable, TOOL_KNIFE, /obj/item/food/tempehslice, 4, 5 SECONDS, table_required = TRUE, screentip_verb = "Slice", sound_to_play = SFX_KNIFE_SLICE)
+	AddElement(/datum/element/processable, TOOL_KNIFE, /obj/item/food/tempehslice, 4, 5 SECONDS, table_required = TRUE, screentip_verb = "Slice", sound_to_play = /datum/sound_effect/knife_slice)
 
 //add an icon for slices
 /obj/item/food/tempehslice
@@ -485,7 +485,7 @@
 	AddComponent(/datum/component/grillable, meatball_type, rand(30 SECONDS, 40 SECONDS), TRUE)
 
 /obj/item/food/raw_meatball/make_processable()
-	AddElement(/datum/element/processable, TOOL_ROLLINGPIN, patty_type, 1, table_required = TRUE, screentip_verb = "Flatten", sound_to_play = SFX_ROLLING_PIN_ROLLING)
+	AddElement(/datum/element/processable, TOOL_ROLLINGPIN, patty_type, 1, table_required = TRUE, screentip_verb = "Flatten", sound_to_play = /datum/sound_effect/rolling_pin_rolling)
 
 /obj/item/food/raw_meatball/human
 	name = "strange raw meatball"
@@ -658,8 +658,8 @@
 	custom_materials = list(/datum/material/meat = MEATSLAB_MATERIAL_AMOUNT)
 
 /obj/item/food/sausage/make_processable()
-	AddElement(/datum/element/processable, TOOL_KNIFE, /obj/item/food/salami, 6, 3 SECONDS, table_required = TRUE,  screentip_verb = "Slice", sound_to_play = SFX_KNIFE_SLICE)
-	AddElement(/datum/element/processable, TOOL_KNIFE, /obj/item/food/sausage/american, 1, 3 SECONDS, table_required = TRUE,  screentip_verb = "Slice", sound_to_play = SFX_KNIFE_SLICE)
+	AddElement(/datum/element/processable, TOOL_KNIFE, /obj/item/food/salami, 6, 3 SECONDS, table_required = TRUE,  screentip_verb = "Slice", sound_to_play = /datum/sound_effect/knife_slice)
+	AddElement(/datum/element/processable, TOOL_KNIFE, /obj/item/food/sausage/american, 1, 3 SECONDS, table_required = TRUE,  screentip_verb = "Slice", sound_to_play = /datum/sound_effect/knife_slice)
 
 /obj/item/food/sausage/american
 	name = "american sausage"
@@ -1295,6 +1295,41 @@
 	w_class = WEIGHT_CLASS_SMALL
 	crafting_complexity = FOOD_COMPLEXITY_4
 	custom_materials = list(/datum/material/meat = MEATSLAB_MATERIAL_AMOUNT / 2)
+
+/obj/item/food/raw_turkey
+	name = "raw turkey"
+	desc = "A whole plucked turkey, ready for the oven!"
+	icon = 'icons/mob/simple/turkey.dmi'
+	icon_state = "turkey_butchered"
+	food_reagents = list(
+		/datum/reagent/consumable/nutriment/protein = 30,
+		/datum/reagent/consumable/nutriment/fat = 10,
+	)
+	tastes = list("raw turkey" = 1)
+	foodtypes = MEAT | RAW
+	w_class = WEIGHT_CLASS_NORMAL
+	crafting_complexity = FOOD_COMPLEXITY_1
+	custom_materials = list(/datum/material/meat = MEATSLAB_MATERIAL_AMOUNT * 4)
+	starting_reagent_purity = 1
+
+/obj/item/food/raw_turkey/make_bakeable()
+	AddComponent(/datum/component/bakeable, /obj/item/food/roast_turkey, rand(40 SECONDS, 50 SECONDS), TRUE, TRUE)
+
+/obj/item/food/roast_turkey
+	name = "roast turkey"
+	desc = "A perfectly cooked turkey, looking juicy and ready to eat."
+	icon = 'icons/mob/simple/turkey.dmi'
+	icon_state = "turkey_roasted"
+	food_reagents = list(
+		/datum/reagent/consumable/nutriment/protein = 30,
+		/datum/reagent/consumable/nutriment/fat = 10,
+		/datum/reagent/consumable/nutriment/vitamin = 5,
+	)
+	tastes = list("roast turkey" = 3, "crispy skin" = 1)
+	foodtypes = MEAT
+	w_class = WEIGHT_CLASS_NORMAL
+	crafting_complexity = FOOD_COMPLEXITY_2
+	custom_materials = list(/datum/material/meat = MEATSLAB_MATERIAL_AMOUNT * 4)
 
 /obj/item/food/wendigo_feast
 	trash_type = /obj/item/wendigo_skull

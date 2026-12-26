@@ -84,9 +84,14 @@
 	add_to_all_human_data_huds()
 
 /mob/living/carbon/human/reset_perspective(atom/new_eye, force_reset = FALSE)
-	if(dna?.species?.prevent_perspective_change && !force_reset) // This is in case a species needs to prevent perspective changes in certain cases, like Dullahans preventing perspective changes when they're looking through their head.
-		update_fullscreen()
-		return
+	if(!force_reset)
+		return ..()
+
+	var/potential_perspective_list = list()
+	var/result = SEND_SIGNAL(src, COMSIG_HUMAN_FORCED_PERSPECTIVE_MANAGEMENT, potential_perspective_list, new_eye, force_reset)
+	if(result & COMSIG_UPDATE_NEW_PERSPECTIVE)
+		return ..(potential_perspective_list[1])
+
 	return ..()
 
 /mob/living/carbon/human/Topic(href, href_list)
@@ -131,7 +136,7 @@
 			var/obj/item/card/id/advanced/advancedID = id
 			id_job = advancedID.trim_assignment_override || id_job
 
-		var/id_examine = span_slightly_larger(separator_hr("This is <em>[src]'s ID card</em>."))
+		var/id_examine = ""
 		id_examine += "<div class='img_by_text_container'>"
 		id_examine += "[id_icon]"
 		id_examine += "<div class='img_text'>"
@@ -146,7 +151,7 @@
 		id_examine += "</div>" // container
 		id_examine += "</div>" // text
 
-		to_chat(viewer, boxed_message(span_info(id_examine)))
+		to_chat(viewer, fieldset_block("This is <em>[src]'s ID card</em>.", span_info(id_examine), "boxed_message"))
 
 ///////HUDs///////
 	if(href_list["hud"])
