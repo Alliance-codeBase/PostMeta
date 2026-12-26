@@ -84,8 +84,14 @@
 	if (!istype(ghost))
 		return
 
+	//MASSMETA EDIT CHANGE BEGIN (metacoins)
+	/* ORIGINAL
 	if (!client.is_content_unlocked())
 		return
+	*/
+	if (!client.owns_ghost_form(value))
+		return
+	//MASSMETA EDIT CHANGE END
 
 	ghost.update_icon(ALL, value)
 

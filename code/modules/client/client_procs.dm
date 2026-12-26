@@ -289,6 +289,9 @@ GLOBAL_LIST_INIT(unrecommended_builds, list(
 	GLOB.ahelp_tickets.ClientLogin(src)
 	GLOB.interviews.client_login(src)
 	GLOB.requests.client_login(src)
+	//MASSMETA EDIT ADDITION BEGIN (metacoins)
+	load_metacoin_purchases()
+	//MASSMETA EDIT ADDITION END
 	//preferences datum - also holds some persistent data for the client (because we may as well keep these datums to a minimum)
 	prefs = GLOB.preferences_datums[ckey]
 	if(prefs)

@@ -8,6 +8,7 @@
 #include "code\items\preround_weaponcrafting.dm"
 #include "code\items\preround_skillchips.dm"
 #include "code\items\persistent.dm"
+#include "code\items\persistent_perks.dm"
 #include "code\metacoin.dm"
 #include "code\station_goals.dm"
 #include "code\capture.dm"
