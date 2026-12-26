@@ -5,6 +5,7 @@
 		/obj/item/mod/module/flashlight,
 		/obj/item/mod/module/health_analyzer,
 		/obj/item/mod/module/quick_carry/advanced,
+		/obj/item/mod/module/criminalcapture,
 	)
 
 /obj/item/clothing/head/mod/secmed
