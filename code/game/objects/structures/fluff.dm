@@ -366,3 +366,37 @@
 	icon_state = "wallsign"
 
 MAPPING_DIRECTIONAL_HELPERS(/obj/structure/fluff/wallsign, 32)
+
+/obj/structure/fluff/tinsel
+	name = "fluff tinsel"
+	desc = "Vibes a snowy night at New Year."
+	density = FALSE
+	icon_state = "tinsel"
+	layer = ABOVE_WINDOW_LAYER
+
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/fluff/tinsel, 32)
+
+/obj/structure/fluff/tinsel/red
+	color = "#fa2a2a"
+
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/fluff/tinsel/red, 32)
+
+/obj/structure/fluff/tinsel/yellow
+	color = "#fae52a"
+
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/fluff/tinsel/yellow, 32)
+
+/obj/structure/fluff/tinsel/green
+	color = "#2afa3f"
+
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/fluff/tinsel/green, 32)
+
+/obj/structure/fluff/tinsel/blue
+	color = "#2a70fa"
+
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/fluff/tinsel/blue, 32)
+
+/obj/structure/fluff/tinsel/pink
+	color = "#fa2aaa"
+
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/fluff/tinsel/pink, 32)

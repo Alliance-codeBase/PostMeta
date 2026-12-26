@@ -476,7 +476,7 @@
 	. += tileable_appearance()
 
 /atom/movable/screen/parallax_layer/planet
-	icon_state = "planet"
+	icon_state = "icemoon"
 	blend_mode = BLEND_OVERLAY
 	absolute = TRUE //Status of separation
 	speed = 3
