@@ -1184,10 +1184,7 @@
 /obj/structure/flora/bush/lavendergrass/style_random,
 /obj/structure/flora/bush/ferny/style_random,
 /obj/machinery/light/floor,
-/turf/open/floor/iron{
-	icon_state = "asteroid5";
-	name = "plating"
-	},
+/turf/open/misc/asteroid,
 /area/centcom/central_command_areas/courtroom)
 "dG" = (
 /obj/structure/table/wood,
@@ -5163,11 +5160,7 @@
 /obj/structure/flora/bush/sparsegrass/style_random,
 /obj/structure/flora/bush/grassy/style_random,
 /obj/structure/flora/bush/ferny/style_random,
-/turf/open/floor/iron{
-	dir = 6;
-	icon_state = "asteroid8";
-	name = "sand"
-	},
+/turf/open/misc/asteroid,
 /area/centcom/central_command_areas/courtroom)
 "qY" = (
 /obj/effect/turf_decal/tile/neutral/fourcorners,
@@ -9420,11 +9413,7 @@
 /obj/structure/flora/bush/grassy/style_random,
 /obj/structure/flora/bush/ferny/style_random,
 /obj/machinery/light/floor,
-/turf/open/floor/iron{
-	dir = 6;
-	icon_state = "asteroid8";
-	name = "sand"
-	},
+/turf/open/misc/asteroid,
 /area/centcom/central_command_areas/courtroom)
 "EQ" = (
 /obj/structure/cable,
