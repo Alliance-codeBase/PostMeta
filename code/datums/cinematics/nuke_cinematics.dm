@@ -104,6 +104,8 @@
 	play_cinematic_sound(sound('sound/effects/explosion/explosion_distant.ogg'))
 
 
+// TODO: make two separate procs calculate stats and show stats; show stats should have a parameter that should define
+// which data are we showing; if there's no data, then we must show placeholders
 /datum/cinematic/nuke/proc/show_statistics()
 	var/atom/movable/screen/prog_bar = new()
 	prog_bar.maptext_width = 480
@@ -132,44 +134,55 @@
 	screen.vis_contents += prog_bar
 
 
-/*
-
-sound/machines/radar-ping.ogg
-*/
-// REMINDER CHECK FOR NULLS IF THERE ARE NO OPERATIVES!!!
-
-	var/list/roundend_data = gather_roundend_feedback()
+	var/list/roundend_data = SSticker.popcount
+	var/datum/station_state/end_state = roundend_data["end_state"]
 
 	//some nukies stats
 	var/operative_minds = get_antag_minds(/datum/antagonist/nukeop)
 	var/total_operatives = length(operative_minds)
 	var/dead_operatives = 0
-	var/syndie_expenses = 0
+	var/syndie_expenses = 0 // in telecrystals
+	var/syndie_expenses_cr = 0 // in actual money
 
 	for(var/operative_mind in operative_minds)
-		if(mind.current.stat == DEAD)
+		if(!operative_mind.current || operative_mind.current.stat == DEAD)
 			dead_operatives++
 
-	// count the expenses
-
+	var/datum/uplink_purchase_log/purchases = LAZYACCESS(GLOB.uplink_purchase_logs_by_key, operative_mind.key)
+	if(purchases)
+		syndie_expenses += purchases.total_spent
 
 	// Some Nanotrasen stats
 	var/total_crew = length(get_crewmember_minds())
 	var/missing_in_action = roundend_data[POPCOUNT_SURVIVORS] - roundend_data[POPCOUNT_ESCAPEES]
-	var/killed_in_action = roundend_data[POPCOUNT_ESCAPEES] - total_crew
+	var/killed_in_action = total_crew - roundend_data[POPCOUNT_SURVIVORS]
+	var/escapees = roundend_data[POPCOUNT_ESCAPEES]
+	var/credits_lost_per_crew = PAYCHECK_CREW * 100 // 5 000 cr. per one crewmember
+	var/human_resource_losses = credits_lost_per_crew * killed_in_action
+	var/infrastructure_losses = 0
+	// all numbers in credits
+	infrastructure_losses += max(0, GLOB.start_state.floor - end_state.floor) * 2.5
+	infrastructure_losses += max(0, GLOB.start_state.wall - end_state.wall) * 20
+	infrastructure_losses += max(0, GLOB.start_state.r_wall - end_state.r_wall) * 15
+	infrastructure_losses += max(0, GLOB.start_state.window - end_state.window) * 10
+	infrastructure_losses += max(0, GLOB.start_state.grille - end_state.grille) * 5
+	infrastructure_losses += max(0, GLOB.start_state.door - end_state.door) * 100
+	infrastructure_losses += max(0, GLOB.start_state.mach - end_state.mach) * 300
 
 	play_cinematic_sound(sound('sound/machines/terminal/terminal_prompt.ogg'))
 	// no define for station integrity :(
 	var/list/lines = list(
 		"// STANDBY FOR DEBRIEF:",
 		"",
-		"Structural integrity ......... [roundend_data["station_integrity"]]%",
-		"Destroyed machinery .......... x pcs.",
-		"Total personell killed in action ................... [killed_in_action]/[total_crew]",
-		"Total personell missing in action .................. [missing_in_action]/[total_crew]",
-		"Estimated NT financial losses ... 9999999999 cr.",
+		"Structural integrity ............................... [roundend_data["station_integrity"]]%",
+		"Total personnel killed in action ................... [killed_in_action]/[total_crew]",
+		"Total personnel missing in action .................. [missing_in_action]/[total_crew]",
+		"Total evacuees ..................................... [escapees] crewmembers",
+		"// FINANCIAL ASSESSMENT",
 		"",
-		"Total Syndicate expenses: "
+		"Estimated human resource losses .................... [human_resource_losses] cr.",
+		"Estimated infrastructure losses .................... [infrastructure_losses] cr.",
+		"Total estimated losses ............................. [infrastructure_losses + human_resource_losses] cr."
 	)
 	var/progress_bar_symbol = "█"
 	var/fuckass_symbol = "▒"
@@ -180,12 +193,12 @@ sound/machines/radar-ping.ogg
 	var/output = ""
 	for(var/line in lines)
 		output += "[line]<br>"
-		report.maptext = "<span style='font-family: Courier New; font-size: 9px; color: #ff0000;'>[output]</span>"
+		report.maptext = "<span style='font-family: Courier New; font-size: 8px; color: #ff0000;'>[output]</span>"
 		sleep(0.5 SECONDS)
 
 	for(var/i in 0 to total_points step 5)
 		var/filled_part = repeat_string(i / 5, "[progress_bar_symbol]")
 		var/empty_part = repeat_string((100 - i) / 5, "[fuckass_symbol]")
-		prog_bar.maptext = "<span style='font-family: Courier New; font-size: 9px; color: #ff0000;'>[progress_bar]<br>[filled_part][empty_part]</span>"
+		prog_bar.maptext = "<span style='font-family: Courier New; font-size: 8px; color: #ff0000;'>[progress_bar]<br>[filled_part][empty_part]</span>"
 		play_cinematic_sound(sound(pick(list('sound/machines/terminal/terminal_prompt_deny.ogg', 'sound/machines/terminal/terminal_select.ogg',))))
 		sleep(0.6 SECONDS)

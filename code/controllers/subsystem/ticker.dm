@@ -7,6 +7,8 @@ SUBSYSTEM_DEF(ticker)
 	ss_flags = SS_KEEP_TIMING
 	runlevels = RUNLEVEL_LOBBY | RUNLEVEL_SETUP | RUNLEVEL_GAME | RUNLEVEL_POSTGAME
 
+	var/list/popcount // MASSMETA EDIT (nuke)
+
 	/// state of current round (used by process()) Use the defines GAME_STATE_* !
 	var/current_state = GAME_STATE_STARTUP
 	/// Boolean to track if round should be forcibly ended next ticker tick.
