@@ -144,13 +144,13 @@
 	var/syndie_expenses = 0 // in telecrystals
 	var/syndie_expenses_cr = 0 // in actual money
 
-	for(var/operative_mind in operative_minds)
+	for(var/datum/mind/operative_mind in operative_minds)
 		if(!operative_mind.current || operative_mind.current.stat == DEAD)
 			dead_operatives++
 
-	var/datum/uplink_purchase_log/purchases = LAZYACCESS(GLOB.uplink_purchase_logs_by_key, operative_mind.key)
-	if(purchases)
-		syndie_expenses += purchases.total_spent
+		var/datum/uplink_purchase_log/purchases = LAZYACCESS(GLOB.uplink_purchase_logs_by_key, operative_mind.key)
+		if(purchases)
+			syndie_expenses += purchases.total_spent
 
 	// Some Nanotrasen stats
 	var/total_crew = length(get_crewmember_minds())
