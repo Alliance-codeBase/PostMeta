@@ -1,14 +1,13 @@
 /datum/action/cooldown/spell/touch/envy
 	name = "Vanity Steal"
 	desc = "Engulfs your arm in a jealous might, allowing you to steal the look of the first human-like struck with it. Note, the form change is not reversible."
-	button_icon = 'icons/mob/actions/actions_changeling.dmi'
-	button_icon_state = "transform"
+	button_icon = 'icons/mob/actions/actions_minor_antag.dmi'
+	button_icon_state = "separate"
 	background_icon_state = "bg_demon"
 	overlay_icon_state = "bg_demon_border"
 
-	school = SCHOOL_EVOCATION
 	invocation = "I'M BETTER THAN YOU!!"
-	invocation_type = INVOCATION_WHISPER
+	invocation_type = INVOCATION_SHOUT
 
 	cooldown_time = 15 SECONDS
 	spell_requirements = SPELL_REQUIRES_HUMAN
@@ -62,3 +61,67 @@
 	name = "Envious Hand"
 	desc = "A writhing, burning aura of jealousy, ready to be unleashed."
 	icon_state = "flagellation"
+
+/datum/action/cooldown/spell/pointed/shadow_mimic
+	name = "Shadow Mimic"
+	desc = "Create an illusory clone that runs toward the targeted location while granting you brief invisibility."
+	button_icon = 'icons/mob/actions/actions_minor_antag.dmi'
+	button_icon_state = "ninja_cloak"
+	background_icon_state = "bg_demon"
+	overlay_icon_state = "bg_demon_border"
+
+	invocation = "in'visib'ilis"
+	invocation_type = INVOCATION_WHISPER
+
+	cooldown_time = 50 SECONDS
+	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC
+
+	cast_range = 6
+	ranged_mousepointer = 'icons/effects/mouse_pointers/cult_target.dmi'
+
+/datum/action/cooldown/spell/pointed/shadow_mimic/can_cast_spell(feedback = TRUE)
+	. = ..()
+	if(!.)
+		return FALSE
+	if(!isliving(owner))
+		return FALSE
+	return TRUE
+
+/datum/action/cooldown/spell/pointed/shadow_mimic/cast(atom/cast_on)
+	. = ..()
+	var/mob/living/caster = owner
+	var/turf/target_turf = get_turf(cast_on)
+	if(!target_turf)
+		return FALSE
+
+	var/mob/living/basic/illusion/decoy = new(get_turf(caster))
+	decoy.full_setup(caster, target_mob = null, faction_override = list(FACTION_HELL), life = 5 SECONDS, hp = 1, damage = 0, replicate = 0)
+	walk_to(decoy, target_turf, 0, 2)
+
+	new /obj/effect/temp_visual/dir_setting/ninja/shadow(get_turf(caster), caster.dir)
+	playsound(get_turf(caster), 'sound/effects/magic/smoke.ogg', 50, TRUE)
+
+	caster.apply_status_effect(/datum/status_effect/envy_shadow_cloak)
+	return TRUE
+
+/datum/status_effect/envy_shadow_cloak
+	id = "envy_shadow_cloak"
+	duration = 4 SECONDS
+	alert_type = null
+	var/old_alpha
+
+/datum/status_effect/envy_shadow_cloak/on_apply()
+	old_alpha = owner.alpha
+	animate(owner, alpha = 15, time = 0.2 SECONDS)
+	RegisterSignal(owner, COMSIG_ATOM_ATTACK_HAND, PROC_REF(break_cloak))
+	RegisterSignal(owner, COMSIG_MOB_ITEM_ATTACK, PROC_REF(break_cloak))
+	return TRUE
+
+/datum/status_effect/envy_shadow_cloak/proc/break_cloak()
+	SIGNAL_HANDLER
+	qdel(src)
+
+/datum/status_effect/envy_shadow_cloak/on_remove()
+	UnregisterSignal(owner, list(COMSIG_ATOM_ATTACK_HAND, COMSIG_MOB_ITEM_ATTACK))
+	if(!QDELETED(owner))
+		animate(owner, alpha = old_alpha || 255, time = 0.2 SECONDS)

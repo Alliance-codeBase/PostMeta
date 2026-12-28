@@ -6,6 +6,7 @@ import {
   Section,
   Stack,
   Tabs,
+  Tooltip,
 } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
 
@@ -29,6 +30,7 @@ type Info = {
   demonsin: string;
   abilities: Ability[];
   next_refresh_in: number;
+  refresh_paused: BooleanLike;
   can_reroll_sin: boolean;
 };
 
@@ -41,6 +43,7 @@ export const AntagInfoSinfulDemon = (props) => {
     demonsin,
     abilities,
     next_refresh_in,
+    refresh_paused,
     can_reroll_sin,
   } = data;
   const [activeTab, setActiveTab] = useState<'objectives' | 'shop'>(
@@ -105,9 +108,19 @@ export const AntagInfoSinfulDemon = (props) => {
                     scrollable={objectives.length > 2}
                     title="Your Demonic Duty"
                     buttons={
-                      <Box textColor="gray" inline italic fontSize="12px">
-                        Rotation In: {formatTime(next_refresh_in)}
-                      </Box>
+                      <Tooltip
+                        content={
+                          refresh_paused
+                            ? 'Objective rotation is paused while you are actively corrupting your target area.'
+                            : undefined
+                        }
+                      >
+                        <Box textColor="gray" inline italic fontSize="12px">
+                          {refresh_paused
+                            ? `Rotation Paused (${formatTime(next_refresh_in)})`
+                            : `Rotation In: ${formatTime(next_refresh_in)}`}
+                        </Box>
+                      </Tooltip>
                     }
                   >
                     <Stack vertical fill>
@@ -143,8 +156,8 @@ export const AntagInfoSinfulDemon = (props) => {
                     <Stack vertical>
                       <Stack.Item>
                         <NoticeBox color="red">
-                          Earn points passively by staying at full health on the
-                          station or completing goals.
+                          Earn points passively by approximately staying at full
+                          health on the station or completing goals.
                         </NoticeBox>
                       </Stack.Item>
                       {abilities?.map((ability) => (

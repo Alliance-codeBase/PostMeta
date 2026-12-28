@@ -23,7 +23,6 @@
 	background_icon_state = "bg_demon"
 	overlay_icon_state = "bg_demon_border"
 
-	school = SCHOOL_EVOCATION
 	invocation = "MI'MIR"
 	invocation_type = INVOCATION_SHOUT
 

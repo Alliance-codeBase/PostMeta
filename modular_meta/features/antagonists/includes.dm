@@ -66,6 +66,8 @@
 #include "bloodsuckers\code\vassal\vassal_datum.dm"
 #include "bloodsuckers\code\vassal\vassal_pinpointer.dm"
 #include "bloodsuckers\code\vassal\vassal_procs.dm"
+
+#include "sinful_demon\code\powers\demon_sight.dm"
 #include "sinful_demon\code\powers\jaunt.dm"
 #include "sinful_demon\code\powers\lesserdemon.dm"
 #include "sinful_demon\code\powers\shapeshift.dm"

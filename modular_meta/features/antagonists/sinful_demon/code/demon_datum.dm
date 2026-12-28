@@ -1,10 +1,3 @@
-#define SIN_GLUTTONY "gluttony"
-#define SIN_GREED "greed"
-#define SIN_SLOTH "sloth"
-#define SIN_WRATH "wrath"
-#define SIN_ENVY "envy"
-#define SIN_PRIDE "pride"
-
 /datum/demon_ability
 	var/name = "Ability"
 	var/desc = "Shit Code."
@@ -13,90 +6,185 @@
 	var/spell_path
 	var/required_sin = null
 	var/persistent = FALSE
+	var/datum/action/cooldown/spell/granted_spell
+
+/datum/demon_ability/proc/sin_sync(sin)
+	return
+
+/datum/demon_ability/proc/is_valid_for_sin(sin)
+	if(!required_sin)
+		return TRUE
+	if(islist(required_sin))
+		return (sin in required_sin)
+	return (sin == required_sin)
 
 /datum/demon_ability/proc/on_purchase(mob/living/demon_mob)
 	if(!spell_path)
 		return FALSE
-	var/datum/action/cooldown/spell/spell = new spell_path(demon_mob.mind || demon_mob)
-	spell.Grant(demon_mob)
-	to_chat(demon_mob, span_purple("You have unlocked the ability: [name]!"))
+	granted_spell = new spell_path(demon_mob.mind || demon_mob)
+	granted_spell.Grant(demon_mob)
 	return TRUE
 
+/datum/demon_ability/proc/revoke(mob/living/demon_mob)
+	if(granted_spell)
+		QDEL_NULL(granted_spell)
+	unlocked = FALSE
+
+// Generic abilities
 /datum/demon_ability/shapeshift
 	name = "Demon Form"
 	desc = "Allows you to assume your true infernal shape."
 	cost = 50
 	spell_path = /datum/action/cooldown/spell/shapeshift/demon
-	required_sin = list(SIN_GREED, SIN_ENVY, SIN_PRIDE)
+	var/static/list/sin_overrides = list(
+		SIN_GLUTTONY = list(
+			"name" = "Gluttonous Form",
+			"desc" = "A special true form tailored for gluttony demons.",
+			"path" = /datum/action/cooldown/spell/shapeshift/demon/gluttony,
+		),
+		SIN_SLOTH = list(
+			"name" = "Sloth Form",
+			"desc" = "A lazier form of basic form meant for sleeping.",
+			"path" = /datum/action/cooldown/spell/shapeshift/demon/sloth,
+		),
+		SIN_WRATH = list(
+			"name" = "Wrathful Form",
+			"desc" = "A highly destructive true form meant for combat.",
+			"path" = /datum/action/cooldown/spell/shapeshift/demon/wrath,
+		),
+	)
 
-/datum/demon_ability/shapeshift/gluttony
-	name = "Gluttonous Form"
-	desc = "A special true form tailored for gluttony demons."
-	cost = 50
-	spell_path = /datum/action/cooldown/spell/shapeshift/demon/gluttony
-	required_sin = SIN_GLUTTONY
-
-/datum/demon_ability/shapeshift/wrath
-	name = "Wrathful Form"
-	desc = "A highly destructive true form meant for combat."
-	cost = 50
-	spell_path = /datum/action/cooldown/spell/shapeshift/demon/wrath
-	required_sin = SIN_WRATH
-
-/datum/demon_ability/shapeshift/sloth
-	name = "Sloth Form"
-	desc = "A lazier form of basic form meant for sleeping."
-	cost = 50
-	spell_path = /datum/action/cooldown/spell/shapeshift/demon/sloth
-	required_sin = SIN_SLOTH
-
-/datum/demon_ability/ignite
-	name = "Ignite"
-	desc = "Channels the fires of hell to set your target ablaze."
-	cost = 100
-	spell_path = /datum/action/cooldown/spell/pointed/ignite
-	required_sin = SIN_WRATH
-
-/datum/demon_ability/summon_mirror
-	name = "Summon Mirror"
-	desc = "Summon forth a temporary mirror of sin that will allow you and others to change anything they want about themselves."
-	cost = 100
-	spell_path = /datum/action/cooldown/spell/conjure/summon_mirror
-	required_sin = SIN_PRIDE
-
-/datum/demon_ability/mend_hand
-	name = "Mend Hand"
-	desc = "Engulfs your arm in a healing powers. Can't target yourself."
-	cost = 100
-	spell_path = /datum/action/cooldown/spell/touch/mend
-	required_sin = SIN_PRIDE
+/datum/demon_ability/shapeshift/sin_sync(sin)
+	var/list/override = sin_overrides[sin]
+	if(override)
+		name = override["name"]
+		desc = override["desc"]
+		spell_path = override["path"]
+	else
+		name = initial(name)
+		desc = initial(desc)
+		spell_path = initial(spell_path)
 
 /datum/demon_ability/ethereal_jaunt
 	name = "Infernal Phase"
 	desc = "Temporarily cross into the nether realm to pass through solid walls."
 	cost = 200
 	spell_path = /datum/action/cooldown/spell/jaunt/ethereal_jaunt/sin
-	required_sin = list(SIN_GREED, SIN_GLUTTONY, SIN_ENVY, SIN_PRIDE)
+	var/static/list/sin_overrides = list(
+		SIN_SLOTH = /datum/action/cooldown/spell/jaunt/ethereal_jaunt/sin/sloth,
+		SIN_WRATH = /datum/action/cooldown/spell/jaunt/ethereal_jaunt/sin/wrath,
+	)
 
-/datum/demon_ability/ethereal_jaunt/wrath
-	name = "Infernal Phase"
-	desc = "Temporarily cross into the nether realm to pass through solid walls."
-	cost = 200
-	spell_path = /datum/action/cooldown/spell/jaunt/ethereal_jaunt/sin/wrath
-	required_sin = SIN_WRATH
+/datum/demon_ability/ethereal_jaunt/sin_sync(sin)
+	spell_path = sin_overrides[sin] || initial(spell_path)
 
-/datum/demon_ability/ethereal_jaunt/sloth
-	name = "Infernal Phase"
-	desc = "Temporarily cross into the nether realm to pass through solid walls."
-	cost = 200
-	spell_path = /datum/action/cooldown/spell/jaunt/ethereal_jaunt/sin/sloth
-	required_sin = SIN_SLOTH
+/datum/demon_ability/infernal_sight
+	name = "Infernal Sight"
+	desc = "Passive: Grants superior night vision. Distant darkness is bathed in the color of your sin, while your immediate surroundings remain clear."
+	cost = 50
+	var/sin_color = COLOR_MEDIUM_DARK_RED
+	var/list/sin_cutoffs = list(25, 5, 5)
 
+	var/static/list/sin_sight_configs = list(
+		SIN_WRATH = list(
+			"name" = "Crimson Sight",
+			"color" = COLOR_MEDIUM_DARK_RED,
+			"cutoffs" = list(25, 5, 5),
+		),
+		SIN_ENVY = list(
+			"name" = "Emerald Sight",
+			"color" = COLOR_EMERALD,
+			"cutoffs" = list(5, 25, 8),
+		),
+		SIN_PRIDE = list(
+			"name" = "Gilded Sight",
+			"color" = COLOR_GOLD,
+			"cutoffs" = list(25, 21, 5),
+		),
+		SIN_GREED = list(
+			"name" = "Amber Sight",
+			"color" = COLOR_DARK_ORANGE,
+			"cutoffs" = list(25, 16, 4),
+		),
+		SIN_GLUTTONY = list(
+			"name" = "Bilious Sight",
+			"color" = COLOR_GREEN,
+			"cutoffs" = list(18, 24, 4),
+		),
+		SIN_SLOTH = list(
+			"name" = "Abyssal Sight",
+			"color" = COLOR_TEAL,
+			"cutoffs" = list(8, 12, 26),
+		),
+	)
+
+/datum/demon_ability/infernal_sight/sin_sync(sin)
+	var/list/override = sin_sight_configs[sin]
+	if(override)
+		name = override["name"]
+		sin_color = override["color"]
+		sin_cutoffs = override["cutoffs"]
+	else
+		name = initial(name)
+		sin_color = initial(sin_color)
+		sin_cutoffs = initial(sin_cutoffs)
+
+	if(unlocked)
+		for(var/datum/antagonist/sinfuldemon/sinful_demon in GLOB.antagonists)
+			if(src in sinful_demon.available_shop_abilities)
+				var/mob/living/owner = sinful_demon.owner?.current
+				var/datum/component/infernal_sight/comp = owner?.GetComponent(/datum/component/infernal_sight)
+				comp?.update_sight_color(sin_color, sin_cutoffs)
+				break
+
+/datum/demon_ability/infernal_sight/on_purchase(mob/living/demon_mob)
+	if(!isliving(demon_mob))
+		return FALSE
+	demon_mob.AddComponent(/datum/component/infernal_sight, sin_color, sin_cutoffs)
+	to_chat(demon_mob, span_purple("Your eyes ignite with infernal clarity. Darkness can no longer hide your prey."))
+	return TRUE
+
+/datum/demon_ability/infernal_sight/revoke(mob/living/demon_mob)
+	if(!QDELETED(demon_mob))
+		qdel(demon_mob.GetComponent(/datum/component/infernal_sight))
+	unlocked = FALSE
+
+// Misc sin abilities
+/datum/demon_ability/torment
+	name = "Torment"
+	desc = "Torment your enemies, or just crew."
+	cost = 160
+	spell_path = /datum/action/cooldown/spell/touch/torment
+	required_sin = list(SIN_WRATH, SIN_ENVY)
+
+// Gluttony sin abilities
+/datum/demon_ability/rot
+	name = "Rot"
+	desc = "Toggle a toxic, suffocating cloud of filth around yourself. Heavily damages and slows nearby enemies every second, while slowly harming you in return."
+	cost = 180
+	spell_path = /datum/action/cooldown/spell/rot
+	required_sin = SIN_GLUTTONY
+
+/datum/demon_ability/forcewall_gluttony
+	name = "Gluttonous Wall"
+	desc = "Create a magical barrier that only allows fat people to pass through."
+	cost = 300
+	spell_path = /datum/action/cooldown/spell/forcewall/gluttony
+	required_sin = SIN_GLUTTONY
+
+// Greed sin abilities
 /datum/demon_ability/cursed_items
 	name = "Summon Cursed Item"
 	desc = "Manifest a random cursed object from hell beneath you."
-	cost = 200
+	cost = 150
 	spell_path = /datum/action/cooldown/spell/conjure/cursed_item
+	required_sin = SIN_GREED
+
+/datum/demon_ability/midas_touch
+	name = "Midas Touch"
+	desc = "Touch a target to transmute the item in their active hand into a heavy, useless bar of solid gold."
+	cost = 200
+	spell_path = /datum/action/cooldown/spell/touch/midas_touch
 	required_sin = SIN_GREED
 
 /datum/demon_ability/greed_slots
@@ -106,27 +194,7 @@
 	spell_path = /datum/action/cooldown/spell/conjure/summon_greedslots
 	required_sin = SIN_GREED
 
-/datum/demon_ability/envy_hand
-	name = "Vanity Steal"
-	desc = "Engulfs your arm in a jealous might, allowing you to steal the look of the first human-like struck with it. Note, the form change is not reversible."
-	cost = 200
-	spell_path = /datum/action/cooldown/spell/touch/envy
-	required_sin = SIN_ENVY
-
-/datum/demon_ability/forcewall_gluttony
-	name = "Gluttonous Wall"
-	desc = "Create a magical barrier that only allows fat people to pass through."
-	cost = 300
-	spell_path = /datum/action/cooldown/spell/forcewall/gluttony
-	required_sin = SIN_GLUTTONY
-
-/datum/demon_ability/torment
-	name = "Torment"
-	desc = "Torment your enemies, or just crew."
-	cost = 160
-	spell_path = /datum/action/cooldown/spell/touch/torment
-	required_sin = list(SIN_WRATH, SIN_ENVY)
-
+// Sloth sin abilities
 /datum/demon_ability/sleep_hand
 	name = "Mimir"
 	desc = "You make sleep energy, which forces all yawns, and stuns target."
@@ -140,6 +208,65 @@
 	cost = 220
 	spell_path = /datum/action/cooldown/spell/timestop/sloth
 	required_sin = SIN_SLOTH
+
+// Wrath sin abilities
+/datum/demon_ability/ignite
+	name = "Ignite"
+	desc = "Channels the fires of hell to set your target ablaze."
+	cost = 100
+	spell_path = /datum/action/cooldown/spell/pointed/ignite
+	required_sin = SIN_WRATH
+
+/datum/demon_ability/executioners_roar
+	name = "Executioner's Roar"
+	desc = "Unleash a terrifying infernal roar that shatters nearby lights and glass, causing mortals to tremble and drop their weapons."
+	cost = 180
+	spell_path = /datum/action/cooldown/spell/aoe/executioners_roar
+	required_sin = SIN_WRATH
+
+/datum/demon_ability/bloodlust
+	name = "Bloodlust"
+	desc = "Surrender to blind rage for 12 seconds, becoming immune to stuns and dealing lethal brute damage with your bare hands, at the cost of exhaustion afterward."
+	cost = 220
+	spell_path = /datum/action/cooldown/spell/bloodlust
+	required_sin = SIN_WRATH
+
+// Envy sin abilities
+/datum/demon_ability/envy_hand
+	name = "Vanity Steal"
+	desc = "Engulfs your arm in a jealous might, allowing you to steal the look of the first human-like struck with it. Note, the form change is not reversible."
+	cost = 150
+	spell_path = /datum/action/cooldown/spell/touch/envy
+	required_sin = SIN_ENVY
+
+/datum/demon_ability/shadow_mimic
+	name = "Shadow Mimic"
+	desc = "Conjure an illusory decoy of yourself that rushes toward your target while you vanish into the shadows for a few seconds."
+	cost = 180
+	spell_path = /datum/action/cooldown/spell/pointed/shadow_mimic
+	required_sin = SIN_ENVY
+
+// Pride sin abilities
+/datum/demon_ability/sunder
+	name = "Sunder"
+	desc = "Your pride refuses to suffer mortal wounds. Strike a target to swap your remaining health percentages with theirs (minimum 20%)."
+	cost = 150
+	spell_path = /datum/action/cooldown/spell/touch/sunder
+	required_sin = SIN_PRIDE
+
+/datum/demon_ability/blinding_radiance
+	name = "Blinding Radiance"
+	desc = "Unleash a dazzling flash of golden pride around yourself, blinding nearby mortals who dare look upon your glory."
+	cost = 180
+	spell_path = /datum/action/cooldown/spell/aoe/blinding_radiance
+	required_sin = SIN_PRIDE
+
+/datum/demon_ability/untouchable_ego
+	name = "Untouchable Ego"
+	desc = "Surround yourself with an aura of supreme arrogance for 8 seconds, reflecting incoming projectiles back at your attackers."
+	cost = 300
+	spell_path = /datum/action/cooldown/spell/untouchable_ego
+	required_sin = SIN_PRIDE
 
 /datum/antagonist/sinfuldemon
 	name = "Sinful Demon"
@@ -180,13 +307,43 @@
 	survive.explanation_text = "Spread the sin of [demonsin] and survive until the end of the shift."
 	objectives += survive
 
-	var/datum/objective/demon_absorb_highrisk/highrisk = new()
-	highrisk.owner = owner
-	objectives += highrisk
+	generate_rotating_objectives()
 
-	var/datum/objective/demon_corrupt_area/corruption = new()
-	corruption.owner = owner
-	objectives += corruption
+/datum/antagonist/sinfuldemon/proc/generate_rotating_objectives()
+	if(!owner)
+		return
+
+	var/list/objective_pool = subtypesof(/datum/objective/demon)
+	objective_pool = shuffle(objective_pool)
+
+	var/added_count = 0
+	for(var/obj_type in objective_pool)
+		if(added_count >= 2)
+			break
+
+		var/datum/objective/demon/new_objective = new obj_type()
+
+		if(istype(new_objective, /datum/objective/demon/absorb_highrisk))
+			var/datum/objective/demon/absorb_highrisk/absorb = new_objective
+			var/item_exists = FALSE
+			for(var/obj/item/I in world)
+				var/turf/I_turf = get_turf(I)
+				if(I_turf && is_station_level(I_turf.z) && I.type == absorb.target_type && !(I in GLOB.demon_absorbed_highrisk_items))
+					item_exists = TRUE
+					break
+			if(!item_exists)
+				qdel(new_objective)
+				continue
+
+		if(istype(new_objective, /datum/objective/demon/find_relic))
+			var/datum/objective/demon/find_relic/relic = new_objective
+			if(QDELETED(relic.target_relic))
+				qdel(new_objective)
+				continue
+
+		new_objective.owner = owner
+		objectives += new_objective
+		added_count++
 
 /datum/antagonist/sinfuldemon/can_be_owned(datum/mind/new_owner)
 	. = ..()
@@ -250,6 +407,12 @@
 	if(owner && owner.current)
 		UnregisterSignal(src, "demon_give_points")
 		owner.current.remove_faction(FACTION_HELL)
+		var/datum/component/infernal_sight/sight = owner.current.GetComponent(/datum/component/infernal_sight)
+		if(sight)
+			qdel(sight)
+		for(var/datum/demon_ability/ability in available_shop_abilities)
+			if(ability.unlocked)
+				ability.revoke(owner.current)
 		for(var/all_status_traits in owner.current._status_traits)
 			REMOVE_TRAIT(owner.current, all_status_traits, SINFULDEMON_TRAIT)
 		for(var/datum/action/cooldown/spell in owner.current.actions)
@@ -275,22 +438,20 @@
 	if(living.stat == DEAD || !is_station_level(living.z))
 		return
 
-	if(living.health >= living.maxHealth)
+	if(living.health >= (living.maxHealth * 0.9))
 		var/final_points = (10 / 60) * seconds_per_tick
 		add_sin_points(final_points)
 	else
 		SStgui.update_uis(living)
 
-	for(var/datum/objective/objective in objectives)
-		if(istype(objective, /datum/objective/demon_corrupt_area))
-			SEND_SIGNAL(objective, "corrupt_area_tick", living, seconds_per_tick)
-		if(istype(objective, /datum/objective/demon_absorb_highrisk))
-			SEND_SIGNAL(objective, "absorb_item_tick", living, seconds_per_tick)
+	for(var/datum/objective/demon/objective in objectives)
+		objective.on_tick(living, src, seconds_per_tick)
 
-	objective_refresh_timer += seconds_per_tick
-	if(objective_refresh_timer >= 600)
-		objective_refresh_timer = 0
-		refresh_objectives()
+	if(!is_refresh_paused())
+		objective_refresh_timer += seconds_per_tick
+		if(objective_refresh_timer >= 600)
+			objective_refresh_timer = 0
+			refresh_objectives()
 
 	ui_force_refresh_timer += seconds_per_tick
 	if(ui_force_refresh_timer >= 5)
@@ -305,35 +466,30 @@
 		return
 
 	var/list/objectives_to_remove = list()
-	for(var/datum/objective/objective in objectives)
-		if(istype(objective, /datum/objective/demon_absorb_highrisk) || istype(objective, /datum/objective/demon_corrupt_area))
-			objectives_to_remove += objective
+	for(var/datum/objective/demon/objective in objectives)
+		objective.on_rotation(living, src)
+		objectives_to_remove += objective
 
-	for(var/datum/objective/objective in objectives_to_remove)
-		objectives -= objective
-		qdel(objective)
+	for(var/datum/objective/objective_to_qdel in objectives_to_remove)
+		objectives -= objective_to_qdel
+		qdel(objective_to_qdel)
 
-	var/datum/objective/demon_absorb_highrisk/new_absorb = new()
-	var/item_exists_on_station = FALSE
-	for(var/obj/item/I in world)
-		var/turf/I_turf = get_turf(I)
-		if(I_turf && is_station_level(I_turf.z) && I.type == new_absorb.target_type && !(I in GLOB.demon_absorbed_highrisk_items))
-			item_exists_on_station = TRUE
-			break
-
-	if(item_exists_on_station)
-		new_absorb.owner = owner
-		objectives += new_absorb
-	else
-		qdel(new_absorb)
-
-	var/datum/objective/demon_corrupt_area/new_corrupt = new()
-	new_corrupt.owner = owner
-	objectives += new_corrupt
+	generate_rotating_objectives()
 
 	to_chat(living, span_purple("The shifting tides of hell have updated your dark objectives! Check your Infernal Legacy menu."))
-
 	SStgui.update_uis(living)
+
+/datum/antagonist/sinfuldemon/proc/is_refresh_paused()
+	if(currently_corrupting)
+		return TRUE
+	var/mob/living/living = owner?.current
+	if(!living)
+		return FALSE
+
+	for(var/datum/objective/demon/objective in objectives)
+		if(objective.blocks_rotation(living, src))
+			return TRUE
+	return FALSE
 
 /datum/antagonist/sinfuldemon/proc/sinfuldemon_life(mob/living/source, seconds_per_tick, times_fired)
 	var/mob/living/carbon/carbon_source = source
@@ -371,39 +527,34 @@
 	var/list/visible_objectives = list()
 	if(objectives && length(objectives))
 		for(var/datum/objective/objective in objectives)
-			if(istype(objective, /datum/objective/demon_absorb_highrisk) || istype(objective, /datum/objective/demon_corrupt_area))
+			if(istype(objective, /datum/objective/demon))
 				continue
 			visible_objectives += objective
 	parts += printobjectives(visible_objectives)
 	return parts.Join("<br>")
 
 /datum/antagonist/sinfuldemon/proc/InitializeShop()
+	if(!available_shop_abilities)
+		available_shop_abilities = list()
+
 	var/list/all_shop_types = subtypesof(/datum/demon_ability)
 	var/mob/living/living = owner?.current
 
-	for(var/ability in all_shop_types)
+	for(var/ability_type in all_shop_types)
 		var/already_exists = FALSE
 		for(var/datum/demon_ability/existing in available_shop_abilities)
-			if(existing.type == ability)
+			if(existing.type == ability_type)
 				already_exists = TRUE
 				break
 		if(already_exists)
 			continue
 
-		var/datum/demon_ability/ability_instance = new ability()
-		var/should_add = FALSE
+		var/datum/demon_ability/ability_instance = new ability_type()
 
-		if(isnull(ability_instance.required_sin))
-			should_add = TRUE
-		else if(islist(ability_instance.required_sin))
-			var/list/sin_list = ability_instance.required_sin
-			if(sin_list.Find(demonsin))
-				should_add = TRUE
-		else if(ability_instance.required_sin == demonsin)
-			should_add = TRUE
-
-		if(should_add)
+		if(ability_instance.is_valid_for_sin(demonsin))
+			ability_instance.sin_sync(demonsin)
 			available_shop_abilities += ability_instance
+
 			if(ability_instance.cost == 0 && !ability_instance.unlocked && living)
 				ability_instance.unlocked = TRUE
 				ability_instance.on_purchase(living)
@@ -428,6 +579,48 @@
 	ability.on_purchase(user)
 	return TRUE
 
+/datum/antagonist/sinfuldemon/proc/reroll_sin(mob/living/living)
+	if(has_rerolled_sin || !living)
+		return
+	if(sin_points < 666)
+		to_chat(living, span_warning("Inadequate sin points! Required 666 of it."))
+		return
+
+	sin_points -= 666
+	has_rerolled_sin = TRUE
+
+	var/demon_old_sin = demonsin
+	demonsin = pick(demonsins - demonsin)
+	to_chat(living, span_userdanger("Your essence shifts! You are no longer a demon of [demon_old_sin]. You have become a Demon of [uppertext(demonsin)]!"))
+
+	var/list/abilities_to_keep = list()
+
+	for(var/datum/demon_ability/ability in available_shop_abilities)
+		var/old_spell_path = ability.spell_path
+		ability.sin_sync(demonsin)
+
+		if(ability.is_valid_for_sin(demonsin))
+			if(ability.unlocked && ability.spell_path != old_spell_path)
+				ability.revoke(living)
+				ability.unlocked = TRUE
+				ability.on_purchase(living)
+			abilities_to_keep += ability
+			continue
+
+		if(!ability.unlocked)
+			if(ability.persistent)
+				abilities_to_keep += ability
+			else
+				qdel(ability)
+			continue
+
+		abilities_to_keep += ability
+
+	available_shop_abilities = abilities_to_keep
+	InitializeShop()
+	refresh_objectives()
+	SStgui.update_uis(living)
+
 /datum/antagonist/sinfuldemon/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
@@ -441,23 +634,21 @@
 	data["demonsin"] = demonsin
 	data["points"] = round(sin_points)
 	data["next_refresh_in"] = max(0, 600 - objective_refresh_timer)
+	data["refresh_paused"] = is_refresh_paused()
 	data["can_reroll_sin"] = !has_rerolled_sin
 
-	var/list/obj_list = list()
+	var/list/objective_list = list()
 	if(objectives && length(objectives))
 		for(var/datum/objective/objective in objectives)
-			var/list/obj_data = list()
-			if(istype(objective, /datum/objective/demon_corrupt_area))
-				var/datum/objective/demon_corrupt_area/CA = objective
-				obj_data["explanation"] = CA.get_progress_text()
-			else if(istype(objective, /datum/objective/demon_absorb_highrisk))
-				var/datum/objective/demon_absorb_highrisk/AH = objective
-				obj_data["explanation"] = AH.get_progress_text()
+			var/list/objective_data = list()
+			if(istype(objective, /datum/objective/demon))
+				var/datum/objective/demon/initial_objective = objective
+				objective_data["explanation"] = initial_objective.get_progress_text()
 			else
-				obj_data["explanation"] = objective.explanation_text
-			obj_data["completed"] = objective.completed
-			obj_list += list(obj_data)
-	data["objectives"] = obj_list
+				objective_data["explanation"] = objective.explanation_text
+			objective_data["completed"] = objective.completed
+			objective_list += list(objective_data)
+	data["objectives"] = objective_list
 
 	var/list/abilities_list = list()
 	if(available_shop_abilities && length(available_shop_abilities))
@@ -481,108 +672,15 @@
 	switch(action)
 		if("buy_ability")
 			var/datum/demon_ability/ability = locate(params["ref"]) in available_shop_abilities
-			if(ability)
+			if(ability && !ability.unlocked)
 				purchase_ability(ui.user, ability)
-				return TRUE
+			return TRUE
 
 		if("reroll_sin")
-			if(has_rerolled_sin)
-				return TRUE
-			if(sin_points < 666)
-				to_chat(ui.user, span_warning("Inadequate sin points! Required 666 of it"))
-				return TRUE
-
-			var/mob/living/living = ui.user
-			sin_points -= 666
-			has_rerolled_sin = TRUE
-
-			var/list/demon_possible_sins = demonsins.Copy()
-			demon_possible_sins -= demonsin
-			var/demon_old_sin = demonsin
-			demonsin = pick(demon_possible_sins)
-
-			to_chat(living, span_userdanger("Your essence shifts! You are no longer a demon of [demon_old_sin]. You have become a Demon of [uppertext(demonsin)]!"))
-
-			var/new_sin_has_jaunt_alternative = (demonsin == SIN_WRATH || demon_old_sin == SIN_WRATH)
-
-			var/list/sins_with_custom_forms = list(SIN_WRATH, SIN_GLUTTONY, SIN_SLOTH)
-			var/new_sin_has_form_alternative = (sins_with_custom_forms.Find(demonsin) || sins_with_custom_forms.Find(demon_old_sin))
-
-			if(living && living.actions)
-				if(new_sin_has_form_alternative)
-					for(var/datum/action/cooldown/spell/shapeshift/old_form in living.actions)
-						qdel(old_form)
-				if(new_sin_has_jaunt_alternative)
-					for(var/datum/action/cooldown/spell/jaunt/ethereal_jaunt/sin/old_jaunt in living.actions)
-						qdel(old_jaunt)
-
-			var/list/abilities_to_keep = list()
-			var/returned_points = 0
-
-			for(var/datum/demon_ability/buyable_ability in available_shop_abilities)
-				if(buyable_ability.unlocked)
-					if(istype(buyable_ability, /datum/demon_ability/shapeshift))
-						if(new_sin_has_form_alternative)
-							returned_points += buyable_ability.cost
-							qdel(buyable_ability)
-							continue
-						else
-							abilities_to_keep += buyable_ability
-							continue
-
-					if(istype(buyable_ability, /datum/demon_ability/ethereal_jaunt))
-						if(new_sin_has_jaunt_alternative)
-							returned_points += buyable_ability.cost
-							qdel(buyable_ability)
-							continue
-						else
-							abilities_to_keep += buyable_ability
-							continue
-
-					abilities_to_keep += buyable_ability
-				else
-					if(buyable_ability.persistent)
-						abilities_to_keep += buyable_ability
-					else
-						qdel(buyable_ability)
-
-			if(returned_points > 0)
-				sin_points += returned_points
-				to_chat(living, span_purple("The underworld refunds you [returned_points] Sin Points for your abandoned links!"))
-
-			available_shop_abilities = abilities_to_keep
-
-			InitializeShop()
-			refresh_objectives()
+			reroll_sin(ui.user)
 			return TRUE
 
 	return FALSE
-
-/datum/antagonist/sinfuldemon/proc/send_unique_beam(target_turf, atom/movable/source, time = 0.3 SECONDS, by_type = TRUE)
-	if(by_type)
-		switch(demonsin)
-			if(SIN_GLUTTONY)
-				source.Beam(target_turf, "sendbeam", 'icons/effects/beam.dmi', time, beam_color = "#8b9221ff")
-			if(SIN_GREED)
-				source.Beam(target_turf, "sendbeam", 'icons/effects/beam.dmi', time, beam_color = "#00fc86")
-			if(SIN_WRATH)
-				source.Beam(target_turf, "sendbeam", 'icons/effects/beam.dmi', time, beam_color = "#e94a4a")
-			if(SIN_ENVY)
-				source.Beam(target_turf, "sendbeam", 'icons/effects/beam.dmi', time, beam_color = "#81128b")
-			if(SIN_PRIDE)
-				var/datum/beam/pride_beam = source.Beam(target_turf, "sendbeam", 'icons/effects/beam.dmi', time, beam_color = "#f112a7")
-				animate(pride_beam.visuals, time, color = "#e20849")
-			if(SIN_SLOTH)
-				source.Beam(target_turf, "sendbeam", 'icons/effects/beam.dmi', time, beam_color = "#c784b0")
-	else
-		source.Beam(target_turf, "sendbeam", 'icons/effects/beam.dmi', time)
-
-#undef SIN_ENVY
-#undef SIN_GLUTTONY
-#undef SIN_GREED
-#undef SIN_PRIDE
-#undef SIN_SLOTH
-#undef SIN_WRATH
 
 /datum/antagonist/sinfuldemon/get_preview_icon()
 	var/datum/universal_icon/sinfuldemon_icon = uni_icon('modular_meta/features/antagonists/icons/sinful_demon/passport_photo.dmi', "sinfuldemon")
