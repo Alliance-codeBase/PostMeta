@@ -135,19 +135,41 @@
 /*
 
 sound/machines/radar-ping.ogg
-
 */
+// REMINDER CHECK FOR NULLS IF THERE ARE NO OPERATIVES!!!
 
+	var/list/roundend_data = gather_roundend_feedback()
+
+	//some nukies stats
+	var/operative_minds = get_antag_minds(/datum/antagonist/nukeop)
+	var/total_operatives = length(operative_minds)
+	var/dead_operatives = 0
+	var/syndie_expenses = 0
+
+	for(var/operative_mind in operative_minds)
+		if(mind.current.stat == DEAD)
+			dead_operatives++
+
+	// count the expenses
+
+
+	// Some Nanotrasen stats
+	var/total_crew = length(get_crewmember_minds())
+	var/missing_in_action = roundend_data[POPCOUNT_SURVIVORS] - roundend_data[POPCOUNT_ESCAPEES]
+	var/killed_in_action = roundend_data[POPCOUNT_ESCAPEES] - total_crew
 
 	play_cinematic_sound(sound('sound/machines/terminal/terminal_prompt.ogg'))
+	// no define for station integrity :(
 	var/list/lines = list(
-		"// TOTAL DAMAGE:",
+		"// STANDBY FOR DEBRIEF:",
 		"",
-		"Structural integrity ......... %",
+		"Structural integrity ......... [roundend_data["station_integrity"]]%",
 		"Destroyed machinery .......... x pcs.",
-		"Personnel casualties ......... xx/xx",
-		"BOTTOM TEXT .................. xx/xx",
-		"Estimated financial losses ... 9999999999 cr.",
+		"Total personell killed in action ................... [killed_in_action]/[total_crew]",
+		"Total personell missing in action .................. [missing_in_action]/[total_crew]",
+		"Estimated NT financial losses ... 9999999999 cr.",
+		"",
+		"Total Syndicate expenses: "
 	)
 	var/progress_bar_symbol = "█"
 	var/fuckass_symbol = "▒"
@@ -165,4 +187,5 @@ sound/machines/radar-ping.ogg
 		var/filled_part = repeat_string(i / 5, "[progress_bar_symbol]")
 		var/empty_part = repeat_string((100 - i) / 5, "[fuckass_symbol]")
 		prog_bar.maptext = "<span style='font-family: Courier New; font-size: 9px; color: #ff0000;'>[progress_bar]<br>[filled_part][empty_part]</span>"
+		play_cinematic_sound(sound(pick(list('sound/machines/terminal/terminal_prompt_deny.ogg', 'sound/machines/terminal/terminal_select.ogg',))))
 		sleep(0.6 SECONDS)
