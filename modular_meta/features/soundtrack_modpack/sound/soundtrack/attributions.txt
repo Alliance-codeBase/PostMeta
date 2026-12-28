@@ -12,3 +12,8 @@ files: ["nuke.ogg"]
 license: "Creative Commons 0"
 copyright: "unfa"
 source: "ttps://freesound.org/s/259300/"
+
+files: ["ambifailure2.ogg"]
+license: "CC BY 4.0"
+copyright: "Kevin MacLeod Oppressive Gloom"
+source: "https://incompetech.com/"

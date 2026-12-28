@@ -8,6 +8,7 @@
 // MASSMETA EDIT CHANGE START (nuke)
 	screen.icon_state = "rewind"
 	play_cinematic_sound(sound('modular_meta/features/soundtrack_modpack/sound/soundtrack/cassete.ogg'))
+	SEND_SOUND(world, 'sound/ambience/misc/ambifailure.ogg')
 	sleep(cinematic_rewind_time)
 	screen.icon_state = "station_intact"
 	sleep(2 SECONDS)
@@ -107,6 +108,7 @@
 // TODO: make two separate procs calculate stats and show stats; show stats should have a parameter that should define
 // which data are we showing; if there's no data, then we must show placeholders
 /datum/cinematic/nuke/proc/show_statistics()
+	/*
 	var/atom/movable/screen/prog_bar = new()
 	prog_bar.maptext_width = 480
 	prog_bar.maptext_height = 35
@@ -114,14 +116,23 @@
 	prog_bar.maptext_y = 23
 	prog_bar.plane = SPLASHSCREEN_PLANE
 	prog_bar.icon = null
-
+	// this makes text easier to read
+	prog_bar.color = list(
+	1, 0, 0, 0, // Red
+	0, 1, 0, 0, // Green
+	0, 0, 1, 0, // Blue
+	0, 0, 0, 255, // Alpha
+	0, 0, 0, -127,
+)
+*/
 	var/atom/movable/screen/report = new()
 	report.maptext_width = 480
 	report.maptext_height = 170
 	report.maptext_x = 22
-	report.maptext_y = 57
+	report.maptext_y = 50
 	report.plane = SPLASHSCREEN_PLANE
 	report.icon = null
+	// see above
 	report.color = list(
 	1, 0, 0, 0,
 	0, 1, 0, 0,
@@ -131,7 +142,7 @@
 )
 
 	screen.vis_contents += report
-	screen.vis_contents += prog_bar
+//	screen.vis_contents += prog_bar
 
 
 	var/list/roundend_data = SSticker.popcount
@@ -168,21 +179,20 @@
 	infrastructure_losses += max(0, GLOB.start_state.grille - end_state.grille) * 5
 	infrastructure_losses += max(0, GLOB.start_state.door - end_state.door) * 100
 	infrastructure_losses += max(0, GLOB.start_state.mach - end_state.mach) * 300
-
 	play_cinematic_sound(sound('sound/machines/terminal/terminal_prompt.ogg'))
+
+
 	// no define for station integrity :(
 	var/list/lines = list(
 		"// STANDBY FOR DEBRIEF:",
-		"",
-		"Structural integrity ............................... [roundend_data["station_integrity"]]%",
-		"Total personnel killed in action ................... [killed_in_action]/[total_crew]",
-		"Total personnel missing in action .................. [missing_in_action]/[total_crew]",
-		"Total evacuees ..................................... [escapees] crewmembers",
+		"Structural integrity ........................... [roundend_data["station_integrity"]]%",
+		"Total personnel killed in action ............... [killed_in_action]/[total_crew]",
+		"Total personnel missing in action .............. [missing_in_action]/[total_crew]",
+		"Total evacuees ................................. [escapees] crewmembers",
 		"// FINANCIAL ASSESSMENT",
-		"",
-		"Estimated human resource losses .................... [human_resource_losses] cr.",
-		"Estimated infrastructure losses .................... [infrastructure_losses] cr.",
-		"Total estimated losses ............................. [infrastructure_losses + human_resource_losses] cr."
+		"Estimated human resource losses ................ [human_resource_losses] cr.",
+		"Estimated infrastructure losses ................ [infrastructure_losses] cr.",
+		"Total estimated losses ......................... [infrastructure_losses + human_resource_losses] cr."
 	)
 	var/progress_bar_symbol = "█"
 	var/fuckass_symbol = "▒"
@@ -193,12 +203,19 @@
 	var/output = ""
 	for(var/line in lines)
 		output += "[line]<br>"
-		report.maptext = "<span style='font-family: Courier New; font-size: 8px; color: #ff0000;'>[output]</span>"
-		sleep(0.5 SECONDS)
+		report.maptext = "<span style='font-family: Courier New; font-size: 9px; color: #ff0000;'>[output]</span>"
+		play_cinematic_sound(sound('modular_meta/features/soundtrack_modpack/sound/soundtrack/electronic_peeps.ogg'))
+		sleep(0.6 SECONDS)
+/*
+	play_cinematic_sound(sound('modular_meta/features/soundtrack_modpack/sound/soundtrack/progbar.ogg'))
+
 
 	for(var/i in 0 to total_points step 5)
 		var/filled_part = repeat_string(i / 5, "[progress_bar_symbol]")
 		var/empty_part = repeat_string((100 - i) / 5, "[fuckass_symbol]")
-		prog_bar.maptext = "<span style='font-family: Courier New; font-size: 8px; color: #ff0000;'>[progress_bar]<br>[filled_part][empty_part]</span>"
-		play_cinematic_sound(sound(pick(list('sound/machines/terminal/terminal_prompt_deny.ogg', 'sound/machines/terminal/terminal_select.ogg',))))
+		prog_bar.maptext = "<span style='font-family: Courier New; font-size: 9px; color: #ff0000;'>[progress_bar]<br>[filled_part][empty_part]</span>"
+		play_cinematic_sound(sound('modular_meta/features/soundtrack_modpack/sound/soundtrack/electronic_peeps.ogg'))
 		sleep(0.6 SECONDS)
+
+	play_cinematic_sound(sound('sound/machines/ding.ogg'))
+*/

@@ -693,6 +693,7 @@ GLOBAL_VAR(station_nuke_source)
 	return detonation_status
 
 /obj/machinery/nuclearbomb/proc/really_actually_explode(detonation_status)
+	stop_soundtrack_music()
 	SEND_SOUND(world, 'modular_meta/features/soundtrack_modpack/sound/soundtrack/nuke.ogg')
 	var/drop_level = TRUE
 	switch(detonation_status)
@@ -753,11 +754,17 @@ GLOBAL_VAR(station_nuke_source)
 			sleep(world.tick_lag)
 
 	var/cinematic = get_cinematic_type(detonation_status)
+	// MASSMETA EDIT START (nuke)
 	if(!isnull(cinematic))
-		play_cinematic(cinematic, world)
 
+		if(detonation_status == DETONATION_HIT_STATION)
+			SSticker.popcount = SSticker.gather_roundend_feedback()
 
+		var/datum/cinematic/playing = play_cinematic(cinematic, world)
+		sleep(playing.cleanup_time)
+		// MASSMETA EDIT END (nuke)
 
+// MASSMETA EDIT START (nuke)
 /turf/proc/nuclear_act()
 	for(var/obj/object in src)
 		if(object.resistance_flags & INDESTRUCTIBLE)
@@ -782,6 +789,7 @@ GLOBAL_VAR(station_nuke_source)
 
 
 	ScrapeAway(INFINITY)
+// MASSMETA EDIT END (nuke)
 
 /// Cause nuke effects to the passed z-levels.
 /obj/machinery/nuclearbomb/proc/nuke_effects(list/affected_z_levels)
