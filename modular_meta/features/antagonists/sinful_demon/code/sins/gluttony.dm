@@ -179,7 +179,7 @@
 		if(victim == owner || victim.stat == DEAD)
 			continue
 
-		var/bio_armor = victim.getarmor(null, BIO)
+		var/bio_armor = victim.getarmor(null, BIO) / 10
 		var/damage_multiplier = 1.0
 
 		if(bio_armor > 3)
