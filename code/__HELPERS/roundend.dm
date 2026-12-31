@@ -234,7 +234,7 @@ GLOBAL_LIST_INIT(achievements_unlocked, list())
 		C?.screen += reboot_hud
 		HandleRandomHardcoreScore(C)
 
-	popcount = gather_roundend_feedback() // massmeta edit (nuke)
+	popcount = gather_roundend_feedback() // MASSMETA EDIT (nuke)
 	display_report(popcount)
 
 	CHECK_TICK

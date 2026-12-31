@@ -46,7 +46,7 @@
 #include "features\security_extended\includes.dm"
 #include "features\telescience\includes.dm"
 #include "features\deathmatch\includes.dm"
-#include "features\soundtrack_modpack\includes.dm"
+#include "features\nuke\includes.dm"
 #include "features\symbolics\includes.dm"
 #include "features\novichok\includes.dm"
 #include "features\jukeboxes_to_bartender\includes.dm"
