@@ -41,6 +41,11 @@
 // TODO: make two separate procs calculate stats and show stats; show stats should have a parameter that should define
 // which data are we showing; if there's no data, then we must show placeholders
 /datum/cinematic/nuke/proc/show_statistics()
+	var/list/roundend_data = SSticker.popcount
+	var/datum/station_state/end_state = roundend_data?["end_state"]
+		if(!end_state)
+			return
+
 	/*
 	var/atom/movable/screen/prog_bar = new()
 	prog_bar.maptext_width = 480
@@ -77,24 +82,27 @@
 	screen.vis_contents += report
 //	screen.vis_contents += prog_bar
 
-
-	var/list/roundend_data = SSticker.popcount
-	var/datum/station_state/end_state = roundend_data["end_state"]
-
 	//some nukies stats
 	var/operative_minds = get_antag_minds(/datum/antagonist/nukeop)
+	var/datum/team/nuclear/nuke_team = locate() in GLOB.antagonist_teams
 	var/total_operatives = length(operative_minds)
 	var/dead_operatives = 0
 	var/syndie_expenses = 0 // in telecrystals
-	var/syndie_expenses_cr = 0 // in actual money
+	var/list/syndie_lines = list("// SYNDICATE OPERATIVES:")
 
 	for(var/datum/mind/operative_mind in operative_minds)
+		var/operative_name = html_encode(operative_mind.name)
 		if(!operative_mind.current || operative_mind.current.stat == DEAD)
 			dead_operatives++
+			operative_name += " ... <b style='font-size: 11px;'>K.I.A.</b>"
+		syndie_lines += operative_name
 
 		var/datum/uplink_purchase_log/purchases = LAZYACCESS(GLOB.uplink_purchase_logs_by_key, operative_mind.key)
 		if(purchases)
 			syndie_expenses += purchases.total_spent
+
+	/// costs in actual money
+	var/syndie_expenses_cr = round((syndie_expenses / 3) * 5000) // syndie briefcase offers 5000 cr. for 3 TC's
 
 	// Some Nanotrasen stats
 	var/total_crew = length(get_crewmember_minds())
@@ -112,7 +120,6 @@
 	infrastructure_losses += max(0, GLOB.start_state.grille - end_state.grille) * 5
 	infrastructure_losses += max(0, GLOB.start_state.door - end_state.door) * 100
 	infrastructure_losses += max(0, GLOB.start_state.mach - end_state.mach) * 300
-	play_cinematic_sound(sound('sound/machines/terminal/terminal_prompt.ogg'))
 
 
 	// no define for station integrity :(
@@ -133,14 +140,31 @@
 	var/total_points = 65
 
 
-	var/output = ""
-	for(var/line in lines)
-		output += "[line]<br>"
-		report.maptext = "<span style='font-family: Courier New; font-size: 9px; color: #ff0000;'>[output]</span>"
-		play_cinematic_sound(sound('modular_meta/features/nuke/sound/soundtrack/electronic_peeps.ogg'))
-		sleep(0.6 SECONDS)
+	var/list/pages = list(lines)
+	/*
+	if(total_operatives && nuke_team?.get_result() == NUKE_RESULT_NOSURVIVORS) // total annihillation
+		syndie_lines += "Total operatives succesfully extracted ............ ERR$!"
+		play_cinematic_sound(sound('sound/machines/uplink/uplinkerror.ogg'))
+		syndie_lines += "Operational note: Infiltrator caught in nuclear blast, unit wiped out, no survivors expected"
+		syndie_lines += "Total operation expenses .......................... [syndie_expenses_cr + 250000] cr." // le infiltrator's fucked
+		syndie_lines += ""
+		pages += list(syndie_lines)
+	*/
+	if(total_operatives)
+		syndie_lines += "Total operatives succesfully extracted .............. [dead_operatives]/[total_operatives]"
+		syndie_lines += "Total operation expenses .......................... [syndie_expenses_cr] cr."
+		pages += list(syndie_lines)
 
-	sleep(5 SECONDS)
+	for(var/list/page as anything in pages)
+		play_cinematic_sound(sound('sound/machines/terminal/terminal_prompt.ogg'))
+		var/output = ""
+		for(var/line in page)
+			output += "[line]<br>"
+			report.maptext = "<span style='font-family: Courier New; font-size: 9px; color: #ff0000;'>[output]</span>"
+			play_cinematic_sound(sound('modular_meta/features/nuke/sound/soundtrack/electronic_peeps.ogg'))
+			sleep(0.6 SECONDS)
+
+		sleep(5 SECONDS)
 	qdel(report)
 /*
 	play_cinematic_sound(sound('modular_meta/features/nuke/sound/soundtrack/progbar.ogg'))
