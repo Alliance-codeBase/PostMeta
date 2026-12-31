@@ -98,7 +98,7 @@
 
 	//some nukies stats
 	var/operative_minds = get_antag_minds(/datum/antagonist/nukeop)
-	var/datum/team/nuclear/nuke_team = locate() in GLOB.antagonist_teams
+	//var/datum/team/nuclear/nuke_team = locate() in GLOB.antagonist_teams
 	var/total_operatives = length(operative_minds)
 	var/dead_operatives = 0
 	var/syndie_expenses = 0 // in telecrystals
@@ -148,11 +148,12 @@
 		"Estimated infrastructure losses ................ [infrastructure_losses] cr.",
 		"Total estimated losses ......................... [infrastructure_losses + human_resource_losses] cr."
 	)
+	/*
 	var/progress_bar_symbol = "█"
 	var/whatever_this_symbol_is = "▒"
 	var/progress_bar = "SYNDICATE PRESENCE IN THE REGION:"
 	var/total_points = 65
-
+	*/
 
 	var/list/pages = list(lines)
 	/*
