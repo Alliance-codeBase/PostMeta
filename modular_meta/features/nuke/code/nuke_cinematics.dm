@@ -4,11 +4,13 @@
 
 /datum/cinematic/nuke
 	var/cinematic_rewind_time = 5 SECONDS
+	var/sound_to_play
 
 /datum/cinematic/nuke/play_cinematic()
 	screen.icon_state = "rewind"
 	play_cinematic_sound(sound('modular_meta/features/nuke/sound/soundtrack/cassete.ogg'))
-	SEND_SOUND(world, 'sound/ambience/misc/ambifailure.ogg')
+	if(sound_to_play)
+		SEND_SOUND(world, sound_to_play)
 	sleep(cinematic_rewind_time)
 	screen.icon_state = "station_intact"
 	sleep(2 SECONDS)
@@ -19,17 +21,29 @@
 		screen.icon_state = after_nuke_summary_state
 		addtimer(CALLBACK(src, PROC_REF(show_statistics)), 9 SECONDS)
 
+/datum/cinematic/nuke/ops_victory
+	sound_to_play = 'sound/ambience/misc/ambifailure.ogg'
+
 /datum/cinematic/nuke/ops_victory/play_nuke_effect()
 	flick("nuke_blast", screen)
 	play_cinematic_sound(sound('sound/effects/explosion/explosion_distant.ogg'))
+
+/datum/cinematic/nuke/self_destruct
+	sound_to_play = 'sound/ambience/misc/ambifailure.ogg'
 
 /datum/cinematic/nuke/self_destruct/play_nuke_effect()
 	flick("nuke_blast", screen)
 	play_cinematic_sound(sound('sound/effects/explosion/explosion_distant.ogg'))
 
+/datum/cinematic/nuke/mutual_destruction
+	sound_to_play = 'sound/ambience/misc/ambifailure.ogg'
+
 /datum/cinematic/nuke/mutual_destruction/play_nuke_effect()
 	flick("nuke_blast", screen)
 	play_cinematic_sound(sound('sound/effects/explosion/explosion_distant.ogg'))
+
+/datum/cinematic/nuke/cult
+	sound_to_play = 'sound/ambience/misc/ambifailure.ogg'
 
 /datum/cinematic/nuke/cult/play_nuke_effect()
 	flick("nuke_blast", screen)
