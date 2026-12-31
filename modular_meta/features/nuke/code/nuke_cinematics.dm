@@ -128,7 +128,7 @@
 		"Total estimated losses ......................... [infrastructure_losses + human_resource_losses] cr."
 	)
 	var/progress_bar_symbol = "█"
-	var/fuckass_symbol = "▒"
+	var/whatever_this_symbol_is = "▒"
 	var/progress_bar = "SYNDICATE PRESENCE IN THE REGION:"
 	var/total_points = 65
 
@@ -139,13 +139,16 @@
 		report.maptext = "<span style='font-family: Courier New; font-size: 9px; color: #ff0000;'>[output]</span>"
 		play_cinematic_sound(sound('modular_meta/features/nuke/sound/soundtrack/electronic_peeps.ogg'))
 		sleep(0.6 SECONDS)
+
+	sleep(5 SECONDS)
+	qdel(report)
 /*
 	play_cinematic_sound(sound('modular_meta/features/nuke/sound/soundtrack/progbar.ogg'))
 
 
 	for(var/i in 0 to total_points step 5)
 		var/filled_part = repeat_string(i / 5, "[progress_bar_symbol]")
-		var/empty_part = repeat_string((100 - i) / 5, "[fuckass_symbol]")
+		var/empty_part = repeat_string((100 - i) / 5, "[whatever_this_symbol_is]")
 		prog_bar.maptext = "<span style='font-family: Courier New; font-size: 9px; color: #ff0000;'>[progress_bar]<br>[filled_part][empty_part]</span>"
 		play_cinematic_sound(sound('modular_meta/features/nuke/sound/soundtrack/electronic_peeps.ogg'))
 		sleep(0.6 SECONDS)
