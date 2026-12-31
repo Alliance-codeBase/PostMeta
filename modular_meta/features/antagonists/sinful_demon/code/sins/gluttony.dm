@@ -178,10 +178,16 @@
 	for(var/mob/living/victim in range(aoe_radius, epicenter))
 		if(victim == owner || victim.stat == DEAD)
 			continue
-		if(is_rot_protected(victim))
-			continue
 
-		victim.adjust_tox_loss(6)
+		var/bio_armor = victim.getarmor(null, BIO)
+		var/damage_multiplier = 1.0
+
+		if(bio_armor > 3)
+			var/reduction = (bio_armor - 3) * 0.20
+			damage_multiplier = max(0, 1.0 - reduction)
+
+		var/final_damage = 6 * damage_multiplier
+		victim.adjust_tox_loss(final_damage)
 		victim.add_movespeed_modifier(/datum/movespeed_modifier/under_rot)
 		addtimer(CALLBACK(victim, TYPE_PROC_REF(/mob, remove_movespeed_modifier), /datum/movespeed_modifier/under_rot), 1 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
 
@@ -195,22 +201,6 @@
 	if(!QDELETED(owner))
 		owner.remove_movespeed_modifier(/datum/movespeed_modifier/rotting)
 	linked_spell = null
-
-/datum/status_effect/gluttony_rot/proc/is_rot_protected(mob/living/target)
-	if(!ishuman(target))
-		return FALSE
-
-	var/mob/living/carbon/human/human = target
-	var/obj/item/clothing/suit = human.wear_suit
-	var/obj/item/clothing/helmet = human.head
-
-	if(!suit || !helmet)
-		return FALSE
-
-	var/suit_protected = (suit.clothing_flags & THICKMATERIAL) && (suit.resistance_flags & ACID_PROOF)
-	var/head_protected = (helmet.clothing_flags & THICKMATERIAL) && (helmet.resistance_flags & ACID_PROOF)
-
-	return (suit_protected && head_protected)
 
 /datum/movespeed_modifier/under_rot
 	multiplicative_slowdown = 1.2

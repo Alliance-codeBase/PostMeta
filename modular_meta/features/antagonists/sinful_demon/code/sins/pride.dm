@@ -105,9 +105,9 @@
 	for(var/mob/living/carbon/victim in range(aoe_radius, epicenter))
 		if(victim == caster || victim.stat == DEAD)
 			continue
-		if(victim.flash_act(intensity = 1, visual = TRUE, affect_silicon = TRUE))
+		if(victim.flash_act(intensity = 1, visual = TRUE, affect_silicon = TRUE, length = 50))
 			to_chat(victim, span_userdanger("Your eyes burn from [caster]'s blinding majesty!"))
-			victim.set_confusion(5 SECONDS)
+			victim.set_confusion(8 SECONDS)
 
 	return TRUE
 
