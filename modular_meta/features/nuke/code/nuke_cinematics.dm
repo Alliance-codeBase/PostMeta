@@ -62,7 +62,7 @@
 	report.maptext_width = 480
 	report.maptext_height = 170
 	report.maptext_x = 22
-	report.maptext_y = 50
+	report.maptext_y = 12
 	report.plane = SPLASHSCREEN_PLANE
 	report.icon = null
 	// see above

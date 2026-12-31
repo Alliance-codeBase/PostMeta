@@ -91,7 +91,10 @@
 		continue
 	*/
 		living_mob.dust(TRUE, FALSE)
-
+		living_mob.visible_message(
+			span_bolddanger("[living_mob] is overruned by a wave of plasma hot air dusting them!"),
+			span_bolddanger("You feel the lights suddenly go out as the nuclear blast finally reaches you, dusting to fine ashes in process"),
+		)
 
 	ScrapeAway(INFINITY)
 

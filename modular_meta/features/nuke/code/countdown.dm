@@ -52,6 +52,6 @@
 	r_code = "12345"
 
 /obj/effect/temp_visual/fire/nuke_blast
-    duration = 1 SECONDS
-    light_range = 0 // ye fuck lighting lag
-    plane = ABOVE_LIGHTING_PLANE
+	duration = 1 SECONDS
+	light_range = 0 // ye fuck lighting lag
+	plane = ABOVE_LIGHTING_PLANE
