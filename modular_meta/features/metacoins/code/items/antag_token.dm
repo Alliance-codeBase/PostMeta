@@ -67,7 +67,7 @@
 	ruleset_tag = "Roundstart Heretics"
 	jobban_flag = ROLE_HERETIC
 	antag_datum = /datum/antagonist/heretic
-	default_min_pop = 30
+	default_min_pop = 30 //wtf, we don't have that much online
 
 /datum/metacoinshop/antag_role/spy
 	id = "spy"
@@ -93,6 +93,17 @@
 	jobban_flag = ROLE_BLOODSUCKER
 	antag_datum = /datum/antagonist/bloodsucker
 	default_min_pop = 20
+
+/datum/metacoinshop/antag_role/sinfuldemon
+	id = "sinfuldemon"
+	name = "Sinful demon"
+	ui_order = 60
+	desc = "You lost your soul to demon in <REDACTED> game, now he got control over your soul, \
+	you have to corrupt souls and station in order to gain more power to your self and one above you"
+	ruleset_tag = "Roundstart Sinful demon"
+	jobban_flag = ROLE_SINFULDEMON
+	antag_datum = /datum/antagonist/sinfuldemon
+	default_min_pop = 10
 
 /datum/metacoinshop/listing/preround/antag_token/reset(datum/metacoin_shop_controller/shop)
 	refund_all(shop)
