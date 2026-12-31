@@ -43,8 +43,8 @@
 /datum/cinematic/nuke/proc/show_statistics()
 	var/list/roundend_data = SSticker.popcount
 	var/datum/station_state/end_state = roundend_data?["end_state"]
-		if(!end_state)
-			return
+	if(!end_state)
+		return
 
 	/*
 	var/atom/movable/screen/prog_bar = new()
