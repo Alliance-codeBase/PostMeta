@@ -67,7 +67,7 @@
 	ruleset_tag = "Roundstart Heretics"
 	jobban_flag = ROLE_HERETIC
 	antag_datum = /datum/antagonist/heretic
-	default_min_pop = 30 //wtf, we don't have that much online
+	default_min_pop = 30
 
 /datum/metacoinshop/antag_role/spy
 	id = "spy"
