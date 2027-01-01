@@ -10,7 +10,6 @@
 	response_harm_continuous = "punches"
 	response_harm_simple = "punches"
 	icon = 'modular_meta/features/antagonists/icons/sinful_demon/mob.dmi'
-	icon_state = "lesserdaemon"
 	icon_living = "lesserdaemon"
 	mob_biotypes = MOB_ORGANIC|MOB_HUMANOID
 	speed = 0.75
@@ -61,7 +60,3 @@
 		if(src.stat != DEAD) //being dead, however, will save you
 			src.visible_message(span_warning("[src] begins to melt apart!"), span_danger("Your very soul melts from the holy room!"), "You hear sizzling.")
 			adjust_brute_loss(20) //20 damage every ~2 seconds. About 20 seconds for a full HP demon to melt apart in the chapel.
-
-/mob/living/basic/lesserdemon/Initialize(mapload)
-	. = ..()
-	AddElement(/datum/element/lifesteal, 2)

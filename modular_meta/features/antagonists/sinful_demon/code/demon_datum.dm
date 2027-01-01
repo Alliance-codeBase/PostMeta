@@ -425,10 +425,14 @@
 	var/mob/living/current_mob = mob_override || owner.current
 	handle_clown_mutation(current_mob, mob_override ? null : "Your infernal nature has allowed you to overcome your clownishness.")
 	RegisterSignal(current_mob, COMSIG_LIVING_LIFE, PROC_REF(sinfuldemon_life))
+	var/datum/demon_ability/infernal_sight/sight_ability = locate() in available_shop_abilities
+	if(sight_ability?.unlocked)
+		current_mob.AddComponent(/datum/component/infernal_sight, sight_ability.sin_color, sight_ability.sin_cutoffs)
 
 /datum/antagonist/sinfuldemon/remove_innate_effects(mob/living/mob_override)
 	var/mob/living/current_mob = mob_override || owner.current
 	UnregisterSignal(current_mob, COMSIG_LIVING_LIFE)
+	qdel(current_mob.GetComponent(/datum/component/infernal_sight))
 	return ..()
 
 /datum/antagonist/sinfuldemon/process(seconds_per_tick)

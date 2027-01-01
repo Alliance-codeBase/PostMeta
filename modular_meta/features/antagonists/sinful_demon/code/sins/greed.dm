@@ -167,7 +167,7 @@
 		span_userdanger("Cold, heavy gold spreads across your skin, freezing you into a statue!")
 	)
 
-	var/obj/structure/statue/gold/statue = new(target_turf)
+	var/obj/structure/statue/gold/midas/statue = new(target_turf)
 	statue.appearance = victim.appearance
 	statue.name = "golden statue of [victim.name]"
 	statue.desc = "A lifelike statue of [victim.name] cast in gleaming, solid gold. It seems to faintly tremble."
@@ -177,7 +177,7 @@
 
 	victim.forceMove(statue)
 
-	addtimer(CALLBACK(src, PROC_REF(release_golden_statue), statue, victim), 8 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(release_golden_statue), statue), 8 SECONDS)
 	return TRUE
 
 /datum/action/cooldown/spell/touch/midas_touch/proc/revert_golden_item(obj/item/target_item, list/old_materials, old_mat_flags, old_w_class, old_slowdown)
@@ -190,14 +190,20 @@
 	target_item.slowdown = old_slowdown
 	target_item.visible_message(span_notice("The golden sheen fades from [target_item], restoring it to normal."))
 
-/datum/action/cooldown/spell/touch/midas_touch/proc/release_golden_statue(obj/structure/statue/gold/statue, mob/living/victim)
+/datum/action/cooldown/spell/touch/midas_touch/proc/release_golden_statue(obj/structure/statue/gold/statue)
 	if(QDELETED(statue))
 		return
-	var/turf/release_turf = get_turf(statue)
-	if(!QDELETED(victim) && victim.loc == statue)
-		victim.forceMove(release_turf)
-		to_chat(victim, span_warning("The golden curse cracks and shatters, freeing you!"))
-	playsound(release_turf, 'sound/effects/glass/glassbr1.ogg', 65, TRUE)
+	playsound(statue, 'sound/effects/glass/glassbr1.ogg', 65, TRUE)
 	qdel(statue)
+
+/obj/structure/statue/gold/midas
+
+/obj/structure/statue/gold/midas/Destroy()
+	var/turf/release_turf = get_turf(src)
+	if(release_turf)
+		for(var/mob/living/victim in src)
+			victim.forceMove(release_turf)
+			to_chat(victim, span_warning("The golden curse cracks and shatters, freeing you!"))
+	return ..()
 
 #undef TRAIT_MIDAS_GOLD
