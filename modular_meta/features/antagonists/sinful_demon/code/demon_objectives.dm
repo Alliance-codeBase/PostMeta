@@ -296,17 +296,56 @@ corrupted tiles should slowdown people.
 
 /obj/item/demon_relic
 	name = "pulsating infernal relic"
-	desc = "A jagged, obsidian relic humming with dark resonance. A demon can draw immense power by keeping it close."
+	desc = "A jagged, obsidian relic humming with dark resonance. A demon can draw immense power by keeping it close and shortening his powers recharge."
 	icon = 'icons/obj/devices/artefacts.dmi'
 	w_class = WEIGHT_CLASS_SMALL
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 	light_range = 2
 	light_power = 1
 	light_color = COLOR_VIVID_RED
+	var/mob/living/registered_owner
 
 /obj/item/demon_relic/Initialize(mapload)
 	.=..()
 	icon_state = "necrotech[rand(1, 6)]"
+
+/obj/item/demon_relic/equipped(mob/user, slot, initial)
+	. = ..()
+	register_buff(user)
+
+/obj/item/demon_relic/dropped(mob/user, silent)
+	. = ..()
+	if(registered_owner && !(locate(/obj/item/demon_relic) in registered_owner.get_all_contents()))
+		unregister_buff()
+
+/obj/item/demon_relic/Destroy()
+	unregister_buff()
+	return ..()
+
+/obj/item/demon_relic/proc/register_buff(mob/living/user)
+	if(!isliving(user) || registered_owner == user)
+		return
+	if(!user.mind?.has_antag_datum(/datum/antagonist/sinfuldemon))
+		return
+
+	unregister_buff()
+	registered_owner = user
+	RegisterSignal(registered_owner, COMSIG_MOB_ABILITY_STARTED, PROC_REF(on_demon_ability), override = TRUE)
+
+/obj/item/demon_relic/proc/unregister_buff()
+	if(registered_owner)
+		UnregisterSignal(registered_owner, COMSIG_MOB_ABILITY_STARTED)
+		registered_owner = null
+
+/obj/item/demon_relic/proc/on_demon_ability(mob/living/source, datum/action/cooldown/ability)
+	SIGNAL_HANDLER
+	var/datum/antagonist/sinfuldemon/demon_datum = source.mind?.has_antag_datum(/datum/antagonist/sinfuldemon)
+	if(!demon_datum || ability.owner != demon_datum)
+		return
+
+	var/remaining = ability.next_use_time - world.time
+	if(remaining > 0)
+		ability.next_use_time -= remaining * 0.2
 
 /datum/objective/demon/find_relic
 	explanation_text = "Locate a hidden infernal relic and keep it in your inventory until the next objective rotation."
@@ -348,7 +387,7 @@ corrupted tiles should slowdown people.
 	was_picked_up = FALSE
 
 	var/sector_text = get_station_sector_name(chosen_turf)
-	explanation_text = "Find the infernal relic hidden in the [sector_text], at [spawn_area.name] and keep it until the objectives rotate. Reward is [reward_points] Sin Points."
+	explanation_text = "Find an infernal relic hidden in the [sector_text], at [spawn_area.name] and keep it until the objectives rotate. Reward is [reward_points] Sin Points."
 
 /datum/objective/demon/find_relic/proc/get_station_sector_name(turf/target_turf)
 	var/turf/center_turf = locate(round(world.maxx * 0.5), round(world.maxy * 0.5), target_turf.z)
@@ -363,46 +402,56 @@ corrupted tiles should slowdown people.
 
 /datum/objective/demon/find_relic/get_progress_text()
 	if(completed)
-		return "SUCCESS: Held the infernal relic until the tides of hell shifted!"
-	if(QDELETED(target_relic))
-		return "The infernal relic was lost to the void!"
+		return "SUCCESS: Held an infernal relic until the tides of hell shifted!"
+
+	var/mob/living/living_mob = owner?.current
+	if(living_mob && (locate(/obj/item/demon_relic) in living_mob.get_all_contents()))
+		return "STATUS: Relic secured! Keep it in your inventory until rotation! — Reward: [reward_points] SP"
 
 	var/loc_name = spawn_area ? spawn_area.name : "maintenance"
-	var/mob/living/living_mob = owner?.current
-	if(living_mob && (target_relic in living_mob.get_all_contents()))
-		return "STATUS: Relic secured! Keep it in your inventory until rotation! — Reward: [reward_points] SP"
-	return "Locate the relic in [loc_name] and keep it on you until rotation. — Reward: [reward_points] SP"
+	return "Locate an infernal relic in [loc_name] and keep it on you until rotation, and get reward in [reward_points] SP"
 
 /datum/objective/demon/find_relic/proc/process_tick(datum/source, mob/living/living_mob, seconds_per_tick)
 	SIGNAL_HANDLER
-	if(completed)
+	if(completed || !living_mob)
 		return
 
-	if(QDELETED(target_relic) || !is_station_level(target_relic.z))
+	var/obj/item/demon_relic/held_relic = locate(/obj/item/demon_relic) in living_mob.get_all_contents()
+
+	if(held_relic)
+		if(!was_picked_up)
+			was_picked_up = TRUE
+			to_chat(living_mob, span_purple("You have secured [held_relic]! Keep it on your person until the next objective rotation to claim [reward_points] SP!"))
+			SStgui.update_uis(living_mob)
+		return
+
+	was_picked_up = FALSE
+
+	var/turf/relic_turf = get_turf(target_relic)
+	if(QDELETED(target_relic) || !relic_turf || !is_station_level(relic_turf.z))
 		spawn_hidden_relic()
-		to_chat(living_mob, span_warning("The lost relic reforms elsewhere in the shadows! Check your objectives."))
-		return
-
-	if(!was_picked_up && (target_relic in living_mob.get_all_contents()))
-		was_picked_up = TRUE
-		to_chat(living_mob, span_purple("You have secured [target_relic]! Keep it on your person until the next objective rotation to claim [reward_points] Sin Points!"))
-		SStgui.update_uis(living_mob)
+		to_chat(living_mob, span_warning("An infernal relic reforms elsewhere in the shadows! Check your objectives."))
 
 /datum/objective/demon/find_relic/proc/check_rotation_completion(mob/living/living_mob, datum/antagonist/sinfuldemon/demon)
-	if(completed || QDELETED(target_relic) || !living_mob || !demon)
+	if(completed || !living_mob || !demon)
 		return FALSE
 
-	if(target_relic in living_mob.get_all_contents())
+	var/obj/item/demon_relic/held_relic = locate(/obj/item/demon_relic) in living_mob.get_all_contents()
+	if(held_relic)
 		completed = TRUE
 		to_chat(living_mob, span_userdanger("The infernal relic dissolves into pure energy as the tides of hell shift! You gain [reward_points] Sin Points!"))
 		new /obj/effect/decal/cleanable/ash(get_turf(living_mob))
-		QDEL_NULL(target_relic)
+		if(held_relic == target_relic)
+			target_relic = null
+		qdel(held_relic)
 		SEND_SIGNAL(demon, "demon_give_points", reward_points)
 		return TRUE
 
 	return FALSE
 
 /datum/objective/demon/find_relic/Destroy()
-	if(!QDELETED(target_relic))
+	if(!QDELETED(target_relic) && isturf(target_relic.loc))
 		QDEL_NULL(target_relic)
+	else
+		target_relic = null
 	return ..()
