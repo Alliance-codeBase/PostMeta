@@ -152,4 +152,11 @@
 #define ROLE_SINFULDEMON "Demon of Sin"
 #define ROLE_DEMONINFILTRATION "Demon Infiltration"
 
+#define SIN_GLUTTONY "gluttony"
+#define SIN_GREED "greed"
+#define SIN_SLOTH "sloth"
+#define SIN_WRATH "wrath"
+#define SIN_ENVY "envy"
+#define SIN_PRIDE "pride"
+
 //Sinful Demon defines ended//
