@@ -12,9 +12,6 @@
 #define MOD_ACTIVATION_STEP_TIME (0.5 SECONDS)
 //MASSMETA EDIT END
 
-/// How likely the UI is to fail when malfunctioning
-#define MOD_MALFUNCTION_PROB 75
-
 /// Passive module, just acts when put in naturally.
 #define MODULE_PASSIVE 0
 /// Usable module, does something when you press a button.
