@@ -104,6 +104,8 @@ GLOBAL_LIST_INIT(achievements_unlocked, list())
 	.[POPCOUNT_ESCAPEES] = num_escapees
 	.[POPCOUNT_SHUTTLE_ESCAPEES] = num_shuttle_escapees
 	.["station_integrity"] = station_integrity
+	// MASSMETA EDIT (nuke)
+	.["end_state"] = end_state
 
 /datum/controller/subsystem/ticker/proc/gather_antag_data()
 	var/team_gid = 1
@@ -232,7 +234,7 @@ GLOBAL_LIST_INIT(achievements_unlocked, list())
 		C?.screen += reboot_hud
 		HandleRandomHardcoreScore(C)
 
-	var/popcount = gather_roundend_feedback()
+	popcount = gather_roundend_feedback() // MASSMETA EDIT (nuke)
 	display_report(popcount)
 
 	CHECK_TICK

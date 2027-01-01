@@ -93,8 +93,12 @@
 /datum/cinematic/nuke/far_explosion
 	cleanup_time = 0 SECONDS
 
+// MASSMETA EDIT REMOVAL BEGIN (nuke)
+/*
 /datum/cinematic/nuke/far_explosion/play_cinematic()
 	// This one has no intro sequence.
 	// It's actually just a global sound, which makes you wonder why it's a cinematic.
 	play_cinematic_sound(sound('sound/effects/explosion/explosion_distant.ogg'))
 	special_callback?.Invoke()
+*/
+// MASSMETA EDIT REMOVAL END (nuke)
