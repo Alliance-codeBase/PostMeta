@@ -182,12 +182,13 @@
 		var/bio_armor = victim.getarmor(null, BIO) / 10
 		var/damage_multiplier = 1.0
 
-		if(bio_armor > 6)
-			var/reduction = (bio_armor - 6) * 0.20
+		if(bio_armor > 5)
+			var/reduction = (bio_armor - 5) * 0.20
 			damage_multiplier = max(0, 1.0 - reduction)
 
-		var/final_damage = 6 - (6 * damage_multiplier)
-		victim.adjust_tox_loss(final_damage)
+		var/final_damage = 6 * damage_multiplier
+		if(final_damage > 0)
+			victim.adjust_tox_loss(final_damage)
 		victim.add_movespeed_modifier(/datum/movespeed_modifier/under_rot)
 		addtimer(CALLBACK(victim, TYPE_PROC_REF(/mob, remove_movespeed_modifier), /datum/movespeed_modifier/under_rot), 1 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
 
