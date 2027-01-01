@@ -10,6 +10,7 @@
 	response_harm_continuous = "punches"
 	response_harm_simple = "punches"
 	icon = 'modular_meta/features/antagonists/icons/sinful_demon/mob.dmi'
+	icon_state = "lesserdaemon"
 	icon_living = "lesserdaemon"
 	mob_biotypes = MOB_ORGANIC|MOB_HUMANOID
 	speed = 0.75
