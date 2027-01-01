@@ -182,7 +182,7 @@
 
 /datum/demon_ability/midas_touch
 	name = "Midas Touch"
-	desc = "Touch a target to transmute the item in their active hand into a heavy, useless bar of solid gold."
+	desc = "Touch a target to transmute it into heavy, useless golden statue."
 	cost = 200
 	spell_path = /datum/action/cooldown/spell/touch/midas_touch
 	required_sin = SIN_GREED

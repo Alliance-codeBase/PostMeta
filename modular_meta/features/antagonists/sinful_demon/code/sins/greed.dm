@@ -131,7 +131,7 @@
 
 /datum/action/cooldown/spell/touch/midas_touch
 	name = "Midas Touch"
-	desc = "Charge your hand with golden greed to transmute your target's held item into solid gold."
+	desc = "Charge your hand with golden greed to transmute your target into solid gold."
 	button_icon = 'modular_meta/features/antagonists/icons/actions_minor_antag.dmi'
 	button_icon_state = "midas"
 	background_icon_state = "bg_demon"
